@@ -296,6 +296,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 /* 表 */
 table{border-color:var(--line)}th{background:#0d1118}td.cell.win{background:rgba(240,180,60,.12)}
 svg.qr{border-radius:10px;border:4px solid #fff}
+.seg{flex-wrap:wrap;max-width:100%}
+.ext{background:transparent;color:var(--gold);border:1.5px solid var(--gold);font-weight:800}
+.stg{color:var(--gold)!important;letter-spacing:.15em;font-weight:900}
+.flr{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.flr b{min-width:4.5em}.flr button{min-width:52px;font-family:var(--num);font-size:20px}
+.flr button.wa:not(.on),.flr button.wb:not(.on){background:var(--card2);color:var(--ink);border-color:var(--line);box-shadow:none}
 @media (prefers-reduced-motion:reduce){.tm::after{transition:none}}
 </style>
 <script>/* lean-qr 2.7.4 — MIT License, Copyright (c) 2021-2025 David Evans */
@@ -333,7 +338,7 @@ let LS=loadLS();
 const saveLS=()=>{try{localStorage.setItem(KD,JSON.stringify(LS))}catch(e){}};
 
 /* ---- 大会データ ---- */
-const blankSet=()=>({courts:['A','B'],sa:'赤',sb:'白',auto:true,autoChair:true,ahead:5,rep:true,order:'kata',third:true,title:'',stock:{g:0,s:0,b:0}});
+const blankSet=()=>({courts:['A','B'],sa:'赤',sb:'白',auto:true,autoChair:true,ahead:5,rep:true,order:'kata',third:true,judges:3,title:'',stock:{g:0,s:0,b:0}});
 const blank=()=>({v:2,tid:uid(),bu:0,set:blankSet(),leagues:[],matches:[],dirty:false,live:{m:{},s:{},h:{},t:{}}});
 function norm(o){
   const b=blank();if(!o||typeof o!=='object')return b;
@@ -343,11 +348,11 @@ function norm(o){
   const st=s.set;delete st.rate;delete st.voice;
   st.courts=(Array.isArray(st.courts)?st.courts:[]).map(c=>str(c).trim().replace(/[.\/$#\[\]]/g,'')).filter(Boolean);if(!st.courts.length)st.courts=['A','B'];
   st.sa=str(st.sa)||'赤';st.sb=str(st.sb)||'白';st.ahead=ci(st.ahead,10)||5;if(!['kata','kumite','mix'].includes(st.order))st.order='kata';
-  st.auto=st.auto!==false;st.autoChair=st.autoChair!==false;st.rep=st.rep!==false;st.third=st.third!==false;st.title=str(st.title).slice(0,60);
+  st.auto=st.auto!==false;st.autoChair=st.autoChair!==false;st.rep=st.rep!==false;st.third=st.third!==false;st.judges=+st.judges===5?5:3;st.courts=st.courts.slice(0,20);st.title=str(st.title).slice(0,60);
   st.stock={g:ci(st.stock&&st.stock.g,9999),s:ci(st.stock&&st.stock.s,9999),b:ci(st.stock&&st.stock.b,9999)};
   (Array.isArray(o.leagues)?o.leagues:[]).forEach(l=>{
     if(!l||typeof l!=='object'||!l.id)return;
-    const n={id:str(l.id),name:str(l.name),kana:str(l.kana),court:str(l.court)||st.courts[0],kind:l.kind==='kata'||l.kind==='kumite'?l.kind:(/型|形/.test(str(l.name))?'kata':'kumite'),time:+l.time||90,kata:str(l.kata)||KATA[0],fmt:l.fmt==='to'?'to':'rr',
+    const n={id:str(l.id),name:str(l.name),kana:str(l.kana),court:str(l.court)||st.courts[0],kind:l.kind==='kata'||l.kind==='kumite'?l.kind:(/型|形/.test(str(l.name))?'kata':'kumite'),time:+l.time||90,kata:str(l.kata)||KATA[0],fmt:l.fmt==='to'?'to':'rr',ext:+l.ext===2?2:1,etime:TIMES.includes(+l.etime)?+l.etime:0,
       players:(Array.isArray(l.players)?l.players:[]).filter(p=>p&&typeof p==='object'&&p.id).map(p=>({id:str(p.id),name:str(p.name),kana:str(p.kana),absent:!!p.absent}))};
     if(l.man&&typeof l.man==='object'){n.man={};for(const p in l.man)n.man[p]=str(l.man[p])}
     if(l.bs&&n.fmt==='to')n.bs=str(l.bs);
@@ -436,8 +441,8 @@ const P=(l,id)=>l&&l.players.find(p=>p.id===id);
 const act=l=>l.players.filter(p=>!p.absent);
 const rd=p=>p?(p.kana||p.name):'';
 const lname=l=>l.kana||l.name;
-const R0={r:null,how:null,wa:[0,0],pe:[0,0],u:0};
-const res=id=>{const e=S.live.m[id];return e&&typeof e==='object'?{r:e.r==='a'||e.r==='b'||e.r==='d'?e.r:null,how:e.how==='i'||e.how==='w'||e.how==='x'?e.how:(e.how==='h'?'h':null),wa:[ci(e.wa&&e.wa[0],2),ci(e.wa&&e.wa[1],2)],pe:[ci(e.pe&&e.pe[0],4),ci(e.pe&&e.pe[1],4)],u:+e.u||0}:R0};
+const R0={r:null,how:null,wa:[0,0],pe:[0,0],ex:0,u:0};
+const res=id=>{const e=S.live.m[id];return e&&typeof e==='object'?{r:e.r==='a'||e.r==='b'||e.r==='d'?e.r:null,how:e.how==='i'||e.how==='w'||e.how==='x'?e.how:(e.how==='h'?'h':null),wa:[ci(e.wa&&e.wa[0],2),ci(e.wa&&e.wa[1],2)],pe:[ci(e.pe&&e.pe[0],4),ci(e.pe&&e.pe[1],4)],ex:ci(e.ex,2),u:+e.u||0}:R0};
 const seat=id=>{const e=S.live.s[id];return e&&typeof e==='object'?{a:e.a?1:0,b:e.b?1:0,u:+e.u||0}:{a:0,b:0,u:0}};
 const handed=(l,pid)=>{const e=S.live.h[l.id+'_'+pid];return e&&(e.v==='g'||e.v==='s'||e.v==='b')?e.v:''};
 /* 計算の一時置き場（データが変わるか、描画のたびに捨てる） */
@@ -650,8 +655,8 @@ function standT(l){
 /* ---- 結果・技あり・減点 ---- */
 function touchBase(){S.bu=stamp(S.bu);save();pushBase()}
 function putRes(id,obj){
-  const p=res(id);hist.push({id,prev:{r:p.r,how:p.how,wa:p.wa.slice(),pe:p.pe.slice()}});if(hist.length>300)hist.shift();
-  const n=Object.assign({r:p.r,how:p.how,wa:p.wa.slice(),pe:p.pe.slice()},obj,{u:stamp(p.u)});S.live.m[id]=n;save();queueLive({m:{[id]:n}});
+  const p=res(id);hist.push({id,prev:{r:p.r,how:p.how,wa:p.wa.slice(),pe:p.pe.slice(),ex:p.ex}});if(hist.length>300)hist.shift();
+  const n=Object.assign({r:p.r,how:p.how,wa:p.wa.slice(),pe:p.pe.slice(),ex:p.ex},obj,{u:stamp(p.u)});S.live.m[id]=n;save();queueLive({m:{[id]:n}});
 }
 /* トーナメント：先の試合に結果が入っていたら、手前の試合の勝敗は変えさせない */
 function blocked(m,r){
@@ -662,7 +667,7 @@ const BLK='この試合の先の試合に結果が入っています。先の試
 function winKeys(c){const q=pend(c),n=+S.set.ahead||5,set=new Set();q.slice(1,1+n).forEach(m=>['a','b'].forEach(s=>{const p=who(m,s);if(p)set.add(m.id+':'+p.id)}));return{cur:q[0]?q[0].id:null,set}}
 function win(id,r,how,extra){
   const m=M(id);if(!m)return;const l=L(m.lid);if(!l)return;
-  if(r==='d'&&(l.kind==='kata'||isT(m)))return;
+  if(r==='d')return;
   const ms0=mstate(m);if(r&&ms0!=='play'&&ms0!=='done')return;
   if(blocked(m,r||null)){toast(BLK);return}
   const n=+S.set.ahead||5,before=winKeys(m.court),was=stand(l).done;
@@ -699,9 +704,33 @@ function putHand(l,pid,v){const k=l.id+'_'+pid,p=S.live.h[k],n={v,u:stamp(p&&p.u
 
 /* ---- タイマー（組手） ---- */
 const wasRun={};
+/* ---- 延長戦と旗の判定（組手：引分はなく、延長戦で決める。最後の延長はマスト判定） ---- */
+const JN=()=>S.set.judges===5?5:3,MAJ=()=>JN()===5?3:2;
+const exMax=l=>l&&l.ext===2?2:1,etime=l=>+l.etime||+l.time||90;
+const must=(l,r)=>r.ex>=exMax(l);
+const stageName=(l,ex)=>ex<=0?'':ex===1&&exMax(l)===2?'延長戦':(ex===2?'再延長戦（マスト判定）':'延長戦（マスト判定）');
+function extend(id){
+  const m=M(id);if(!m||mstate(m)!=='play'||Date.now()<lockUntil)return;const l=L(m.lid);if(!l||l.kind==='kata')return;
+  const r=res(id);if(must(l,r)){toast('マスト判定です。旗の多い方の勝ちを押してください');return}
+  const ex=r.ex+1,d=etime(l);lockUntil=Date.now()+600;putRes(id,{ex});putT(m.court,{mid:id,dur:d,left:d*1000,endAt:0});
+  const nm=stageName(l,ex);announce(`${m.court}コート、${nm.replace('（マスト判定）','、マスト判定')}です。`);toast(`${m.court}コート：${nm}（${tl(d)}）`);render();
+}
+let fl=null;
+function flagModal(){
+  const m=fl&&M(fl.id);if(!m){$('modal').hidden=true;return}const l=L(m.lid),r=res(m.id),N=JN(),mu=must(l,r),d=N-fl.a-fl.b;
+  const row=(k,cls,tag)=>`<div class="flr"><b>${esc(tag)}の旗</b>${Array.from({length:N+1},(_,i)=>`<button class="${cls}${fl[k]===i?' on':''}" data-act="flset" data-k="${k}" data-v="${i}"${i+fl[k==='a'?'b':'a']>N?' disabled':''}>${i}</button>`).join('')}</div>`;
+  const w=fl.a>=MAJ()?'a':fl.b>=MAJ()?'b':null;
+  const out=w?`${esc(w==='a'?S.set.sa:S.set.sb)}の判定勝ち`:mu?'マスト判定です。どちらかに過半数の旗が必要です':`引分 → ${esc(stageName(l,r.ex+1))}へ`;
+  $('modal').innerHTML=`<div role="dialog" aria-label="旗で判定"><b>${esc(m.court)}コート 第${+m.no}試合　判定（${N}審制・${MAJ()}本で勝ち）${r.ex?'　'+esc(stageName(l,r.ex)):''}</b>${row('a','wa',S.set.sa)}${row('b','wb',S.set.sb)}<p style="margin:0">引分の旗：${d}本　→　<b>${out}</b></p><button class="pri" data-act="flok"${!w&&mu?' disabled':''}>この判定で決める</button><button data-act="mclose">閉じる</button></div>`;
+  $('modal').hidden=false;
+}
+function flagOk(){
+  const m=fl&&M(fl.id);$('modal').hidden=true;if(!m)return;const w=fl.a>=MAJ()?'a':fl.b>=MAJ()?'b':null;fl=null;
+  if(w)win(m.id,w,'h');else extend(m.id);
+}
 function tmr(c){
   const m=pend(c)[0];if(!m||mstate(m)!=='play')return null;const l=L(m.lid);if(!l||l.kind==='kata')return null;
-  const d=+l.time||90,t=S.live.t[c];
+  const d=res(m.id).ex>0?etime(l):(+l.time||90),t=S.live.t[c];
   if(t&&typeof t==='object'&&t.mid===m.id)return{mid:m.id,dur:+t.dur||d,left:Math.max(0,+t.left||0),endAt:+t.endAt||0,u:+t.u||0};
   return{mid:m.id,dur:d,left:d*1000,endAt:0,u:0};
 }
@@ -763,11 +792,11 @@ function courtHTML(c,big){
   let tc='';
   if(kata)h+=`<div class="names">${na}${nb}</div><div class="mid"><div class="lb">型</div><div class="kt">${esc(l.kata)}</div></div>`;
   else{const t=tmr(c),fin=tfin(t),run=trun(t),ds=TIMES.includes(t.dur)?TIMES:[...TIMES,t.dur];
-    const mid=`<div class="mid"><div class="tm${fin?' fin':''}" data-tm="${ec}" role="timer" style="--p:${Math.max(0,Math.min(1,tleft(t)/((+t.dur||90)*1000)))}">${fmt(tleft(t))}</div>${fin?'<div class="lb up">時間です</div>':''}</div>`;
+    const mid=`<div class="mid">${r.ex?`<div class="lb up stg">${esc(stageName(l,r.ex))}</div>`:''}<div class="tm${fin?' fin':''}" data-tm="${ec}" role="timer" style="--p:${Math.max(0,Math.min(1,tleft(t)/((+t.dur||90)*1000)))}">${fmt(tleft(t))}</div>${fin?'<div class="lb up">時間です</div>':''}</div>`;
     h+=big?`<div class="names k3">${na}${mid}${nb}</div>`:`<div class="names">${na}${nb}</div>${mid}`;
     tc=`<button class="go ${run?'call':'pri'}" data-act="tgo" data-v="${ec}">${run?'ストップ':'スタート'}</button><button data-act="trs" data-v="${ec}">リセット</button><label class="inl">時間<select data-tsel="${ec}" aria-label="${ec}コートの試合時間">${ds.map(x=>`<option value="${x}"${x===t.dur?' selected':''}>${tl(x)}</option>`).join('')}</select></label>${big?'<span class="mut sm">スペースキーでもスタート・ストップ</span>':''}`}
   if(!noctl){
-    h+=`<div class="ops"><div class="tctl">${tc}<button class="call" data-act="call" data-v="${m.id}">呼び出し（音声）</button></div><div class="res3${nod?' two':''}"><button class="wa" data-act="res" data-v="${m.id}" data-r="a">${esc(S.set.sa)}の勝ち</button>${nod?'':`<button data-act="res" data-v="${m.id}" data-r="d">引分</button>`}<button class="wb" data-act="res" data-v="${m.id}" data-r="b">${esc(S.set.sb)}の勝ち</button></div>`;
+    h+=`<div class="ops"><div class="tctl">${tc}<button class="call" data-act="call" data-v="${m.id}">呼び出し（音声）</button>${kata?'':`<button data-act="flag" data-v="${m.id}">旗で判定（${JN()}審）</button>`}</div><div class="res3${kata?' two':''}"><button class="wa" data-act="res" data-v="${m.id}" data-r="a">${esc(S.set.sa)}の勝ち</button>${kata?'':must(l,r)?`<button disabled>マスト判定</button>`:`<button class="ext" data-act="ext" data-v="${m.id}">延長</button>`}<button class="wb" data-act="res" data-v="${m.id}" data-r="b">${esc(S.set.sb)}の勝ち</button></div>`;
     if(!kata)h+=`<div class="sc2">${scol(m,r,0)}${scol(m,r,1)}</div>`;
     else h+=`<div class="sc2">${[0,1].map(i=>{const tg=i?S.set.sb:S.set.sa,pe=r.pe[i],at=`data-v="${m.id}" data-s="${i}"`;return `<div class="scol ${i?'cb':'ca'}"><b class="st">${esc(tg)}</b><span class="stp"><button data-act="adj" ${at} data-k="pe" data-d="1"${pe>=2?' disabled':''}>減点＋</button><b>${pe}/2</b><button class="mn" data-act="adj" ${at} data-k="pe" data-d="-1" aria-label="${esc(tg)}の減点を1つ取り消す"${pe?'':' disabled'}>−</button></span><span class="sm mut">型の間違い・一時的な停止</span></div>`}).join('')}</div>`;
     h+=`</div>`;
@@ -818,7 +847,7 @@ function vHikae(){
 /* ---- 画面：リーグ表 ---- */
 function tableHTML(l,st,edit){
   const ps=l.players,rk={},ku=l.kind!=='kata',ea=m=>edit?` data-act="edit" data-v="${m.id}"`:'';st.rows.forEach(x=>rk[x.p.id]=x);
-  const hasD=ku||st.ms.some(m=>res(m.id).r==='d');
+  const hasD=st.ms.some(m=>res(m.id).r==='d');
   const fm=(a,b)=>st.ms.find(m=>(m.a===a&&m.b===b)||(m.a===b&&m.b===a));
   let t=`<div class="scroll${edit?'':' ro'}"><table><thead><tr><th>${esc(l.court)}コート</th>${ps.map(p=>`<th class="${p.absent?'ab':''}">${esc(p.name)}</th>`).join('')}<th>勝</th>${hasD?'<th>分</th>':''}<th>敗</th><th>点</th>${ku?'<th>一本</th><th>技</th><th>注</th>':''}<th>順位</th></tr></thead><tbody>`;
   ps.forEach(p=>{t+=`<tr><td class="nm ${p.absent?'ab':''}">${esc(p.name)}</td>`;
@@ -859,7 +888,7 @@ function rankLine(l,st){
 const prog=st=>{const t=st.ms.filter(m=>mstate(m)!=='skip');return[t.filter(m=>mstate(m)==='done').length,t.length]};
 function vLeague(){
   if(!S.leagues.length)return `<div class="empty">部門がまだありません。「準備」で登録してください。</div>`;
-  return `<p class="mut sm" style="margin-top:0">マスや試合の枠を押すと結果を直せます。総当たり：○＝その行の選手の勝ち、番号はこれから行う試合。勝ち＝2点、引分＝1点（引分は組手の総当たりだけ）。欠席した選手との試合は相手の不戦勝（勝ちと同じ2点）。同点なら直接対決で決め、それでも並べば手で決めます。組手の「一本」は一本勝ちの数、「技」は取った技有り、「注」は受けた注意で、順位の計算には使いません。トーナメント：名簿の順に上から並び、1回戦のない選手はシードです。欠席した選手の相手は不戦勝で勝ち上がります。</p><div class="lgs">`+S.leagues.map(l=>{
+  return `<p class="mut sm" style="margin-top:0">マスや試合の枠を押すと結果を直せます。総当たり：○＝その行の選手の勝ち、番号はこれから行う試合。勝ち＝2点。引分はなく、組手は延長戦で決めます（以前の引分の結果は1点）。欠席した選手との試合は相手の不戦勝（勝ちと同じ2点）。同点なら直接対決で決め、それでも並べば手で決めます。組手の「一本」は一本勝ちの数、「技」は取った技有り、「注」は受けた注意で、順位の計算には使いません。トーナメント：名簿の順に上から並び、1回戦のない選手はシードです。欠席した選手の相手は不戦勝で勝ち上がります。</p><div class="lgs">`+S.leagues.map(l=>{
     const st=stand(l),ku=l.kind!=='kata',to=l.fmt==='to',[dn,tot]=prog(st),oldD=!to&&!ku&&st.ms.some(m=>res(m.id).r==='d');
     return `<article class="lg"><h3>${esc(l.name)} <span class="mut sm">${to?'トーナメント':'総当たり'}・${ku?'組手 '+tl(l.time):'型：'+esc(l.kata)}・${dn}/${tot}試合${st.done?'・終了':''}</span></h3>${oldD?'<p class="tie" style="margin:0 0 8px">型に「引分」の結果が残っています。△のマスを押して、勝った方に直してください</p>':''}${st.done&&st.tie?'<p class="tie" style="margin:0 0 8px">同率あり：再戦や判定のあと、下で順位を決めてください</p>':''}${rankLine(l,st)}${to?bracketHTML(l,true):tableHTML(l,st,true)+manHTML(l,st)}</article>`}).join('')+`</div>`;
 }
@@ -913,8 +942,8 @@ function vKanran(){
 /* ---- 画面：準備 ---- */
 function vSetup(){
   const e=editId?L(editId):null,lost=lostNow();
-  const d=fd||(e?{n:e.name,k:e.kana||'',c:e.court,kind:e.kind,fmt:e.fmt||'rr',time:String(e.time),kata:KATA.includes(e.kata)?e.kata:'_',kx:KATA.includes(e.kata)?'':e.kata,p:e.players.map(p=>p.name+(p.kana?','+p.kana:'')).join('\n')}
-    :{n:'',k:'',c:last.c||S.set.courts[0],kind:last.kind,fmt:last.fmt,time:String(last.time),kata:KATA.includes(last.kata)?last.kata:'_',kx:KATA.includes(last.kata)?'':last.kata,p:''});
+  const d=fd||(e?{n:e.name,k:e.kana||'',c:e.court,kind:e.kind,fmt:e.fmt||'rr',time:String(e.time),ext:e.ext||1,etime:e.etime||0,kata:KATA.includes(e.kata)?e.kata:'_',kx:KATA.includes(e.kata)?'':e.kata,p:e.players.map(p=>p.name+(p.kana?','+p.kana:'')).join('\n')}
+    :{n:'',k:'',c:last.c||S.set.courts[0],kind:last.kind,fmt:last.fmt,time:String(last.time),ext:last.ext||1,etime:last.etime||0,kata:KATA.includes(last.kata)?last.kata:'_',kx:KATA.includes(last.kata)?'':last.kata,p:''});
   const kind=d.kind==='kata'?'kata':'kumite',cl=[...new Set([...S.set.courts,...(e?[e.court]:[])])];
   let h=`<div class="grid2"><form class="box" id="lf" data-kind="${kind}" data-kx="${d.kata==='_'?1:0}"><h3>${e?'部門を直す':'部門（リーグ）を追加'}</h3>
   <label>部門名<input name="n" required placeholder="例：小3 組手" value="${esc(d.n)}"></label>
@@ -922,6 +951,8 @@ function vSetup(){
   <div class="two"><label>コート<select name="c">${cl.map(c=>`<option${d.c===c?' selected':''}>${esc(c)}</option>`).join('')}</select></label>
   <label>種別<select name="kind"><option value="kumite"${kind==='kumite'?' selected':''}>組手</option><option value="kata"${kind==='kata'?' selected':''}>型</option></select></label></div>
   <label>試合の形式<select name="fmt"><option value="rr"${d.fmt==='to'?'':' selected'}>総当たり（全員と対戦）</option><option value="to"${d.fmt==='to'?' selected':''}>トーナメント（勝ち上がり）</option></select></label>
+  <div class="two ok-ku"><label>延長の時間<select name="etime"><option value="0"${+d.etime?'':' selected'}>本戦と同じ</option>${TIMES.map(x=>`<option value="${x}"${+d.etime===x?' selected':''}>${tl(x)}</option>`).join('')}</select></label>
+  <label>延長の回数<select name="ext"><option value="1"${+d.ext===2?'':' selected'}>1回（マスト判定）</option><option value="2"${+d.ext===2?' selected':''}>2回（2回目はマスト判定）</option></select></label></div>
   <label class="ok-ku">試合時間（タイマーに自動で入ります）<select name="time">${TIMES.map(s=>`<option value="${s}"${+d.time===s?' selected':''}>${tl(s)}</option>`).join('')}</select></label>
   <label class="ok-ka">型の名前（時間の代わりに表示します）<select name="kata">${KATA.map(k=>`<option${d.kata===k?' selected':''}>${k}</option>`).join('')}<option value="_"${d.kata==='_'?' selected':''}>その他（下に入力）</option></select></label>
   <label class="ok-ka ok-kx">型の名前（その他）<input name="kx" value="${esc(d.kx||'')}"></label>
@@ -980,7 +1011,9 @@ function vConfig(){
   <div class="row"><button data-act="test">声を試す</button><button data-act="testbuzz">ブザーを試す</button></div></div>
   <div class="box"><h3>進行（全部の端末に共通）</h3>
   <label>大会名（観覧の画面の上に出ます）<input data-f="title" value="${esc(s.title||'')}" placeholder="例：12月 審査会"></label>
-  <label>コート（カンマ区切り）<input data-f="courts" value="${esc(s.courts.join(','))}"></label>
+  <div class="two"><label>コートの数<select data-f="ncourt">${Array.from({length:20},(_,i)=>`<option value="${i+1}"${s.courts.length===i+1?' selected':''}>${i+1}面</option>`).join('')}</select></label>
+  <label>審判の人数（組手の判定）<select data-f="judges"><option value="3"${s.judges===5?'':' selected'}>3審制（2本で勝ち）</option><option value="5"${s.judges===5?' selected':''}>5審制（3本で勝ち）</option></select></label></div>
+  <label>コートの名前（カンマ区切り・20面まで）<input data-f="courts" value="${esc(s.courts.join(','))}"></label>
   <div class="two"><label>左側の色<input data-f="sa" value="${esc(s.sa)}"></label><label>右側の色<input data-f="sb" value="${esc(s.sb)}"></label></div>
   <label class="chk"><input type="checkbox" data-f="auto" ${s.auto?'checked':''}>結果を押したら次の試合を自動で呼び出す</label>
   <label class="chk"><input type="checkbox" data-f="rep" ${s.rep?'checked':''}>コートへの呼び出しを2回繰り返す</label>
@@ -1046,7 +1079,7 @@ function toggleFs(){
 function openEdit(id){
   const m=M(id);if(!m)return;const st=mstate(m);if(st!=='play'&&st!=='done')return;
   const l=L(m.lid),kata=l.kind==='kata',nod=kata||isT(m),md=$('modal'),a=`${esc(S.set.sa)} ${esc(label(m,'a'))}`,b=`${esc(S.set.sb)} ${esc(label(m,'b'))}`,at=`data-act="mres" data-v="${m.id}"`;
-  md.innerHTML=`<div role="dialog" aria-label="結果を直す"><b>${esc(m.court)}コート 第${+m.no}試合　${esc(mtitle(l,m))}</b><button class="wa" ${at} data-r="a" data-h="h">${a} の勝ち</button>${kata?'':`<button class="wa" ${at} data-r="a" data-h="i">${a} の一本勝ち</button>`}<button class="wb" ${at} data-r="b" data-h="h">${b} の勝ち</button>${kata?'':`<button class="wb" ${at} data-r="b" data-h="i">${b} の一本勝ち</button>`}${nod?'':`<button ${at} data-r="d">引分</button>`}<button ${at} data-r="">まだ行っていない状態に戻す</button><button data-act="mclose">閉じる</button></div>`;md.hidden=false;
+  md.innerHTML=`<div role="dialog" aria-label="結果を直す"><b>${esc(m.court)}コート 第${+m.no}試合　${esc(mtitle(l,m))}</b><button class="wa" ${at} data-r="a" data-h="h">${a} の勝ち</button>${kata?'':`<button class="wa" ${at} data-r="a" data-h="i">${a} の一本勝ち</button>`}<button class="wb" ${at} data-r="b" data-h="h">${b} の勝ち</button>${kata?'':`<button class="wb" ${at} data-r="b" data-h="i">${b} の一本勝ち</button>`}<button ${at} data-r="">まだ行っていない状態に戻す</button><button data-act="mclose">閉じる</button></div>`;md.hidden=false;
 }
 
 /* ---- ほかの端末との共有（db） ---- */
@@ -1187,6 +1220,10 @@ document.addEventListener('click',e=>{
     case 'call':{const m=M(v);if(m&&mstate(m)==='play')announce(courtCall(m));break}
     case 'res':win(v,b.dataset.r,'h');break;
     case 'ippon':win(v,b.dataset.r,'i');break;
+    case 'ext':extend(v);break;
+    case 'flag':fl={id:v,a:0,b:0};flagModal();break;
+    case 'flset':if(fl){fl[b.dataset.k]=+v;flagModal()}break;
+    case 'flok':flagOk();break;
     case 'adj':adj(v,b.dataset.k,+b.dataset.s,+b.dataset.d);break;
     case 'tgo':tGo(v);break;
     case 'trs':tReset(v);break;
@@ -1222,15 +1259,18 @@ document.addEventListener('submit',e=>{
   if(e.target.id!=='lf')return;e.preventDefault();const f=new FormData(e.target);
   const n=str(f.get('n')).trim();if(!n)return;
   const kind=f.get('kind')==='kata'?'kata':'kumite',time=+f.get('time')||90,kata=f.get('kata')==='_'?(str(f.get('kx')).trim()||'型'):str(f.get('kata'))||KATA[0];
-  const data={name:n,kana:str(f.get('k')).trim(),court:str(f.get('c'))||S.set.courts[0],kind,fmt:f.get('fmt')==='to'?'to':'rr',time,kata};
+  const ext=+f.get('ext')===2?2:1,etime=TIMES.includes(+f.get('etime'))?+f.get('etime'):0;
+  const data={name:n,kana:str(f.get('k')).trim(),court:str(f.get('c'))||S.set.courts[0],kind,fmt:f.get('fmt')==='to'?'to':'rr',time,kata,ext,etime};
   if(editId&&L(editId)){const l=L(editId),was=sig(l);Object.assign(l,data,{players:parsePlayers(f.get('p'),l.players)});if(S.matches.length&&sig(l)!==was)S.dirty=true;editId=null}
   else{S.leagues.push(Object.assign({id:uid(),players:parsePlayers(f.get('p'))},data));if(S.matches.length)S.dirty=true}
-  Object.assign(last,{c:data.court,kind,time,kata,fmt:data.fmt});fd=null;kindTouched=false;touchBase();render();toast('保存しました');
+  Object.assign(last,{c:data.court,kind,time,kata,fmt:data.fmt,ext,etime});fd=null;kindTouched=false;touchBase();render();toast('保存しました');
 });
 document.addEventListener('change',e=>{
   const t=e.target;if(!t||!t.dataset)return;
-  if(t.dataset.f){const k=t.dataset.f;let v=t.type==='checkbox'?t.checked:t.value;
-    if(k==='courts'){v=String(v).split(/[,，、]/).map(s=>s.trim().replace(/[.\/$#\[\]]/g,'')).filter(Boolean);if(!v.length)v=['A','B']}
+  if(t.dataset.f){let k=t.dataset.f,v=t.type==='checkbox'?t.checked:t.value;
+    if(k==='ncourt'){const n=Math.min(20,Math.max(1,+v||2)),AL='ABCDEFGHIJKLMNOPQRST';const cs=S.set.courts.slice(0,n);for(const x of AL)if(cs.length<n&&!cs.includes(x))cs.push(x);v=cs;k='courts'}
+    if(k==='judges')v=+v===5?5:3;
+    if(k==='courts'&&!Array.isArray(v)){v=String(v).split(/[,，、]/).map(s=>s.trim().replace(/[.\/$#\[\]]/g,'')).filter(Boolean).slice(0,20);if(!v.length)v=['A','B']}
     if(k==='ahead')v=ci(v,10)||5;
     if(k==='sa'||k==='sb')v=String(v).trim()||(k==='sa'?'赤':'白');
     if(k==='title')v=String(v).trim().slice(0,60);
