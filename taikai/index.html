@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>大会進行システム</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 試合場の本部席。速く確実に押せる、遠くからも読める。
    IDEA: 会場正面の得点板と、本部の進行表。赤と白の2色が主役。
@@ -164,6 +164,7 @@ td.cell{cursor:pointer;font-size:20px;font-weight:900;min-width:56px;line-height
 td.cell small{display:block;font-size:13px}
 td.cell:hover{outline:2px solid var(--red);outline-offset:-2px}
 td.x{background:var(--wbg)}
+.qrw{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.qrw>div{flex:1;min-width:200px;display:grid;gap:6px}svg.qr{width:150px;height:150px;flex:none;border:1px solid var(--line,#ddd)}
 td.wo{font-size:13px;color:var(--mut);white-space:nowrap}
 td.win{color:var(--red)}td.pend{font-size:13px;color:var(--mut);font-weight:500}
 td.nm{text-align:left;font-weight:700}
@@ -234,9 +235,77 @@ td.rk{font-size:20px;font-weight:900}
 <div id="modal" class="modal" hidden></div>
 <div id="toast" class="toast" role="status" hidden></div>
 
+<style>
+/* ==== デザイン：ARENA（夜の試合場。黒地に深紅と金、斜めに切った札、光る数字） ==== */
+:root{color-scheme:dark;--bg:#0a0c11;--card:#12161f;--card2:#181d28;--ink:#eef1f6;--mut:#8f97a8;--line:#262d3b;--red:#e3203a;--red2:#9e0f22;--gold:#f0b43c;--redbg:#2b0e15;--wbg:#1a1f2a;--ok:#57d68d;--okbg:#10261a;--num:"Oxanium","Zen Kaku Gothic New",sans-serif}
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(227,32,58,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(240,180,60,.08),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 14px),var(--bg);background-attachment:fixed}
+header{background:linear-gradient(180deg,#05060a,rgba(5,6,10,.85));color:var(--ink);border-bottom:1px solid var(--line);position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--red),var(--gold) 40%,transparent 80%)}
+header h1{letter-spacing:.02em}header h1 b{color:var(--gold)}
+header p{color:var(--mut);opacity:1}
+nav{gap:6px;padding-bottom:8px}
+nav button{color:var(--mut);opacity:1;border-radius:10px;min-height:40px;padding:6px 14px;border:1px solid transparent;transition:color .15s,background .15s}
+nav button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+nav button[aria-current=true]{background:linear-gradient(180deg,rgba(227,32,58,.22),rgba(227,32,58,.08));color:#fff;border-color:rgba(227,32,58,.6);box-shadow:0 0 18px rgba(227,32,58,.25) inset}
+.pill{border-color:var(--line);background:rgba(255,255,255,.04)}
+button{border-radius:12px;border:1px solid var(--line);background:var(--card2);transition:transform .06s,filter .15s,box-shadow .15s}
+button:not(:disabled):hover{filter:brightness(1.12)}button:not(:disabled):active{transform:translateY(1px)}
+input,select,textarea{background:#0d1118;border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold)}
+.pri,.wa{background:linear-gradient(180deg,#f0344c,var(--red2));color:#fff;border-color:#ff5a6e;box-shadow:0 6px 18px rgba(227,32,58,.28)}
+.wb{background:linear-gradient(180deg,#ffffff,#d9dde5);color:#0b0d12;border-color:#fff;box-shadow:0 6px 18px rgba(255,255,255,.12)}
+.call{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+.box,.court,.kc,.aw,.kd2,.kf{background:linear-gradient(180deg,var(--card2),var(--card));border-color:var(--line)}
+.warn{background:linear-gradient(90deg,rgba(227,32,58,.18),rgba(227,32,58,.05));border-color:rgba(227,32,58,.6)}
+/* コートのボード */
+.court{border-radius:18px;position:relative;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.court::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--red),transparent 45%,transparent 55%,#fff)}
+.ch h2{font-family:var(--num);font-weight:800;letter-spacing:.04em;display:inline-flex;align-items:center;gap:.3em}
+.ch h2::before{content:"";width:.28em;height:.9em;background:var(--gold);transform:skewX(-18deg);box-shadow:0 0 14px rgba(240,180,60,.6)}
+.no b{font-family:var(--num);color:var(--gold)}
+.pb{height:6px;background:#0d1118}.pb i{background:linear-gradient(90deg,var(--red),var(--gold))}
+.np{border-radius:0;padding:.5em .9em;position:relative;border:0!important}
+.np.sa{background:linear-gradient(120deg,#ff3a52,#b3112a 60%,#7c0a1c);color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - .45em) 100%,0 100%);box-shadow:0 0 0 1px rgba(255,80,100,.5) inset}
+.np.sb{background:linear-gradient(240deg,#ffffff,#e4e7ee 60%,#c6cbd6);color:#0b0d12;clip-path:polygon(.45em 0,100% 0,100% 100%,0 100%);text-align:right}
+.np.sb .mk{justify-content:flex-end}
+.np .tag{letter-spacing:.2em;opacity:.85}
+.np .nm{text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.np .mk{gap:4px 18px;margin-top:.15em}
+.lp{display:inline-flex;align-items:center;gap:.28em}.lp em{font-style:normal;font-size:.72em;opacity:.85;margin-right:.15em}
+.lp i{width:.62em;height:.62em;border-radius:50%;border:2px solid currentColor;opacity:.45;display:inline-block}
+.lp.pn i{border-radius:2px;transform:rotate(45deg) scale(.85)}
+.lp i.on{opacity:1;background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px rgba(240,180,60,.9)}
+.np.sb .lp i.on{background:#0b0d12;border-color:#0b0d12;box-shadow:0 0 0 2px var(--gold)}
+.lp.pn i.on,.np.sb .lp.pn i.on{background:#ff2d4a;border-color:#ff2d4a;box-shadow:0 0 10px rgba(255,45,74,.9)}
+.mid .lb{color:var(--mut);letter-spacing:.2em}
+.tm{font-family:var(--num);font-weight:800;color:#fff;letter-spacing:.04em;text-shadow:0 0 24px rgba(255,255,255,.25),0 0 2px rgba(255,255,255,.6);position:relative;padding-bottom:.12em;display:inline-block;min-width:4.2ch}
+.tm::after{content:"";position:absolute;left:0;bottom:0;height:max(4px,.045em);width:calc(var(--p,1)*100%);border-radius:9px;background:linear-gradient(90deg,var(--gold),#fff);box-shadow:0 0 12px rgba(240,180,60,.7);transition:width .25s linear}
+.tm.low{color:#ff3a52;text-shadow:0 0 28px rgba(255,58,82,.6)}.tm.low::after{background:#ff3a52}
+.tm.fin{color:#ff3a52;text-shadow:0 0 32px rgba(255,58,82,.8)}
+.kt{font-weight:900;background:linear-gradient(180deg,#fff,#f6d690);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(240,180,60,.25))}
+.court.big{background:radial-gradient(800px 380px at 50% 40%,rgba(255,255,255,.04),transparent 70%),linear-gradient(180deg,#0f131b,#07090d)}
+.court.big .names.k3{align-items:stretch}
+.scol.ca{background:rgba(227,32,58,.12);border:1px solid rgba(227,32,58,.35)}.scol.cb{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.18)}
+.next{border-top:1px solid var(--line)}.next span:first-child{color:var(--gold)}
+/* 観覧 */
+.kt0 h2{font-family:var(--num),"Zen Kaku Gothic New",sans-serif;background:linear-gradient(90deg,#fff,#f6d690);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kc{border-radius:18px;position:relative;overflow:hidden}.kc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--red),transparent 45%,transparent 55%,#fff)}
+.kch h3{font-family:var(--num);letter-spacing:.04em}
+.kvs .ka{background:linear-gradient(120deg,#ff3a52,#b3112a 60%,#7c0a1c);color:#fff;border:0;border-radius:4px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}.kvs .kb{background:linear-gradient(240deg,#fff,#d9dde5);color:#0b0d12;border:0;border-radius:4px;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%)}.kvs .kx{color:var(--gold);font-family:var(--num)}
+.knx b{font-family:var(--num);color:var(--gold)}
+/* 表 */
+table{border-color:var(--line)}th{background:#0d1118}td.cell.win{background:rgba(240,180,60,.12)}
+svg.qr{border-radius:10px;border:4px solid #fff}
+@media (prefers-reduced-motion:reduce){.tm::after{transition:none}}
+</style>
+<script>/* lean-qr 2.7.4 — MIT License, Copyright (c) 2021-2025 David Evans */
+(()=>{var W=[.2,.375,.5555555555555556,.6666666666666666],Z=(e,t)=>r=>{let s=4*e+r-4,l="*-04-39?2$%%$%%'$%''%'''%')(%'))%(++'(++'(+.'+-.',/3',33)-/5)-43).36)058*18<+37<+4:<,4:E,5<A-7>C/8@F/:EH/<EK0=FM1?IP2@KS3BNV4DPY5FS\\6HV_6IXb7K[e8N^i9Pam;Rdp<Tgt".charCodeAt(s)-35,h=s>8?l:1,n=t/h|0,o=t%h,f=h-o,i=s>8?n*W[r]+(e>5)&-2:l,c=n-i;return{t:f*c+o*c+o,o:[[f,c],[o,c+1]],i}};var D=e=>new Uint8Array(e),$=e=>{let t=new Error(`lean-qr error ${e}`);throw t.code=e,t},A=e=>"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:".indexOf(e),b=e=>e.charCodeAt(0),O=(...e)=>(t,r)=>e.forEach(s=>s(t,r)),Q=e=>t=>{t.eci!==e&&(t.push(7,4),e<128?t.push(e,8):e<16384?t.push(32768|e,16):t.push(12582912|e,24),t.eci=e)},H=e=>(t,r)=>{t.push(4,4),t.push(e.length,8+8*(r>9)),e.forEach(s=>t.push(s,8))},E=(e,t,r,s,l=(n,o)=>r(n.length,o),h=s?n=>O(Q(s),e(n)):e)=>(h.test=t,h.l=r,h.est=l,h.eci=s&&[s],h),j=E(e=>(t,r)=>{t.push(1,4),t.push(e.length,10+2*(r>26)+2*(r>9));let s=0;for(;s<e.length-2;s+=3)t.push(+e.slice(s,s+3),10);s<e.length-1?t.push(+e.slice(s),7):s<e.length&&t.push(+e[s],4)},e=>/[0-9]/.test(e),(e,t)=>14+2*(t>26)+2*(t>9)+10*e/3),B=E(e=>(t,r)=>{t.push(2,4),t.push(e.length,9+2*(r>26)+2*(r>9));let s=0;for(;s<e.length-1;s+=2)t.push(45*A(e[s])+A(e[s+1]),11);s<e.length&&t.push(A(e[s]),6)},e=>A(e)>=0,(e,t)=>13+2*(t>26)+2*(t>9)+5.5*e),C=E(e=>H([...e].map(b)),e=>b(e)<128,(e,t)=>12+8*(t>9)+8*e);C._=!0,C.u=!0;var N=E(C,e=>b(e)<256,C.l,3);N._=!0;var X=new TextEncoder,P=E(e=>H(X.encode(e)),()=>1,0,26,(e,t)=>12+8*(t>9)+8*X.encode(e).length);P._=!0;var y=()=>{let e=new Map,t=new TextDecoder("sjis"),r=D(2);for(let s=0;s<7973;++s)r[0]=s/192+129+64*(s>5951),r[1]=s%192+64,e.set(t.decode(r),s);return e.delete("\uFFFD"),y=()=>e,e},R=E(e=>(t,r)=>{t.push(8,4),t.push(e.length,8+2*(r>26)+2*(r>9));for(let s of e)t.push(y().get(s),13)},e=>y().has(e),(e,t)=>12+2*(t>26)+2*(t>9)+13*e);R._=!0;var k=[j,B,C,N,R,P],ee={auto:(e,{modes:t=k}={})=>(r,s)=>{var c;let l=t.map((a,p)=>{let g=new Map,d=(u,m)=>(g.has(u)||g.set(u,m(u,s)),g.get(u));return{m:a,h:1<<p,C:a.est("",s),S:a.l?(u,m)=>d(m-u,a.l):(u,m)=>d(e.slice(u,m),a.est)}}),h=[{v:0}],n=0,o=0,f=-1;for(let a of[...e,""]){let p=0;if(a)for(let g of l)g.m.test(a)&&(p|=g.h);if(!a||p!==f){if(f!==-1){let g=new Set(h.map(u=>u.D)),d=[];for(let{m:u,C:m,S:I,h:v}of l)if(f&v){let U=I(n,o);for(let K of(c=u.eci)!=null?c:g)if(!u.u||!K){let _;for(let w of h)if(w.D===K||u.eci){let x=w.m===u&&w.D===K,F=x?w.V:w,T=u._&&x?w.v+U-m:F.v+12*(F.D!==K)+(x?I(x?w.$:n,o):U);(!_||T<_.v)&&(_={$:x?w.$:n,V:F,m:u,D:K,A:o,v:T})}_&&d.push(_)}}h=d}f=p,n=o}o+=a.length}h.length||$(5);let i=[];for(let a=h.reduce((p,g)=>g.v<p.v?g:p);a.m;a=a.V)i.push(a.m(e.slice(a.$,a.A)));i.reverse().forEach(a=>a(r,s))},multi:O,eci:Q,bytes:H,numeric:j,alphaNumeric:B,ascii:C,iso8859_1:N,shift_jis:R,utf8:P},te=()=>({F:D(2956),I:0,push(e,t){for(let r=t,s=8-(7&this.I);r>0;r-=s,s=8)this.F[this.I>>3]|=e<<s>>r,this.I+=r<s?r:s}}),L=(e,t=e*e,r=D(t))=>({size:e,K:r,get:(s,l)=>s>=0&&s<e&&!!(1&r[l*e+s]),toString({on:s="##",off:l="  ",lf:h=`
+`,pad:n=4,padX:o=n,padY:f=n}={}){let i="";for(let c=-f;c<e+f;++c){for(let a=-o;a<e+o;++a)i+=this.get(a,c)?s:l;i+=h}return i},toImageData(s,{on:l=[0,0,0],off:h=[0,0,0,0],pad:n=4,padX:o=n,padY:f=n}={}){let i=e+2*o,c=e+2*f,a=s.createImageData(i,c),p=new Uint32Array(a.data.buffer);a.data.set([...l,255]);let g=p[0];a.data.set([...h,255]);let d=p[0];for(let u=0;u<c;++u)for(let m=0;m<i;++m)p[u*i+m]=this.get(m-o,u-f)?g:d;return a},toCanvas(s,l){let h=s.getContext("2d"),n=this.toImageData(h,l);s.width=n.width,s.height=n.height,h.putImageData(n,0,0)},toDataURL({type:s="image/png",scale:l=1,...h}={}){let n=document.createElement("canvas"),o=n.getContext("2d"),f=this.toImageData(o,h);return n.width=f.width*l,n.height=f.height*l,o.putImageData(f,0,0),o.imageSmoothingEnabled=!1,o.globalCompositeOperation="copy",o.drawImage(n,0,0,f.width,f.height,0,0,n.width,n.height),n.toDataURL(s,1)}}),S=[(e,t)=>1&(e^t),(e,t)=>1&t,e=>e%3,(e,t)=>(e+t)%3,(e,t)=>1&(e/3^t>>1),(e,t)=>(e&t&1)+e*t%3,(e,t)=>(e&t)+e*t%3&1,(e,t)=>(e^t)+e*t%3&1],V=D(511);for(let e=0,t=1;e<255;t=2*t^285*(t>127))V[V[t+255]=e++]=t;var q=e=>V[e%255],G=e=>V[e+255],se=(e,t)=>{let r=D(e.length+t.length-1);for(let s=0;s<e.length;++s)for(let l=0;l<t.length;++l)r[s+l]^=q(e[s]+t[l]);return r.map(G)},ne=(e,t)=>{let r=D(e.length+t.length-1);r.set(e,0);for(let s=0;s<e.length;++s)if(r[s]){let l=G(r[s]);for(let h=0;h<t.length;++h)r[s+h]^=q(t[h]+l)}return r.slice(e.length)},M=[[0],[0,0]];for(let e=1;e<30;++e)M.push(se(M[e],[0,e]));var re=(e,t)=>{let r=[[],[]],s=0,l=0;for(let[n,o]of t.o)for(let f=0;f<n;++f,s+=o){let i=e.slice(s,s+o);r[0].push(i),r[1].push(ne(i,M[t.i])),l+=o+t.i}let h=D(l);l=0;for(let n of r)for(let o=0,f=-1;f<l;++o){f=l;for(let i of n)o<i.length&&(h[l++]=i[o])}return h},J=(e,t,r)=>{let s=e<<=r;for(let l=134217728;l>>=1;)s&l&&(s^=t*(l>>r));return s|e},oe=({size:e,K:t},r)=>{let s=(n,o,f,i)=>{for(;f-- >0;n+=e)t.fill(i,n,n+o)},l=(n,o,f)=>{for(let i=0;i++<3;f-=2)s(o*e+n-(f>>1)*(e+1),f,f,2|i)},h=2*((e-13)/(1+(r/7|0))/2+.75|0);if(r>1)for(let n=e-7;n>8;n-=h){for(let o=n;o>8;o-=h)l(n,o,5);n<e-7&&l(n,6,5)}if(r>6)for(let n=J(r,7973,12),o=1;o<7;++o)for(let f=12;f-- >9;n>>=1)t[o*e-f]=2|1&n;s(7,2,9,2),s(e-8,8,9,2);for(let n=0;n<e;++n)t[6*e+n]=3^1&n;l(3,3,7),l(e-4,3,7);for(let n=0;n<e;++n)for(let o=n;o<e;++o)t[o*e+n]=t[n*e+o];t[(e-8)*e+8]=3},le=({size:e,K:t})=>{let r=[];for(let s=e-2,l=e,h=-1;s>=0;s-=2){for(s===5&&(s=4);l+=h,l!==-1&&l!==e;){let n=l*e+s;t[n+1]||r.push(n+1),t[n]||r.push(n)}h*=-1}return r},he=({K:e},t,r)=>t.forEach((s,l)=>e[s]=r[l>>3]>>(7&~l)&1),fe=({size:e,K:t},r,s,l)=>{for(let n=0;n<e;++n)for(let o=0;o<e;++o){let f=n*e+o;t[f]^=!(r(o,n)||2&t[f])}let h=21522^J((1^l)<<3|s,1335,10);for(let n=0;n++<8;h>>=1)t[(n-(n<7))*e+8]=1&h,t[9*e-n]=1&h;for(let n=8;--n,h;h>>=1)t[8*e+n-(n<7)]=1&h,t[(e-n)*e+8]=1&h},ie=({size:e,K:t},r=0,s=0)=>{for(let l=0;l<e;++l){for(let h=0;h<2;++h)for(let n,o=0,f=0,i=2;o<e;++o){let c=1&t[h?l*e+o:o*e+l];s+=c,f=(f>>1|2098176)&(3047517^c-1),2049&f&&(r+=40),c^i&&(n=0),i=c,r+=++n===5?3:n>5}if(l)for(let h=e+l,n=5*t[l-1]^t[l];h<e*e;h+=e){let o=5*t[h-1]^t[h];r+=3*!(1&(n|o)|4&(n^o)),n=o}}return r+10*(10*Math.abs(s/(e*e)-1)|0)},Y=[],z=(e=$(1),{minCorrectionLevel:t=0,maxCorrectionLevel:r=3,minVersion:s=1,maxVersion:l=40,mask:h,trailer:n=60433,...o}={})=>{r<t&&$(3),l<s&&$(2),typeof e=="string"&&(e=ee.auto(e,o));for(let f=s,i=0;f<=l;++f){let c=Y[f];c||(Y[f]=c=L(4*f+17),oe(c,f),c.p=le(c));let a=Z(f,c.p.length>>3);if(8*a(t).t<i)continue;let p=te();e(p,f),i=p.I;for(let g=r;g>=t;--g){let d=a(g);if(8*d.t<i)continue;for(p.I=i+11&-8;p.I<8*d.t;)p.push(n,16);let u=L(c.size,c.K);return he(u,c.p,re(p.F,d)),(S[h]?[S[h]]:S).map((m,I)=>{let v=L(u.size,u.K);return fe(v,m,h!=null?h:I,g),v.s=S[h]?0:ie(v),v}).reduce((m,I)=>I.s<m.s?I:m)}}$(4)};z.with=(...e)=>(t,r)=>z(t,{modes:[...k,...e],...r});window.LQR=z;})();
+</script>
 <script>
 {
-const K='tsukamoto-taikai-v1',KD=K+'-dev',KB=K+'-bak';
+const VIEWLINK=(()=>{try{const q=new URLSearchParams(location.search);return !!q.get('k')&&!q.get('a')}catch(e){return false}})();
+const K='tsukamoto-taikai-v1'+(VIEWLINK?'-view':''),KD=K+'-dev',KB=K+'-bak',KF='tsukamoto-taikai-v1-fb';
 const $=id=>document.getElementById(id);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -304,7 +373,62 @@ const TABS=['run','hikae','kanran','league','setup','medal','config'];
 let tab='run',fc=null,noctl=false,wc=null,hist=[],editId=null,delArm=null,resetArm=false,genArm=false,manOpen={},fd=null,kindTouched=false,lockUntil=0,vq='',kclean=false,vonly=false;
 const kopen=new Set();
 const last={c:'',kind:'kumite',time:90,kata:KATA[0],fmt:'rr'};
-let sync=(window.claude&&window.claude.use)?'boot':'off';
+/* ---- Claudeの外（GitHub Pages など）での共有：Firebase Realtime Database（REST） ---- */
+const rnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return [...a].map(x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')};
+const okKey=k=>/^[a-z0-9]{16,40}$/.test(k||'');
+const okHost=h=>/^[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/.test(h||'')||/^127\.0\.0\.1:\d+$/.test(h||'');
+function hostOf(t){t=String(t||'').trim();if(!t)return'';try{if(!/^https?:\/\//.test(t))t='https://'+t;const u=new URL(t);return okHost(u.host)?u.host:''}catch(e){return''}}
+let FB=null,fbJoined=false,fbArm=false;
+(function(){
+  if(window.claude)return;
+  try{const q=new URLSearchParams(location.search),d=q.get('d'),k=q.get('k'),a=q.get('a');
+    if(okHost(d)&&okKey(k)){
+      if(okKey(a)){FB={d,a,v:k};localStorage.setItem(KF,JSON.stringify(FB));fbJoined=true;history.replaceState(null,'',location.pathname+location.hash)}
+      else{FB={d,a:null,v:k};vonly=true;tab='kanran'}
+      return}}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem(KF)||'null');if(o&&okHost(o.d)&&okKey(o.a)&&okKey(o.v))FB={d:o.d,a:o.a,v:o.v}}catch(e){}
+})();
+const fbBase=c=>(/^127\./.test(c.d)?'http://':'https://')+c.d+'/';
+const fbView=()=>location.origin+location.pathname+'?k='+FB.v+'&d='+encodeURIComponent(FB.d)+'#kanran';
+const fbAdmin=()=>location.origin+location.pathname+'?a='+FB.a+'&k='+FB.v+'&d='+encodeURIComponent(FB.d);
+const fbRules=c=>JSON.stringify({rules:{'.read':false,'.write':false,adm:{[c.a]:{'.read':true,'.write':true}},pub:{[c.v]:{'.read':true,'.write':`newData.parent().parent().child('adm').child('${c.a}').child('pn').val() !== root.child('adm').child('${c.a}').child('pn').val()`}}}},null,2);
+function setAt(t,p,v){const ks=String(p||'').split('/').filter(Boolean);if(!ks.length)return v===undefined?null:v;
+  const r=t&&typeof t==='object'?Object.assign({},t):{};let o=r;
+  for(let i=0;i<ks.length-1;i++){const k=ks[i];o[k]=o[k]&&typeof o[k]==='object'?Object.assign({},o[k]):{};o=o[k]}
+  const k=ks[ks.length-1];if(v===null||v===undefined)delete o[k];else o[k]=v;return r}
+/* artifact の db と同じ形（doc → set／update／onSnapshot）で Firebase を使う。
+   運営：adm/〈運営の鍵〉に書き、同じ内容を pub/〈見る鍵〉にも書く。参加者：pub/〈見る鍵〉を読むだけ */
+function fbDb(c){
+  const B=fbBase(c),root=c.a?'adm/'+c.a:'pub/'+c.v,E=(code)=>Object.assign(new Error(code),{code});
+  const st=r=>r.status===401||r.status===403?'permission_denied':r.status===400?'invalid_argument':r.status===429?'resource_exhausted':'unavailable';
+  async function patch(b){
+    if(!c.a)throw E('invalid_argument');b['adm/'+c.a+'/pn']=Math.random();
+    let r;try{r=await fetch(B+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)})}catch(e){throw E('unavailable')}
+    if(!r.ok)throw E(st(r));
+  }
+  return{doc(path){const name=path.split('/').pop(),isB=name==='base';
+    const enc=o=>isB?{u:o.u,tid:o.tid,j:JSON.stringify(o)}:o,dec=v=>{if(!isB)return v;try{return v&&typeof v.j==='string'?JSON.parse(v.j):null}catch(e){return null}};
+    const both=(sub,v,b)=>{b['adm/'+c.a+'/'+name+sub]=v;b['pub/'+c.v+'/'+name+sub]=v};
+    return{
+      set:o=>{const b={};both('',enc(clone(o)),b);return patch(b)},
+      update:p=>{const b={};for(const k in p){const v=p[k];if(k==='ann'||!v||typeof v!=='object')both('/'+k,v,b);else for(const id in v)both('/'+k+'/'+id,v[id],b)}return patch(b)},
+      onSnapshot(cb,onErr){
+        let tree=null,es=null,dead=false;
+        const emit=()=>{const d=dec(tree);cb({exists:d!==null&&d!==undefined,data:()=>clone(d),metadata:{fromCache:false}})};
+        const stop=()=>{dead=true;try{es&&es.close()}catch(e){}};
+        const fail=async()=>{if(dead)return;stop();let code='unavailable';try{const r=await fetch(B+root+'/'+name+'.json?shallow=true');if(!r.ok)code=st(r)}catch(e){}onErr(E(code))};
+        try{es=new EventSource(B+root+'/'+name+'.json')}catch(e){setTimeout(fail,0);return stop}
+        const on=(ev,f)=>es.addEventListener(ev,e=>{if(dead)return;let m;try{m=JSON.parse(e.data)}catch(_){return}if(m&&typeof m==='object')f(m)});
+        on('put',m=>{tree=setAt(tree,m.path,m.data);emit()});
+        on('patch',m=>{const base=m.path==='/'?'':m.path;for(const k in m.data||{})tree=setAt(tree,base+'/'+k,m.data[k]);emit()});
+        es.addEventListener('cancel',fail);es.addEventListener('auth_revoked',fail);
+        es.onerror=()=>{if(!dead&&es.readyState===2)fail()};
+        return stop}
+    }}};
+}
+function qrSvg(text){try{const c=window.LQR(text),n=c.size,q=3;let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(c.get(x,y))d+=`M${x+q} ${y+q}h1v1h-1z`;
+  return `<svg class="qr" viewBox="0 0 ${n+2*q} ${n+2*q}" shape-rendering="crispEdges" role="img" aria-label="QRコード"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}catch(e){return''}}
+let sync=(window.claude&&window.claude.use)||FB?'boot':'off';
 
 const L=id=>S.leagues.find(l=>l.id===id);
 const M=id=>S.matches.find(m=>m.id===id);
@@ -404,7 +528,7 @@ function announce(text){
   if(!LS.spk)toast(DB&&canWrite?'音を出す設定の端末で読み上げます':'この端末は音を出さない設定です（設定・保存で変えられます）');
 }
 function hear(a){
-  if(!a||typeof a.id!=='string'||heard.has(a.id))return;heard.add(a.id);
+  if(!a||typeof a.id!=='string'||heard.has(a.id))return;heard.add(a.id);if(vonly)return;
   if(a.by===LS.id||!LS.spk||typeof a.x!=='string')return;
   if(Math.abs(Date.now()-(+a.at||0))>120000)return;
   speak(a.x.slice(0,1800));
@@ -593,7 +717,7 @@ function tReset(c,d){const t=tmr(c);if(!t)return;const dur=Math.max(1,+d||t.dur)
 const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function tick(){
   let re=false;
-  document.querySelectorAll('[data-tm]').forEach(el=>{const t=tmr(el.dataset.tm);if(!t)return;const l=tleft(t),s=fmt(l);if(el.textContent!==s)el.textContent=s;el.classList.toggle('low',trun(t)&&l<=10000)});
+  document.querySelectorAll('[data-tm]').forEach(el=>{const t=tmr(el.dataset.tm);if(!t)return;const l=tleft(t),s=fmt(l);if(el.textContent!==s)el.textContent=s;el.style.setProperty('--p',Math.max(0,Math.min(1,l/((+t.dur||90)*1000))));el.classList.toggle('low',trun(t)&&l<=10000)});
   new Set([...S.set.courts,...Object.keys(S.live.t)]).forEach(c=>{
     const t=tmr(c),run=!!(t&&trun(t));
     if(wasRun[c]&&!run&&t&&t.endAt&&tfin(t)){buzz();toast(`${c}コート：時間です`);re=true}
@@ -617,7 +741,8 @@ function vRun(){
 }
 function nameP(cls,tag,p,r,i,kata){
   const wa=r.wa[i],pe=r.pe[i];
-  const mk=kata?'':`<div class="mk">${wa?`<span>技あり ${'●'.repeat(wa)}${'○'.repeat(2-wa)}</span>`:''}${pe?`<span>減点 ${'▲'.repeat(pe)}${'△'.repeat(3-pe)}</span>`:''}</div>`;
+  const lamp=(n,max,k)=>Array.from({length:max},(_,j)=>`<i class="${j<n?'on':''}"></i>`).join('');
+  const mk=kata?'':`<div class="mk"><span class="lp wz" aria-label="技あり ${wa}"><em>技あり</em>${lamp(wa,2)}</span><span class="lp pn" aria-label="減点 ${pe}"><em>減点</em>${lamp(pe,3)}</span></div>`;
   return `<div class="np ${cls}"><span class="tag">${esc(tag)}</span><div class="nm">${esc(p.name)}</div><div class="kn">${esc(p.kana||'')}</div>${mk}</div>`;
 }
 function scol(m,r,i){
@@ -636,7 +761,7 @@ function courtHTML(c,big){
   let tc='';
   if(kata)h+=`<div class="names">${na}${nb}</div><div class="mid"><div class="lb">型</div><div class="kt">${esc(l.kata)}</div></div>`;
   else{const t=tmr(c),fin=tfin(t),run=trun(t),ds=TIMES.includes(t.dur)?TIMES:[...TIMES,t.dur];
-    const mid=`<div class="mid"><div class="tm${fin?' fin':''}" data-tm="${ec}" role="timer">${fmt(tleft(t))}</div>${fin?'<div class="lb up">時間です</div>':''}</div>`;
+    const mid=`<div class="mid"><div class="tm${fin?' fin':''}" data-tm="${ec}" role="timer" style="--p:${Math.max(0,Math.min(1,tleft(t)/((+t.dur||90)*1000)))}">${fmt(tleft(t))}</div>${fin?'<div class="lb up">時間です</div>':''}</div>`;
     h+=big?`<div class="names k3">${na}${mid}${nb}</div>`:`<div class="names">${na}${nb}</div>${mid}`;
     tc=`<button class="go ${run?'call':'pri'}" data-act="tgo" data-v="${ec}">${run?'ストップ':'スタート'}</button><button data-act="trs" data-v="${ec}">リセット</button><label class="inl">時間<select data-tsel="${ec}" aria-label="${ec}コートの試合時間">${ds.map(x=>`<option value="${x}"${x===t.dur?' selected':''}>${tl(x)}</option>`).join('')}</select></label>${big?'<span class="mut sm">スペースキーでもスタート・ストップ</span>':''}`}
   if(!noctl){
@@ -837,7 +962,9 @@ function vMedal(){
 /* ---- 画面：設定・保存 ---- */
 function vConfig(){
   const vs=voices(),bk=getBak(),s=S.set;
-  const st={boot:'共有の準備をしています…',wait:'共有データを確認しています…',on:'ほかの端末と共有中です。同じClaudeアカウントでこのページを開いた端末どうしで、試合順・結果・着席・タイマーが自動でそろいます。控え席の端末は「控え席」タブを開いて使ってください。',slow:'共有先に今つながっていません。この端末のデータで動いていて、つながると自動で送ります。',ro:'この端末は見るだけの権限です。ここで入力した内容は、ほかの端末には届きません。',err:'共有が止まりました。この端末のデータで動いています。ページを開き直すと再接続します。',off:'今はこの端末だけで動いています（共有は使えない状態です）。'}[sync];
+  const fbOn=FB&&!window.claude;
+  const st0={boot:'共有の準備をしています…',wait:'共有データを確認しています…',on:'ほかの端末と共有中です。同じClaudeアカウントでこのページを開いた端末どうしで、試合順・結果・着席・タイマーが自動でそろいます。控え席の端末は「控え席」タブを開いて使ってください。',slow:'共有先に今つながっていません。この端末のデータで動いていて、つながると自動で送ります。',ro:'この端末は見るだけの権限です。ここで入力した内容は、ほかの端末には届きません。',err:'共有が止まりました。この端末のデータで動いています。ページを開き直すと再接続します。',off:'今はこの端末だけで動いています（共有は使えない状態です）。'}[sync];
+  const st=fbOn&&sync==='on'?'Firebaseで共有中です。「運営の端末を加えるリンク」で開いた端末どうしで、試合順・結果・着席・タイマーが自動でそろいます。参加者は「見るだけのリンク」で観覧の画面を見られます。':fbOn&&sync==='err'?'Firebaseにつながりません。下の「Firebaseのルール」を貼り付けたか確かめて、「つなぎ直す」を押してください。この端末のデータで動いています。':st0;
   return dirtyHTML()+`<div class="grid2"><div class="box"><h3>音（この端末だけの設定）</h3>
   <label class="chk"><input type="checkbox" data-ls="spk" ${LS.spk?'checked':''}>この端末から音を出す</label>
   <p class="sm mut" style="margin:0">2台以上で使うときは、スピーカーにつないだ1台だけオンにします。オフの端末で「呼び出し」を押すと、オンの端末が読み上げます。</p>
@@ -863,7 +990,27 @@ function vConfig(){
   <button data-act="copy">控えをコピー</button>
   <label>控えから戻す（貼り付けて「読み込む」）<textarea id="im" rows="3"></textarea></label><button data-act="imp">読み込む</button>
   ${bk?`<button data-act="restore">置き換わる前のデータに戻す（${new Date(bk.at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} 時点）</button>`:''}
-  <button data-act="reset">${resetArm?'もう一度押すと全部消えます':'全データを消して新しい大会を始める'}</button></div></div>`;
+  <button data-act="reset">${resetArm?'もう一度押すと全部消えます':'全データを消して新しい大会を始める'}</button></div>${window.claude?'':fbBox()}</div>`;
+}
+
+function fbBox(){
+  if(!FB)return `<div class="box"><h3>ほかの端末・参加者のスマホと共有（Firebase）</h3>
+  <p style="margin:0">今はこの端末だけで動いています。GoogleのFirebaseにデータベースを用意すると、運営の端末どうし（控え席など）と、参加者のスマホ（見るだけ）に結果が届きます。</p>
+  <label>データベースのURL<input id="fbu" placeholder="https://〇〇-default-rtdb.asia-southeast1.firebasedatabase.app"></label>
+  <button class="pri" data-act="fbnew">この設定で共有を始める</button>
+  <p class="sm mut" style="margin:0">ほかの運営の端末は、ここで始めずに、最初の端末に出る「運営の端末を加えるリンク」から開いてください（ここで始めると別の共有になります）。</p></div>`;
+  const v=fbView(),a=fbAdmin();
+  return `<div class="box"><h3>共有（Firebase）</h3>
+  <details${sync==='on'?'':' open'}><summary><b>Firebaseのルール（最初に1回だけ）</b></summary>
+  <ol class="sm" style="margin:6px 0;padding-left:20px"><li>Firebaseの画面で「Realtime Database」→「ルール」を開く</li><li>中身を全部消して、下の文字を貼り付けて「公開」を押す</li><li>下の「つなぎ直す」を押す</li></ol>
+  <textarea id="fbr" rows="6" readonly aria-label="Firebaseのルール">${esc(fbRules(FB))}</textarea><button data-act="fbcopy" data-v="fbr">ルールをコピー</button></details>
+  <h4 style="margin:8px 0 0">参加者用：見るだけのリンク</h4>
+  <p class="sm mut" style="margin:0">観覧の画面だけが開きます（入力はできません）。リンクを知っている人は誰でも選手名と結果を見られます。</p>
+  <div class="qrw">${qrSvg(v)}<div><input id="fbv" readonly value="${esc(v)}" aria-label="見るだけのリンク"><button data-act="fbcopy" data-v="fbv">リンクをコピー</button></div></div>
+  <details><summary><b>運営の端末を加えるリンク（運営だけに渡す）</b></summary>
+  <p class="sm mut" style="margin:4px 0">このリンクで開いた端末は、結果の入力もできます。参加者には渡さないでください。</p>
+  <div class="qrw">${qrSvg(a)}<div><input id="fba" readonly value="${esc(a)}" aria-label="運営の端末を加えるリンク"><button data-act="fbcopy" data-v="fba">リンクをコピー</button></div></div></details>
+  <div class="row"><button data-act="fbre">つなぎ直す</button><button data-act="fboff">${fbArm?'もう一度押すと、この端末の共有設定を消します':'この端末の共有設定を消す'}</button></div></div>`;
 }
 
 /* ---- 描画 ---- */
@@ -908,10 +1055,12 @@ function lww(dst,src){
   return ch;
 }
 async function startSync(){
-  for(let i=0;i<10&&!(window.claude&&window.claude.use);i++)await sleep(300);
-  let db=null;try{if(window.claude&&window.claude.use)db=await window.claude.use('db')}catch(e){}
+  for(let i=0;i<10&&!FB&&!(window.claude&&window.claude.use);i++)await sleep(300);
+  let db=null;
+  if(window.claude&&window.claude.use){try{db=await window.claude.use('db')}catch(e){}}
+  else if(FB){db=fbDb(FB);if(!FB.a){canWrite=false;vonly=true;tab='kanran'}if(fbJoined)toast('運営の端末として共有に加わりました')}
   if(!db){setSync('off');softRender();return}
-  try{window.claude.use('user').then(u=>u&&u.can('data.write')).then(v=>{if(v===false){canWrite=false;vonly=true;tab='kanran';if(sync==='on')setSync('ro');render()}}).catch(()=>{})}catch(e){}
+  if(window.claude&&window.claude.use)try{window.claude.use('user').then(u=>u&&u.can('data.write')).then(v=>{if(v===false){canWrite=false;vonly=true;tab='kanran';if(sync==='on')setSync('ro');render()}}).catch(()=>{})}catch(e){}
   try{baseRef=db.doc('taikai/base');liveRef=db.doc('taikai/live')}catch(e){setSync('off');softRender();return}
   DB=db;setSync('wait');softRender();
   loadT=setTimeout(()=>{if(sync==='wait'){setSync('slow');softRender()}},10000);
@@ -1014,7 +1163,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act],[data-tab]');if(!b||b.disabled)return;
   if(b.dataset.tab){genArm=false;go(b.dataset.tab);return}
   const a=b.dataset.act,v=b.dataset.v;
-  if(a!=='del')delArm=null;if(a!=='reset')resetArm=false;if(a!=='gen')genArm=false;
+  if(a!=='del')delArm=null;if(a!=='reset')resetArm=false;if(a!=='fboff')fbArm=false;if(a!=='gen')genArm=false;
   if((a==='res'||a==='ippon'||a==='adj')&&Date.now()<lockUntil)return;
   switch(a){
     case 'tab':go(v);break;
@@ -1027,6 +1176,11 @@ document.addEventListener('click',e=>{
     case 'allfmt':{const f=v==='to'?'to':'rr';let ch=false;S.leagues.forEach(l=>{if((l.fmt||'rr')!==f){l.fmt=f;ch=true}});if(ch){if(S.matches.length)S.dirty=true;touchBase()}render();toast((f==='to'?'全部門をトーナメントにしました':'全部門を総当たりにしました')+(ch&&S.matches.length?'。「試合順を作成し直す」を押してください':''));break}
     case 'hush':hush();toast('音声を止めました');break;
     case 'undo':undo();break;
+    case 'fbnew':{const h=hostOf(($('fbu')||{}).value);if(!h){toast('データベースのURLを確かめてください（firebaseio.com か firebasedatabase.app で終わるURL）');break}
+      FB={d:h,a:rnd(20),v:rnd(20)};try{localStorage.setItem(KF,JSON.stringify(FB))}catch(er){}location.reload();break}
+    case 'fbcopy':{const el=$(v);if(!el)break;try{navigator.clipboard.writeText(el.value).then(()=>toast('コピーしました'),()=>{el.select();toast('選んだ文字をコピーしてください')})}catch(er){el.select();toast('選んだ文字をコピーしてください')}break}
+    case 'fbre':location.reload();break;
+    case 'fboff':if(fbArm){try{localStorage.removeItem(KF)}catch(er){}location.href=location.pathname}else{fbArm=true;render()}break;
     case 'call':{const m=M(v);if(m&&mstate(m)==='play')announce(courtCall(m));break}
     case 'res':win(v,b.dataset.r,'h');break;
     case 'ippon':win(v,b.dataset.r,'i');break;
