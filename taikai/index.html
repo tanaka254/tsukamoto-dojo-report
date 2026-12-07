@@ -437,7 +437,7 @@ const act=l=>l.players.filter(p=>!p.absent);
 const rd=p=>p?(p.kana||p.name):'';
 const lname=l=>l.kana||l.name;
 const R0={r:null,how:null,wa:[0,0],pe:[0,0],u:0};
-const res=id=>{const e=S.live.m[id];return e&&typeof e==='object'?{r:e.r==='a'||e.r==='b'||e.r==='d'?e.r:null,how:e.how==='i'||e.how==='w'?e.how:(e.how==='h'?'h':null),wa:[ci(e.wa&&e.wa[0],2),ci(e.wa&&e.wa[1],2)],pe:[ci(e.pe&&e.pe[0],3),ci(e.pe&&e.pe[1],3)],u:+e.u||0}:R0};
+const res=id=>{const e=S.live.m[id];return e&&typeof e==='object'?{r:e.r==='a'||e.r==='b'||e.r==='d'?e.r:null,how:e.how==='i'||e.how==='w'||e.how==='x'?e.how:(e.how==='h'?'h':null),wa:[ci(e.wa&&e.wa[0],2),ci(e.wa&&e.wa[1],2)],pe:[ci(e.pe&&e.pe[0],4),ci(e.pe&&e.pe[1],4)],u:+e.u||0}:R0};
 const seat=id=>{const e=S.live.s[id];return e&&typeof e==='object'?{a:e.a?1:0,b:e.b?1:0,u:+e.u||0}:{a:0,b:0,u:0}};
 const handed=(l,pid)=>{const e=S.live.h[l.id+'_'+pid];return e&&(e.v==='g'||e.v==='s'||e.v==='b')?e.v:''};
 /* 計算の一時置き場（データが変わるか、描画のたびに捨てる） */
@@ -682,8 +682,10 @@ function win(id,r,how,extra){
 }
 function adj(id,k,i,d){
   const m=M(id);if(!m||(k!=='wa'&&k!=='pe')||(i!==0&&i!==1))return;const r=res(id);if(r.r||mstate(m)!=='play')return;
-  const arr=r[k].slice(),nv=ci(arr[i]+d,k==='wa'?2:3);if(nv===arr[i])return;arr[i]=nv;
-  if(k==='wa'&&nv===2){const p=who(m,i?'b':'a');toast(`技あり2つで合わせ一本：${i?S.set.sb:S.set.sa} ${p?p.name:''} の勝ち`);win(id,i?'b':'a','w',{wa:arr});return}
+  const kata=(L(m.lid)||{}).kind==='kata';if(kata&&k==='wa')return;
+  const arr=r[k].slice(),nv=ci(arr[i]+d,k==='wa'?2:kata?2:4);if(nv===arr[i])return;arr[i]=nv;
+  if(k==='wa'&&nv===2){const p=who(m,i?'b':'a');toast(`技有り2本で一本勝ち：${i?S.set.sb:S.set.sa} ${p?p.name:''}`);win(id,i?'b':'a','w',{wa:arr});return}
+  if(k==='pe'&&!kata&&nv===4){const p=who(m,i?'b':'a'),o=i?'a':'b';toast(`注意4で失格：${i?S.set.sb:S.set.sa} ${p?p.name:''}。${o==='a'?S.set.sa:S.set.sb}の勝ち`);win(id,o,'x',{pe:arr});return}
   putRes(id,{[k]:arr});render();
 }
 function undo(){
@@ -742,14 +744,14 @@ function vRun(){
 function nameP(cls,tag,p,r,i,kata){
   const wa=r.wa[i],pe=r.pe[i];
   const lamp=(n,max,k)=>Array.from({length:max},(_,j)=>`<i class="${j<n?'on':''}"></i>`).join('');
-  const mk=kata?'':`<div class="mk"><span class="lp wz" aria-label="技あり ${wa}"><em>技あり</em>${lamp(wa,2)}</span><span class="lp pn" aria-label="減点 ${pe}"><em>減点</em>${lamp(pe,3)}</span></div>`;
+  const mk=kata?(pe?`<div class="mk"><span class="lp pn" aria-label="減点 ${pe}"><em>減点</em>${lamp(pe,2)}</span></div>`:''):`<div class="mk"><span class="lp wz" aria-label="技有り ${wa}"><em>技有り</em>${lamp(wa,2)}</span><span class="lp pn" aria-label="注意 ${pe}"><em>注意</em>${lamp(pe,4)}</span></div>`;
   return `<div class="np ${cls}"><span class="tag">${esc(tag)}</span><div class="nm">${esc(p.name)}</div><div class="kn">${esc(p.kana||'')}</div>${mk}</div>`;
 }
 function scol(m,r,i){
   const s=i?'b':'a',tag=i?S.set.sb:S.set.sa,wa=r.wa[i],pe=r.pe[i],at=`data-v="${m.id}" data-s="${i}"`;
   return `<div class="scol ${i?'cb':'ca'}"><b class="st">${esc(tag)}</b><button data-act="ippon" data-v="${m.id}" data-r="${s}">一本勝ち</button>
-  <span class="stp"><button data-act="adj" ${at} data-k="wa" data-d="1">技あり＋</button><b>${wa}/2</b><button class="mn" data-act="adj" ${at} data-k="wa" data-d="-1" aria-label="${esc(tag)}の技ありを1つ取り消す"${wa?'':' disabled'}>−</button></span>
-  <span class="stp"><button data-act="adj" ${at} data-k="pe" data-d="1"${pe>=3?' disabled':''}>減点＋</button><b>${pe}/3</b><button class="mn" data-act="adj" ${at} data-k="pe" data-d="-1" aria-label="${esc(tag)}の減点を1つ取り消す"${pe?'':' disabled'}>−</button></span></div>`;
+  <span class="stp"><button data-act="adj" ${at} data-k="wa" data-d="1">技有り＋</button><b>${wa}/2</b><button class="mn" data-act="adj" ${at} data-k="wa" data-d="-1" aria-label="${esc(tag)}の技有りを1つ取り消す"${wa?'':' disabled'}>−</button></span>
+  <span class="stp"><button data-act="adj" ${at} data-k="pe" data-d="1"${pe>=4?' disabled':''}>注意＋</button><b>${pe}/4</b><button class="mn" data-act="adj" ${at} data-k="pe" data-d="-1" aria-label="${esc(tag)}の注意を1つ取り消す"${pe?'':' disabled'}>−</button></span></div>`;
 }
 function courtHTML(c,big){
   const all=S.matches.filter(m=>m.court===c&&mstate(m)!=='skip'),dn=all.filter(m=>mstate(m)==='done').length,q=pend(c),m=q[0],ec=esc(c);
@@ -767,6 +769,7 @@ function courtHTML(c,big){
   if(!noctl){
     h+=`<div class="ops"><div class="tctl">${tc}<button class="call" data-act="call" data-v="${m.id}">呼び出し（音声）</button></div><div class="res3${nod?' two':''}"><button class="wa" data-act="res" data-v="${m.id}" data-r="a">${esc(S.set.sa)}の勝ち</button>${nod?'':`<button data-act="res" data-v="${m.id}" data-r="d">引分</button>`}<button class="wb" data-act="res" data-v="${m.id}" data-r="b">${esc(S.set.sb)}の勝ち</button></div>`;
     if(!kata)h+=`<div class="sc2">${scol(m,r,0)}${scol(m,r,1)}</div>`;
+    else h+=`<div class="sc2">${[0,1].map(i=>{const tg=i?S.set.sb:S.set.sa,pe=r.pe[i],at=`data-v="${m.id}" data-s="${i}"`;return `<div class="scol ${i?'cb':'ca'}"><b class="st">${esc(tg)}</b><span class="stp"><button data-act="adj" ${at} data-k="pe" data-d="1"${pe>=2?' disabled':''}>減点＋</button><b>${pe}/2</b><button class="mn" data-act="adj" ${at} data-k="pe" data-d="-1" aria-label="${esc(tg)}の減点を1つ取り消す"${pe?'':' disabled'}>−</button></span><span class="sm mut">型の間違い・一時的な停止</span></div>`}).join('')}</div>`;
     h+=`</div>`;
   }
   if(q.length>1)h+=`<div class="next">${q.slice(1,3).map((n,i)=>{const l2=L(n.lid);return `<div><span>${i?'次々':'次'}</span><span>${+n.no}試合目 ${esc(mtitle(l2,n))}：${esc(label(n,'a'))} − ${esc(label(n,'b'))}</span></div>`}).join('')}</div>`;
@@ -817,12 +820,12 @@ function tableHTML(l,st,edit){
   const ps=l.players,rk={},ku=l.kind!=='kata',ea=m=>edit?` data-act="edit" data-v="${m.id}"`:'';st.rows.forEach(x=>rk[x.p.id]=x);
   const hasD=ku||st.ms.some(m=>res(m.id).r==='d');
   const fm=(a,b)=>st.ms.find(m=>(m.a===a&&m.b===b)||(m.a===b&&m.b===a));
-  let t=`<div class="scroll${edit?'':' ro'}"><table><thead><tr><th>${esc(l.court)}コート</th>${ps.map(p=>`<th class="${p.absent?'ab':''}">${esc(p.name)}</th>`).join('')}<th>勝</th>${hasD?'<th>分</th>':''}<th>敗</th><th>点</th>${ku?'<th>一本</th><th>技</th><th>減</th>':''}<th>順位</th></tr></thead><tbody>`;
+  let t=`<div class="scroll${edit?'':' ro'}"><table><thead><tr><th>${esc(l.court)}コート</th>${ps.map(p=>`<th class="${p.absent?'ab':''}">${esc(p.name)}</th>`).join('')}<th>勝</th>${hasD?'<th>分</th>':''}<th>敗</th><th>点</th>${ku?'<th>一本</th><th>技</th><th>注</th>':''}<th>順位</th></tr></thead><tbody>`;
   ps.forEach(p=>{t+=`<tr><td class="nm ${p.absent?'ab':''}">${esc(p.name)}</td>`;
     ps.forEach(q=>{if(p.id===q.id||p.absent){t+=`<td class="x"></td>`;return}if(q.absent){t+=`<td class="wo">不戦勝</td>`;return}const m=fm(p.id,q.id);
       if(!m){t+=`<td class="x"></td>`;return}const r=res(m.id);
       if(!r.r){t+=`<td class="cell pend"${ea(m)}>#${+m.no}</td>`;return}
-      const mine=(r.r==='a'?m.a:m.b)===p.id,w=r.r==='d'?'△':(mine?'○':'×'),tag=mine&&r.how==='i'?'一本':mine&&r.how==='w'?'合せ一本':'';
+      const mine=(r.r==='a'?m.a:m.b)===p.id,w=r.r==='d'?'△':(mine?'○':'×'),tag=mine&&r.how==='i'?'一本':mine&&r.how==='w'?'一本（技有り2）':'';
       t+=`<td class="cell ${w==='○'?'win':''}"${ea(m)}>${w}${tag?`<small>${tag}</small>`:''}</td>`});
     const x=rk[p.id];t+=x?`<td>${x.w}</td>${hasD?`<td>${x.d}</td>`:''}<td>${x.lo}</td><td>${x.pt}</td>${ku?`<td>${x.ip}</td><td>${x.wz}</td><td>${x.pn}</td>`:''}<td class="rk ${x.tie?'tie':''}">${st.done?x.rk+(x.tie?'?':''):'−'}</td>`:`<td colspan="${ku?8:hasD?5:4}" class="mut sm">欠席</td>`;t+=`</tr>`});
   return t+`</tbody></table></div>`;
@@ -834,7 +837,7 @@ function manHTML(l,st){
 /* トーナメント表の1試合分の枠 */
 function boxHTML(l,m,edit){
   const st=mstate(m),r=res(m.id),o=outc(m),sd=sides(m),can=edit&&(st==='play'||st==='done');
-  const line=(s,x)=>{const won=!!(o&&o.w&&(x.id||x.g)===o.w),tag=won?(o.wo?'不戦勝':r.how==='i'?'一本':r.how==='w'?'合せ一本':'勝ち'):'';
+  const line=(s,x)=>{const won=!!(o&&o.w&&(x.id||x.g)===o.w),tag=won?(o.wo?'不戦勝':r.how==='i'?'一本':r.how==='w'?'一本（技有り2）':r.how==='x'?'相手失格':'勝ち'):'';
     return `<div class="ms${won?' w':''}${x.id?'':' q'}"><span>${esc(label(m,s))}</span>${tag?`<i>${tag}</i>`:''}</div>`};
   return `<div class="mb${o?' dn':''}${can?' ed':''}"${can?` data-act="edit" data-v="${m.id}" role="button" tabindex="0"`:''}><div class="mh"><span>第${+m.no}試合</span><span>${rname(l,m)}</span></div>${line('a',sd[0])}${line('b',sd[1])}</div>`;
 }
@@ -856,7 +859,7 @@ function rankLine(l,st){
 const prog=st=>{const t=st.ms.filter(m=>mstate(m)!=='skip');return[t.filter(m=>mstate(m)==='done').length,t.length]};
 function vLeague(){
   if(!S.leagues.length)return `<div class="empty">部門がまだありません。「準備」で登録してください。</div>`;
-  return `<p class="mut sm" style="margin-top:0">マスや試合の枠を押すと結果を直せます。総当たり：○＝その行の選手の勝ち、番号はこれから行う試合。勝ち＝2点、引分＝1点（引分は組手の総当たりだけ）。欠席した選手との試合は相手の不戦勝（勝ちと同じ2点）。同点なら直接対決で決め、それでも並べば手で決めます。組手の「一本」は一本勝ちの数、「技」は取った技あり、「減」は受けた減点で、順位の計算には使いません。トーナメント：名簿の順に上から並び、1回戦のない選手はシードです。欠席した選手の相手は不戦勝で勝ち上がります。</p><div class="lgs">`+S.leagues.map(l=>{
+  return `<p class="mut sm" style="margin-top:0">マスや試合の枠を押すと結果を直せます。総当たり：○＝その行の選手の勝ち、番号はこれから行う試合。勝ち＝2点、引分＝1点（引分は組手の総当たりだけ）。欠席した選手との試合は相手の不戦勝（勝ちと同じ2点）。同点なら直接対決で決め、それでも並べば手で決めます。組手の「一本」は一本勝ちの数、「技」は取った技有り、「注」は受けた注意で、順位の計算には使いません。トーナメント：名簿の順に上から並び、1回戦のない選手はシードです。欠席した選手の相手は不戦勝で勝ち上がります。</p><div class="lgs">`+S.leagues.map(l=>{
     const st=stand(l),ku=l.kind!=='kata',to=l.fmt==='to',[dn,tot]=prog(st),oldD=!to&&!ku&&st.ms.some(m=>res(m.id).r==='d');
     return `<article class="lg"><h3>${esc(l.name)} <span class="mut sm">${to?'トーナメント':'総当たり'}・${ku?'組手 '+tl(l.time):'型：'+esc(l.kata)}・${dn}/${tot}試合${st.done?'・終了':''}</span></h3>${oldD?'<p class="tie" style="margin:0 0 8px">型に「引分」の結果が残っています。△のマスを押して、勝った方に直してください</p>':''}${st.done&&st.tie?'<p class="tie" style="margin:0 0 8px">同率あり：再戦や判定のあと、下で順位を決めてください</p>':''}${rankLine(l,st)}${to?bracketHTML(l,true):tableHTML(l,st,true)+manHTML(l,st)}</article>`}).join('')+`</div>`;
 }
@@ -876,7 +879,7 @@ function kNow(){
 function kRecent(){
   const dn=S.matches.filter(m=>mstate(m)==='done').map(m=>({m,r:res(m.id)})).sort((x,y)=>y.r.u-x.r.u).slice(0,12);
   if(!dn.length)return `<p class="mut" style="margin:0">まだ結果はありません。</p>`;
-  return `<ul class="krs">`+dn.map(({m,r})=>{const l=L(m.lid),a=esc(label(m,'a')),b=esc(label(m,'b')),tag=r.how==='i'?'（一本）':r.how==='w'?'（合せ一本）':'';
+  return `<ul class="krs">`+dn.map(({m,r})=>{const l=L(m.lid),a=esc(label(m,'a')),b=esc(label(m,'b')),tag=r.how==='i'?'（一本）':r.how==='w'?'（一本・技有り2）':'';
     const t=r.r==='d'?`${a}　△ 引分 △　${b}`:r.r==='a'?`<b>○ ${a}</b>${tag}　−　${b}`:`<b>○ ${b}</b>${tag}　−　${a}`;
     return `<li><span class="sm mut">${esc(m.court)}コート 第${+m.no}試合　${esc(mtitle(l,m))}</span><span>${t}</span></li>`}).join('')+`</ul>`;
 }
@@ -887,7 +890,7 @@ function kFind(){
   return hits.slice(0,12).map(({l,p})=>{
     const rows=p.absent?'<li class="mut">欠席のため、試合は行いません</li>':S.matches.filter(m=>m.lid===l.id).sort((x,y)=>x.no-y.no).map(m=>{const sd=sides(m),me=sd[0].id===p.id?'a':sd[1].id===p.id?'b':null;if(!me)return'';
       const st=mstate(m),r=res(m.id);let t;
-      if(st==='done')t=r.r==='d'?'△ 引分':r.r===me?'○ 勝ち'+(r.how==='i'?'（一本）':r.how==='w'?'（合せ一本）':''):'× 負け';
+      if(st==='done')t=r.r==='d'?'△ 引分':r.r===me?'○ 勝ち'+(r.how==='i'?'（一本）':r.how==='w'?'（一本・技有り2）':''):'× 負け';
       else if(st==='skip')t='不戦勝';
       else{const i=pend(m.court).findIndex(x=>x.id===m.id);t=i===0?'いま呼び出し中':i>0?`あと${i}試合`:'これから'}
       return `<li><span>${esc(m.court)}コート 第${+m.no}試合${isT(m)?' '+rname(l,m):''}　対 ${esc(label(m,me==='a'?'b':'a'))}</span><b>${t}</b></li>`}).join('');
