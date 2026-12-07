@@ -48,6 +48,7 @@ body.focus header{padding-top:6px}
 body.focus .band{padding-top:12px;padding-bottom:12px}
 body.noctl header{display:none}
 </style>
+<div id="demobar" hidden></div>
 <header>
   <div class="hd"><h1>大会進行<b>・</b>試合管理</h1><span id="sync" class="pill" role="status"></span></div>
   <p>総当たり・トーナメントの試合順、音声の呼び出し、タイマー、結果入力、順位、メダル、観覧</p>
@@ -297,6 +298,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 table{border-color:var(--line)}th{background:#0d1118}td.cell.win{background:rgba(240,180,60,.12)}
 svg.qr{border-radius:10px;border:4px solid #fff}
 .seg{flex-wrap:wrap;max-width:100%}
+#demobar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px max(4vw,14px);background:linear-gradient(90deg,#f0b43c,#e3203a);color:#0b0d12;font-weight:700;font-size:14px}
+#demobar b{background:#0b0d12;color:#f0b43c;padding:2px 10px;border-radius:6px;letter-spacing:.1em}#demobar span{flex:1;min-width:200px}
+#demobar button{min-height:34px;padding:4px 14px;background:#0b0d12;color:#fff;border-color:#0b0d12}
 .ext{background:transparent;color:var(--gold);border:1.5px solid var(--gold);font-weight:800}
 .stg{color:var(--gold)!important;letter-spacing:.15em;font-weight:900}
 .flr{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.flr b{min-width:4.5em}.flr button{min-width:52px;font-family:var(--num);font-size:20px}
@@ -310,7 +314,9 @@ svg.qr{border-radius:10px;border:4px solid #fff}
 <script>
 {
 const VIEWLINK=(()=>{try{const q=new URLSearchParams(location.search);return !!q.get('k')&&!q.get('a')}catch(e){return false}})();
-const K='tsukamoto-taikai-v1'+(VIEWLINK?'-view':''),KD=K+'-dev',KB=K+'-bak',KF='tsukamoto-taikai-v1-fb';
+/* デモ（?demo）：練習用の架空の大会が自動で進む。別の保存場所を使い、共有には一切つながない */
+const DEMO=(()=>{try{return new URLSearchParams(location.search).has('demo')&&!window.claude}catch(e){return false}})();
+const K='tsukamoto-taikai-v1'+(DEMO?'-demo':VIEWLINK?'-view':''),KD=K+'-dev',KB=K+'-bak',KF='tsukamoto-taikai-v1-fb';
 const $=id=>document.getElementById(id);
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -385,7 +391,7 @@ const okHost=h=>/^[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.
 function hostOf(t){t=String(t||'').trim();if(!t)return'';try{if(!/^https?:\/\//.test(t))t='https://'+t;const u=new URL(t);return okHost(u.host)?u.host:''}catch(e){return''}}
 let FB=null,fbJoined=false,fbArm=false;
 (function(){
-  if(window.claude)return;
+  if(window.claude||DEMO)return;
   try{const q=new URLSearchParams(location.search),d=q.get('d'),k=q.get('k'),a=q.get('a');
     if(okHost(d)&&okKey(k)){
       if(okKey(a)){FB={d,a,v:k};localStorage.setItem(KF,JSON.stringify(FB));fbJoined=true;history.replaceState(null,'',location.pathname+location.hash)}
@@ -537,7 +543,7 @@ function announce(text){
   const a={id:uid(),x:String(text).slice(0,1800),by:LS.id,at:Date.now()};heard.add(a.id);
   if(LS.spk)speak(a.x);
   if(DB&&canWrite&&sync!=='err')queueLive({ann:a});
-  if(!LS.spk)toast(DB&&canWrite?'音を出す設定の端末で読み上げます':'この端末は音を出さない設定です（設定・保存で変えられます）');
+  if(!LS.spk&&!DEMO)toast(DB&&canWrite?'音を出す設定の端末で読み上げます':'この端末は音を出さない設定です（設定・保存で変えられます）');
 }
 function hear(a){
   if(!a||typeof a.id!=='string'||heard.has(a.id))return;heard.add(a.id);if(vonly)return;
@@ -1056,6 +1062,27 @@ function fbBox(){
 }
 
 /* ---- 描画 ---- */
+/* ---- デモ：自動で試合を進める ---- */
+let demoOn=true,demoStep={};
+function demoBar(){const b=$('demobar');if(!b)return;b.hidden=false;
+  b.innerHTML=`<b>デモ</b><span>練習用の架空の大会が自動で進みます（入力は保存されず、本番のデータとは別です）</span><button data-act="demotog">${demoOn?'一時停止':'再開'}</button><button data-act="demoreset">最初から</button>`}
+function demoStart(){
+  LS.spk=false;S=blank();sample();demoStep={};demoBar();
+  setInterval(demoTick,2500);
+}
+function demoTick(){
+  if(!demoOn)return;
+  const cs=courtsUsed();let any=false;
+  cs.forEach(c=>{const m=pend(c)[0];if(!m||mstate(m)!=='play')return;any=true;const l=L(m.lid),k=m.id,st=demoStep[k]=(demoStep[k]||0)+1,rnd=Math.random(),side=rnd<.5?'a':'b';
+    if(l.kind==='kata'){if(st>=2)win(k,side,'h');return}
+    if(st===1){tGo(c);return}
+    if(st===2&&rnd<.45){adj(k,'wa',side==='a'?0:1,1);return}
+    if(st===3&&rnd<.25){adj(k,'pe',side==='a'?1:0,1);return}
+    if(st===4){const r=res(k);if(!r.ex&&rnd<.25){extend(k);tGo(c);return}const t=tmr(c);if(t&&trun(t))tGo(c);win(k,side,rnd<.15?'i':'h')}
+  });
+  if(!any){S=blank();sample();demoStep={};}
+  if(!pdown)softRender();
+}
 let pdown=false,defer=false;
 function render(){
   defer=false;EP++;
@@ -1227,6 +1254,8 @@ document.addEventListener('click',e=>{
     case 'res':win(v,b.dataset.r,'h');break;
     case 'ippon':win(v,b.dataset.r,'i');break;
     case 'ext':extend(v);break;
+    case 'demotog':demoOn=!demoOn;demoBar();break;
+    case 'demoreset':S=blank();sample();demoStep={};demoOn=true;demoBar();render();break;
     case 'flag':fl={id:v,a:0,b:0};flagModal();break;
     case 'flset':if(fl){fl[b.dataset.k]=+v;flagModal()}break;
     case 'flok':flagOk();break;
@@ -1317,6 +1346,7 @@ document.addEventListener('fullscreenchange',()=>softRender());
 try{speechSynthesis.onvoiceschanged=()=>{if(tab==='config')softRender()}}catch(e){}
 setInterval(()=>{if(defer)softRender()},1200);
 setInterval(tick,250);
+if(DEMO)demoStart();
 saveLS();save();fromHash();pill();render();startSync();
 }
 </script>
