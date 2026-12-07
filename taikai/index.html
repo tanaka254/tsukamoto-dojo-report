@@ -517,13 +517,13 @@ function speak(text){
   if(LS.chime&&!wait&&!sPlay&&!ss.speaking&&!ss.pending&&!sq.length){wait=chime();chimeEnd=now+wait}
   sq.push(...parts);clearTimeout(sTimer);sTimer=setTimeout(flush,wait);
 }
-/* 1文ずつ順に読む。PAUSE の所は2秒あける（赤と白の名前の間など） */
+/* 1文ずつ順に読む。PAUSE の所は1秒あける（赤と白の名前の間など） */
 const PAUSE='〔間〕';let sPlay=false,sGen=0,sPT=0;
 function flush(){if(!sPlay)sNext(sGen)}
 function sNext(g){
   if(g!==sGen)return;let ss;try{ss=window.speechSynthesis}catch(e){sPlay=false;return}
   const p=sq.shift();if(p===undefined){sPlay=false;return}sPlay=true;
-  if(p===PAUSE){sPT=setTimeout(()=>sNext(g),2000);return}
+  if(p===PAUSE){sPT=setTimeout(()=>sNext(g),1000);return}
   const vs=voices(),v=vs.find(x=>x.name===LS.voice)||vs[0],r=+LS.rate||1;let done=false,wd=0;
   const go=()=>{if(done)return;done=true;clearTimeout(wd);sNext(g)};
   try{ss.resume()}catch(e){}
