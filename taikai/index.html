@@ -1065,10 +1065,9 @@ function fbBox(){
 /* ---- デモ：自動で試合を進める ---- */
 let demoOn=true,demoStep={};
 function demoBar(){const b=$('demobar');if(!b)return;b.hidden=false;
-  b.innerHTML=`<b>デモ</b><span>練習用の架空の大会が自動で進みます（入力は保存されず、本番のデータとは別です）</span><button data-act="demosnd">${LS.spk?'🔊 音あり（押すと消す）':'🔇 音なし（押すと出す）'}</button><button data-act="demotog">${demoOn?'一時停止':'再開'}</button><button data-act="demoreset">最初から</button>`}
+  b.innerHTML=`<b>デモ</b><span>練習用の架空の大会です。ボタンを押して1試合ずつ自由に試せます（本番のデータとは別です）</span><button data-act="demoreset">最初から</button>`}
 function demoStart(){
-  S=blank();sample();demoStep={};demoBar();
-  setInterval(demoTick,2500);
+  LS.spk=true;S=blank();sample();demoStep={};demoBar();
 }
 function demoTick(){
   if(!demoOn)return;
@@ -1254,9 +1253,7 @@ document.addEventListener('click',e=>{
     case 'res':win(v,b.dataset.r,'h');break;
     case 'ippon':win(v,b.dataset.r,'i');break;
     case 'ext':extend(v);break;
-    case 'demosnd':LS.spk=!LS.spk;saveLS();if(!LS.spk)hush();else{unlock();speak('音声の呼び出しをオンにしました。')}demoBar();break;
-    case 'demotog':demoOn=!demoOn;demoBar();break;
-    case 'demoreset':S=blank();sample();demoStep={};demoOn=true;demoBar();render();break;
+    case 'demoreset':hush();S=blank();sample();demoBar();render();toast('最初からにしました');break;
     case 'flag':fl={id:v,a:0,b:0};flagModal();break;
     case 'flset':if(fl){fl[b.dataset.k]=+v;flagModal()}break;
     case 'flok':flagOk();break;
