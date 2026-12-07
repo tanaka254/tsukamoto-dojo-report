@@ -514,17 +514,24 @@ function speak(text){
   if(!ss||typeof SpeechSynthesisUtterance==='undefined'){if(ttsOK){ttsOK=false;toast('この端末では音声の読み上げが使えません（PCのChromeで開いてください）')}return}
   const parts=String(text).split('。').map(s=>s.trim()).filter(Boolean);if(!parts.length)return;
   const now=Date.now();let wait=Math.max(0,chimeEnd-now);
-  if(LS.chime&&!wait&&!ss.speaking&&!ss.pending&&!sq.length){wait=chime();chimeEnd=now+wait}
+  if(LS.chime&&!wait&&!sPlay&&!ss.speaking&&!ss.pending&&!sq.length){wait=chime();chimeEnd=now+wait}
   sq.push(...parts);clearTimeout(sTimer);sTimer=setTimeout(flush,wait);
 }
-function flush(){
-  let ss;try{ss=window.speechSynthesis}catch(e){return}
-  const vs=voices(),v=vs.find(x=>x.name===LS.voice)||vs[0],ps=sq;sq=[];
+/* 1文ずつ順に読む。PAUSE の所は2秒あける（赤と白の名前の間など） */
+const PAUSE='〔間〕';let sPlay=false,sGen=0,sPT=0;
+function flush(){if(!sPlay)sNext(sGen)}
+function sNext(g){
+  if(g!==sGen)return;let ss;try{ss=window.speechSynthesis}catch(e){sPlay=false;return}
+  const p=sq.shift();if(p===undefined){sPlay=false;return}sPlay=true;
+  if(p===PAUSE){sPT=setTimeout(()=>sNext(g),2000);return}
+  const vs=voices(),v=vs.find(x=>x.name===LS.voice)||vs[0],r=+LS.rate||1;let done=false,wd=0;
+  const go=()=>{if(done)return;done=true;clearTimeout(wd);sNext(g)};
   try{ss.resume()}catch(e){}
-  ps.forEach(p=>{try{const u=new SpeechSynthesisUtterance(p+'。');u.lang='ja-JP';u.rate=+LS.rate||1;u.volume=Math.max(0,Math.min(1,+LS.vol));if(v)u.voice=v;
-    u.onerror=e=>{if(e&&e.error==='not-allowed')toast('音を出すには、この画面を一度押してください')};ss.speak(u)}catch(e){}});
+  try{const u=new SpeechSynthesisUtterance(p+'。');u.lang='ja-JP';u.rate=r;u.volume=Math.max(0,Math.min(1,+LS.vol));if(v)u.voice=v;
+    u.onend=go;u.onerror=e=>{if(e&&e.error==='not-allowed')toast('音を出すには、この画面を一度押してください');go()};
+    ss.speak(u);wd=setTimeout(go,2500+p.length*450/r)}catch(e){go()}
 }
-function hush(){sq=[];clearTimeout(sTimer);chimeEnd=0;try{speechSynthesis.cancel()}catch(e){}}
+function hush(){sGen++;sq=[];sPlay=false;clearTimeout(sTimer);clearTimeout(sPT);chimeEnd=0;try{speechSynthesis.cancel()}catch(e){}}
 function announce(text){
   if(!text)return;
   const a={id:uid(),x:String(text).slice(0,1800),by:LS.id,at:Date.now()};heard.add(a.id);
@@ -540,7 +547,7 @@ function hear(a){
 }
 function courtCall(m){
   const l=L(m.lid),a=who(m,'a'),b=who(m,'b');
-  const one=`${m.court}コート、第${m.no}試合。${lname(l)}${isT(m)?'、'+rname(l,m):''}。${S.set.sa}、${rd(a)}選手。${S.set.sb}、${rd(b)}選手。コートへお願いします。`;
+  const one=`${m.court}コート、第${m.no}試合。${lname(l)}${isT(m)?'、'+rname(l,m):''}。${S.set.sa}、${rd(a)}選手。${PAUSE}。${S.set.sb}、${rd(b)}選手。コートへお願いします。`;
   return one+(S.set.rep?'繰り返します。'+one:'');
 }
 /* only を渡すと、その中の「試合:選手」だけを呼ぶ */
