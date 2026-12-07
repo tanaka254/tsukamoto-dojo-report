@@ -506,9 +506,9 @@ function setSync(s){if(sync!==s){sync=s;pill()}}
 let ac=null,sq=[],chimeEnd=0,sTimer=0,ttsOK=true;
 const heard=new Set();
 /* スマホ（iPhone・Android）は、画面に触れた操作の中で一度読み上げないと、その後の音声が出ない。最初のタッチで無音の読み上げをして開けておく */
-let spOpen=false;
+let spOpen=false;const PHONE=(()=>{try{return matchMedia('(pointer:coarse)').matches||/iPhone|iPad|Android/i.test(navigator.userAgent)}catch(e){return false}})();
 function unlock(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==='suspended')ac.resume()}catch(e){}
-  if(!spOpen){try{const ss=window.speechSynthesis;if(ss&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='ja-JP';ss.speak(u);try{ss.resume()}catch(_){}spOpen=true}}catch(e){}}}
+  if(!spOpen){try{const ss=window.speechSynthesis;if(ss&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance('。');u.volume=0;u.lang='ja-JP';ss.speak(u);try{ss.resume()}catch(_){}spOpen=true}}catch(e){}}}
 function tone(f,t0,d,type,g,hold){
   const o=ac.createOscillator(),a=ac.createGain(),v=Math.max(.0002,g*LS.vol);o.type=type;o.frequency.value=f;
   a.gain.setValueAtTime(.0001,t0);a.gain.exponentialRampToValueAtTime(v,t0+.02);
@@ -522,6 +522,8 @@ function speak(text){
   let ss=null;try{ss=window.speechSynthesis}catch(e){}
   if(!ss||typeof SpeechSynthesisUtterance==='undefined'){if(ttsOK){ttsOK=false;toast('この端末では音声の読み上げが使えません（PCのChromeで開いてください）')}return}
   const parts=String(text).split('。').map(s=>s.trim()).filter(Boolean);if(!parts.length)return;
+  /* スマホは、タップしたその場で読み上げを始めないと音が出ない。チャイムを待たずにすぐ読む */
+  if(PHONE){sq.push(...parts);if(!sPlay)sNext(sGen);return}
   const now=Date.now();let wait=Math.max(0,chimeEnd-now);
   if(LS.chime&&!wait&&!sPlay&&!ss.speaking&&!ss.pending&&!sq.length){wait=chime();chimeEnd=now+wait}
   sq.push(...parts);clearTimeout(sTimer);sTimer=setTimeout(flush,wait);
