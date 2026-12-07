@@ -505,7 +505,10 @@ function setSync(s){if(sync!==s){sync=s;pill()}}
 /* ---- 音：チャイム・ブザー・読み上げ ---- */
 let ac=null,sq=[],chimeEnd=0,sTimer=0,ttsOK=true;
 const heard=new Set();
-function unlock(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==='suspended')ac.resume()}catch(e){}}
+/* スマホ（iPhone・Android）は、画面に触れた操作の中で一度読み上げないと、その後の音声が出ない。最初のタッチで無音の読み上げをして開けておく */
+let spOpen=false;
+function unlock(){try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(C)ac=new C()}if(ac&&ac.state==='suspended')ac.resume()}catch(e){}
+  if(!spOpen){try{const ss=window.speechSynthesis;if(ss&&typeof SpeechSynthesisUtterance!=='undefined'){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='ja-JP';ss.speak(u);try{ss.resume()}catch(_){}spOpen=true}}catch(e){}}}
 function tone(f,t0,d,type,g,hold){
   const o=ac.createOscillator(),a=ac.createGain(),v=Math.max(.0002,g*LS.vol);o.type=type;o.frequency.value=f;
   a.gain.setValueAtTime(.0001,t0);a.gain.exponentialRampToValueAtTime(v,t0+.02);
@@ -700,7 +703,7 @@ function win(id,r,how,extra){
 }
 function adj(id,k,i,d){
   const m=M(id);if(!m||(k!=='wa'&&k!=='pe')||(i!==0&&i!==1))return;const r=res(id);if(r.r||mstate(m)!=='play')return;
-  const kata=(L(m.lid)||{}).kind==='kata';if(kata&&k==='wa')return;
+  const kata=(L(m.lid)||{}).kind==='kata';if(kata)return;
   const arr=r[k].slice(),nv=ci(arr[i]+d,k==='wa'?2:kata?2:4);if(nv===arr[i])return;arr[i]=nv;
   if(k==='wa'&&nv===2){const p=who(m,i?'b':'a');toast(`技有り2本で一本勝ち：${i?S.set.sb:S.set.sa} ${p?p.name:''}`);win(id,i?'b':'a','w',{wa:arr});return}
   if(k==='pe'&&!kata&&nv===4){const p=who(m,i?'b':'a'),o=i?'a':'b';toast(`注意4で失格：${i?S.set.sb:S.set.sa} ${p?p.name:''}。${o==='a'?S.set.sa:S.set.sb}の勝ち`);win(id,o,'x',{pe:arr});return}
@@ -786,7 +789,7 @@ function vRun(){
 function nameP(cls,tag,p,r,i,kata){
   const wa=r.wa[i],pe=r.pe[i];
   const lamp=(n,max,k)=>Array.from({length:max},(_,j)=>`<i class="${j<n?'on':''}"></i>`).join('');
-  const mk=kata?(pe?`<div class="mk"><span class="lp pn" aria-label="減点 ${pe}"><em>減点</em>${lamp(pe,2)}</span></div>`:''):`<div class="mk"><span class="lp wz" aria-label="技有り ${wa}"><em>技有り</em>${lamp(wa,2)}</span><span class="lp pn" aria-label="注意 ${pe}"><em>注意</em>${lamp(pe,4)}</span></div>`;
+  const mk=kata?'':`<div class="mk"><span class="lp wz" aria-label="技有り ${wa}"><em>技有り</em>${lamp(wa,2)}</span><span class="lp pn" aria-label="注意 ${pe}"><em>注意</em>${lamp(pe,4)}</span></div>`;
   return `<div class="np ${cls}"><span class="tag">${esc(tag)}</span><div class="nm">${esc(p.name)}</div><div class="kn">${esc(p.kana||'')}</div>${mk}</div>`;
 }
 function scol(m,r,i){
@@ -811,7 +814,6 @@ function courtHTML(c,big){
   if(!noctl){
     h+=`<div class="ops"><div class="tctl">${tc}<button class="call" data-act="call" data-v="${m.id}">呼び出し（音声）</button>${kata?'':`<button data-act="flag" data-v="${m.id}">旗で判定（${JN()}審）</button>`}</div><div class="res3${kata?' two':''}"><button class="wa" data-act="res" data-v="${m.id}" data-r="a">${esc(S.set.sa)}の勝ち</button>${kata?'':must(l,r)?`<button disabled>マスト判定</button>`:`<button class="ext" data-act="ext" data-v="${m.id}">延長</button>`}<button class="wb" data-act="res" data-v="${m.id}" data-r="b">${esc(S.set.sb)}の勝ち</button></div>`;
     if(!kata)h+=`<div class="sc2">${scol(m,r,0)}${scol(m,r,1)}</div>`;
-    else h+=`<div class="sc2">${[0,1].map(i=>{const tg=i?S.set.sb:S.set.sa,pe=r.pe[i],at=`data-v="${m.id}" data-s="${i}"`;return `<div class="scol ${i?'cb':'ca'}"><b class="st">${esc(tg)}</b><span class="stp"><button data-act="adj" ${at} data-k="pe" data-d="1"${pe>=2?' disabled':''}>減点＋</button><b>${pe}/2</b><button class="mn" data-act="adj" ${at} data-k="pe" data-d="-1" aria-label="${esc(tg)}の減点を1つ取り消す"${pe?'':' disabled'}>−</button></span><span class="sm mut">型の間違い・一時的な停止</span></div>`}).join('')}</div>`;
     h+=`</div>`;
   }
   if(q.length>1)h+=`<div class="next">${q.slice(1,3).map((n,i)=>{const l2=L(n.lid);return `<div><span>${i?'次々':'次'}</span><span>${+n.no}試合目 ${esc(mtitle(l2,n))}：${esc(label(n,'a'))} − ${esc(label(n,'b'))}</span></div>`}).join('')}</div>`;
@@ -1330,6 +1332,7 @@ document.addEventListener('keydown',e=>{
   if(!tmr(fc))return;e.preventDefault();tGo(fc);
 });
 addEventListener('pointerdown',()=>{pdown=true;unlock()},true);
+addEventListener('touchend',()=>unlock(),true);addEventListener('click',()=>unlock(),true);
 addEventListener('pointerup',()=>{pdown=false;if(defer)setTimeout(()=>{if(defer)softRender()},80)},true);
 addEventListener('pointercancel',()=>{pdown=false},true);
 addEventListener('hashchange',()=>{const a=tab,b=fc;fromHash();if(a!==tab||b!==fc)render()});
