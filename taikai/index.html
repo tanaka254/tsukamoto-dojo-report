@@ -547,8 +547,8 @@ function hear(a){
 }
 function courtCall(m){
   const l=L(m.lid),a=who(m,'a'),b=who(m,'b');
-  const one=`${m.court}コート、第${m.no}試合。${lname(l)}${isT(m)?'、'+rname(l,m):''}。${S.set.sa}、${rd(a)}選手。${PAUSE}。${S.set.sb}、${rd(b)}選手。コートへお願いします。`;
-  return one+(S.set.rep?'繰り返します。'+one:'');
+  const one=`${m.court}コート、第${m.no}試合。${lname(l)}${isT(m)?'、'+rname(l,m):''}。${S.set.sa}、${rd(a)}選手。${PAUSE}。${S.set.sb}、${rd(b)}選手。コートへお上がりください。`;
+  return one;
 }
 /* only を渡すと、その中の「試合:選手」だけを呼ぶ */
 function chairCall(ms,only){
@@ -1023,7 +1023,6 @@ function vConfig(){
   <label>コートの名前（カンマ区切り・20面まで）<input data-f="courts" value="${esc(s.courts.join(','))}"></label>
   <div class="two"><label>左側の色<input data-f="sa" value="${esc(s.sa)}"></label><label>右側の色<input data-f="sb" value="${esc(s.sb)}"></label></div>
   <label class="chk"><input type="checkbox" data-f="auto" ${s.auto?'checked':''}>結果を押したら次の試合を自動で呼び出す</label>
-  <label class="chk"><input type="checkbox" data-f="rep" ${s.rep?'checked':''}>コートへの呼び出しを2回繰り返す</label>
   <label class="chk"><input type="checkbox" data-f="autoChair" ${s.autoChair?'checked':''}>順番が近づいた選手を控え席へ自動で呼び出す</label>
   <label>トーナメントの3位決定戦<select data-f="third"><option value="1"${s.third?' selected':''}>する（3位は1人）</option><option value="0"${s.third?'':' selected'}>しない（準決勝で負けた2人が3位）</option></select></label>
   <label>控え席に呼ぶのは何試合先まで<select data-f="ahead">${[...new Set([3,4,5,6,8,10,s.ahead])].sort((a,b)=>a-b).map(x=>`<option${x===s.ahead?' selected':''}>${x}</option>`).join('')}</select></label></div>
@@ -1253,7 +1252,7 @@ document.addEventListener('click',e=>{
       const nl={id:uid(),name,kana,court:l.court,kind,fmt:l.fmt||'rr',time:l.kind==='kumite'?l.time:last.time,kata:l.kind==='kata'?l.kata:last.kata,players:l.players.map(p=>({id:uid(),name:p.name,kana:p.kana,absent:p.absent}))};
       S.leagues.splice(S.leagues.indexOf(l)+1,0,nl);if(S.matches.length)S.dirty=true;editId=nl.id;fd=null;touchBase();render();window.scrollTo(0,0);toast(kind==='kata'?'複製しました。型の名前を選んで保存してください':'複製しました。試合時間を選んで保存してください');break}
     case 'abs':{const l=L(v),p=P(l,b.dataset.p);if(!p)break;p.absent=!p.absent;if(!p.absent&&S.matches.length&&!S.matches.some(m=>m.lid===l.id&&(m.a===p.id||m.b===p.id)))S.dirty=true;touchBase();render();toast(p.absent?`${p.name}を欠席にしました。相手の不戦勝になります`:`${p.name}の欠席を取り消しました`);break}
-    case 'test':if(!LS.spk){toast('「この端末から音を出す」がオフです');break}speak(`${S.set.courts[0]||'A'}コート、第1試合。${S.set.sa}、やまだ たろう選手。${S.set.sb}、さとう けん選手。コートへお願いします。`);break;
+    case 'test':if(!LS.spk){toast('「この端末から音を出す」がオフです');break}speak(`${S.set.courts[0]||'A'}コート、第1試合。${S.set.sa}、やまだ たろう選手。${S.set.sb}、さとう けん選手。コートへお上がりください。`);break;
     case 'testbuzz':buzz(true);break;
     case 'copy':try{navigator.clipboard.writeText($('bk').value).then(()=>toast('コピーしました'),()=>toast('コピーできません。文字列を選んでコピーしてください'))}catch(er){toast('コピーできません。文字列を選んでコピーしてください')}break;
     case 'imp':try{const o=norm(JSON.parse($('im').value));backup('控えの読み込み');o.tid=uid();o.bu=stamp(S.bu);replaceAll(o);render();toast('読み込みました')}catch(er){toast('読み込めません。文字列を確認してください')}break;
