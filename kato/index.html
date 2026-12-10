@@ -82,6 +82,9 @@ main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:500;background:var(--surface2);color:var(--ink)}
 .pill.red{background:var(--bad-soft);color:var(--bad)}.pill.yellow{background:var(--warn-soft);color:var(--warn)}.pill.green{background:var(--good-soft);color:var(--good)}
+.pill.local{background:var(--accent-soft);color:var(--accent)}
+.form label.chk,.chk{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14px}
+.form .chk input,.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px}
 .due{font-weight:700;color:var(--ink)}
 .due.over{color:var(--bad)}.due.soon{color:var(--warn)}
 .extra{margin-top:8px;font-size:14px;display:grid;gap:4px}
@@ -144,6 +147,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
   <div id="list"></div>
   <p class="note">
     このページは羅針盤の「タスク」と同じデータ（石川事務局長の会議ToDoシート）を表示しています。羅針盤で担当に「加藤伊織指導員」を入れたタスクは、ここに自動で出ます。ここで変えた内容も羅針盤に反映されます。<br>
+    「ここだけ」の印が付いたタスクは、羅針盤と週の会議には出ません（社長・師範・加藤さんだけが見られます）。「羅針盤に移す」で、あとから羅針盤に出すこともできます。<br>
     開いている間は1分ごとに最新に更新します。期限を過ぎた未完了のタスクは、いちばん上に赤で出ます（3日以内は黄色）。<br>
     スマホのホーム画面に置くとき：iPhone は Safari の共有ボタン →「ホーム画面に追加」、Android は Chrome のメニュー →「ホーム画面に追加」。
   </p>
@@ -156,7 +160,10 @@ textarea{width:100%;min-height:70px;resize:vertical}
   const PERSON = { name:'加藤伊織指導員', match:['加藤伊織','伊織','加藤'] };
   const VIEWERS = ['加藤伊織','塚本師範','田中'];
   const SOON_DAYS = 3;
-  const CACHE_KEY = 'kato_tasks_cache_v1';
+  const CACHE_KEY = 'kato_tasks_cache_v2';
+  // 羅針盤に出さない「ここだけ」のタスクの保存先（別の Apps Script「塚本道場 個人タスク」。羅針盤と同じスプレッドシートの『app_個人タスク』）
+  const PERSONAL_API_URL = "https://script.google.com/macros/s/AKfycbwlfEfSwU3v0qEK0lDncQMNe-RUB_yb3cnC4C_ezx2bfX5pZ44N8g6q4AZyp5L-wrrlzA/exec";
+  const PERSON_KEY = 'kato';
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -170,6 +177,8 @@ textarea{width:100%;min-height:70px;resize:vertical}
 
   const api = {
     async get(){ const r = await fetch(`${API_URL}?key=${encodeURIComponent(passcode)}&t=${Date.now()}`, {redirect:'follow'}); const j = await r.json(); if (!j.ok) throw j; return j.data; },
+    async pget(){ const r = await fetch(`${PERSONAL_API_URL}?key=${encodeURIComponent(passcode)}&person=${PERSON_KEY}&t=${Date.now()}`, {redirect:'follow'}); const j = await r.json(); if (!j.ok) throw j; return j.data; },
+    async ppost(action, data){ const r = await fetch(PERSONAL_API_URL, {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({key: passcode, action, data, by: viewer})}); const j = await r.json(); if (!j.ok) throw j; return j.data; },
     async post(action, data){ const r = await fetch(API_URL, {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({key: passcode, action, data, by: viewer})}); const j = await r.json(); if (!j.ok) throw j; return j.data; }
   };
 
@@ -187,19 +196,21 @@ textarea{width:100%;min-height:70px;resize:vertical}
   const mine = t => { const o=String(t.owner||'').replace(/[\s　]/g,''); return PERSON.match.some(x=>o.includes(x)); };
 
   // ---- 読み込み ----
-  function applyTasks(list, err){
+  let personalError = '';
+  function applyTasks(list, err, plist){
     allTasks = list; tasksError = err||'';
-    tasks = allTasks.filter(mine);
+    tasks = allTasks.filter(mine).concat((plist||[]).map(t=>({...t, _local:true})));
   }
   function setStatus(text, cls){ $('statusText').textContent=text; $('dot').className='dot'+(cls?' '+cls:''); }
   const hm = d => `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   async function refresh(){
     if (!passcode) return lock('');
     try {
-      const d = await api.get();
-      applyTasks(Array.isArray(d.tasks)?d.tasks:[], d.tasksError);
+      const [d, pd] = await Promise.all([ api.get(), PERSONAL_API_URL ? api.pget().catch(e=>({_err:e})) : Promise.resolve(null) ]);
+      personalError = pd && pd._err ? ((pd._err && (pd._err.error||pd._err.message)) || '読み込めませんでした') : '';
+      applyTasks(Array.isArray(d.tasks)?d.tasks:[], d.tasksError, pd && Array.isArray(pd.tasks) ? pd.tasks : (pd && pd._err ? tasks.filter(t=>t._local) : []));
       store.set(CACHE_KEY, JSON.stringify({at:Date.now(), tasks}));
-      setStatus(tasksError ? 'タスクのシートを読めませんでした：'+tasksError : `最新（${hm(new Date())} 取得）`, tasksError?'err':'ok');
+      setStatus(tasksError ? 'タスクのシートを読めませんでした：'+tasksError : personalError ? `羅針盤のタスクは最新（${hm(new Date())}）。「ここだけ」のタスクは読めませんでした：${personalError}` : `最新（${hm(new Date())} 取得）`, tasksError||personalError?'err':'ok');
       if (!editing()) render();
       return true;
     } catch(err){
@@ -270,16 +281,17 @@ textarea{width:100%;min-height:70px;resize:vertical}
     const isOpen = openId===t.id;
     return `<article class="card ${cls}" id="c_${esc(t.id)}">
       <p class="ct">${esc(t.task)}</p>
-      <div class="meta"><span class="due ${dcls}">${esc(dueLabel(t))}</span>${stPill(t.status)}${prioPill(t.priority)}${t.progress?`<span class="pill">${esc(t.progress)}</span>`:''}${t.theme?`<span>${esc(t.theme)}</span>`:''}${t.report==='要'?'<span class="pill yellow">次回報告</span>':''}</div>
+      <div class="meta"><span class="due ${dcls}">${esc(dueLabel(t))}</span>${stPill(t.status)}${prioPill(t.priority)}${t.progress?`<span class="pill">${esc(t.progress)}</span>`:''}${t.theme?`<span>${esc(t.theme)}</span>`:''}${t._local?'<span class="pill local" title="羅針盤・週の会議には出ません">ここだけ</span>':t.report==='要'?'<span class="pill yellow">次回報告</span>':''}</div>
       ${ex.length?`<div class="extra">${ex.map(([l,v])=>`<div><b>${l}</b>${esc(v)}</div>`).join('')}</div>`:''}
       <div class="crow">
         <label class="msg" for="st_${esc(t.id)}">状態</label>
         <select id="st_${esc(t.id)}" data-st="${esc(t.id)}" aria-label="状態を変える">${opts(STATUS, t.status||'未着手')}</select>
         <button type="button" class="btn" data-edit="${esc(t.id)}" aria-expanded="${isOpen}">${isOpen?'閉じる':'くわしく更新'}</button>
+        ${t._local && !isDone(t) ? `<button type="button" class="btn" data-move="${esc(t.id)}" title="会議ToDoシートに移し、羅針盤と週の会議にも出します">羅針盤に移す</button>` : ''}
         <span class="msg" id="m_${esc(t.id)}"></span>
       </div>
       ${isOpen ? editHtml(t) : ''}
-      <div class="msg" style="margin-top:6px">${esc(t.id)}　最終更新 ${esc(t.lastUpdate)||'—'}${t.owner && t.owner.replace(/[\s　]/g,'')!==PERSON.name ? `　担当 ${esc(t.owner)}` : ''}</div>
+      <div class="msg" style="margin-top:6px">${t._local?`ここだけ（作成 ${esc(t.createdBy)}）`:esc(t.id)}　最終更新 ${esc(t.lastUpdate)||'—'}${t.owner && t.owner.replace(/[\s　]/g,'')!==PERSON.name ? `　担当 ${esc(t.owner)}` : ''}</div>
     </article>`;
   }
   function editHtml(t){
@@ -292,7 +304,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
       <div><label for="na_${esc(t.id)}">次にやること</label><textarea id="na_${esc(t.id)}">${esc(t.nextAction||'')}</textarea></div>
       <div><label for="rn_${esc(t.id)}">会議で報告する内容</label><textarea id="rn_${esc(t.id)}">${esc(t.reportNote||'')}</textarea></div>
       <div><label for="bl_${esc(t.id)}">困っていること</label><textarea id="bl_${esc(t.id)}">${esc(t.blocker||'')}</textarea></div>
-      <div class="crow" style="margin-top:0"><button type="button" class="btn primary" data-save="${esc(t.id)}">保存する</button><button type="button" class="btn" data-close="1">閉じる</button><span class="msg" id="em_${esc(t.id)}"></span></div>
+      <div class="crow" style="margin-top:0"><button type="button" class="btn primary" data-save="${esc(t.id)}">保存する</button><button type="button" class="btn" data-close="1">閉じる</button>${t._local?`<button type="button" class="btn" data-del="${esc(t.id)}" style="margin-left:auto;color:var(--bad)">削除</button>`:''}<span class="msg" id="em_${esc(t.id)}"></span></div>
     </div>`;
   }
   function wireCards(){
@@ -303,6 +315,12 @@ textarea{width:100%;min-height:70px;resize:vertical}
       send(t, ch, $('m_'+t.id));
     }));
     $('list').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click', ()=>{ openId = openId===b.dataset.edit ? null : b.dataset.edit; render(); }));
+    $('list').querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click', ()=>moveToRashinban(b.dataset.move, b)));
+    $('list').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click', ()=>{
+      const t=tasks.find(x=>x.id===b.dataset.del); if (!t) return;
+      if (!confirm(`「${t.task}」を削除しますか？（シートには記録が残ります）`)) return;
+      send(t, {deleted:'1'}, $('em_'+t.id), true);
+    }));
     $('list').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click', ()=>{ openId=null; render(); }));
     $('list').querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click', ()=>{
       const id=b.dataset.save, t=tasks.find(x=>x.id===id); if (!t) return;
@@ -318,15 +336,30 @@ textarea{width:100%;min-height:70px;resize:vertical}
     const orig={}; Object.keys(changes).forEach(k=>orig[k]=t[k]||'');
     busy++; msgEl.className='msg'; msgEl.textContent='保存中…';
     try {
-      const r = await api.post('updateTask', {id:t.id, changes, orig});
+      const r = t._local ? await api.ppost('update', {id:t.id, changes, orig}) : await api.post('updateTask', {id:t.id, changes, orig});
       Object.assign(t, changes, (r && r.task) || {});
+      if (t._local && (t.deleted==='1' || t.movedTo)) tasks = tasks.filter(x=>x!==t);
       busy--; if (closeAfter) openId=null; render();
-      const m=$('m_'+t.id); if (m){ m.className='msg ok'; m.textContent='保存しました（羅針盤にも反映）'; }
+      const m=$('m_'+t.id); if (m){ m.className='msg ok'; m.textContent= t._local ? '保存しました（ここだけ）' : '保存しました（羅針盤にも反映）'; }
     } catch(err){
       busy--; msgEl.className='msg err';
       msgEl.textContent = errText(err) + ' 別の人が同時に直した可能性があります。最新を読み込みます。';
       setTimeout(()=>{ openId=null; refresh(); }, 1800);
     }
+  }
+  // 「ここだけ」→ 会議ToDoシート（羅針盤）へ。先に羅針盤へ追加し、できたら個人シートに移動の印を付ける
+  async function moveToRashinban(id, btn){
+    const t=tasks.find(x=>x.id===id); if (!t) return;
+    if (!confirm(`「${t.task}」を羅針盤（会議ToDoシート）に移しますか？\n週の会議のタスクにも出るようになります。`)) return;
+    const m=$('m_'+id); btn.disabled=true; busy++; m.className='msg'; m.textContent='移しています…';
+    try {
+      const v = { task:t.task, due:t.due||'', priority:t.priority||'中', dod:t.dod||'', owner:PERSON.name, status:t.status||'未着手', progress:t.progress||'0%', report:'要', theme:'', reportDue:'', risk:'', reportNote:t.reportNote||'', nextAction:t.nextAction||'', blocker:t.blocker||'' };
+      const r = await api.post('addTask', v);
+      const nid = (r && r.task && r.task.id) || 'MTG';
+      try { await api.ppost('update', {id:t.id, changes:{movedTo:nid}, orig:{}}); } catch(e){}
+      tasks = tasks.filter(x=>x!==t); if (r && r.task) tasks.push(r.task);
+      busy--; render();
+    } catch(err){ busy--; m.className='msg err'; m.textContent=errText(err); btn.disabled=false; }
   }
   function goTo(id){
     view = isDone(tasks.find(t=>t.id===id)||{}) ? 'all' : 'open'; render();
@@ -346,6 +379,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
           <div><label for="n_prio">優先度</label><select id="n_prio">${opts(['高','中','低'],'中')}</select></div>
         </div>
         <div><label for="n_dod">完了の条件（任意）</label><input type="text" id="n_dod" style="width:100%"></div>
+        <label class="chk"><input type="checkbox" id="n_share"${PERSONAL_API_URL?' checked':' checked disabled'}> <span><b>羅針盤にも出す</b><br><span class="msg">チェックすると会議ToDoシートに入り、羅針盤と週の会議にも出ます。外すと「ここだけ」のタスクになり、見られるのは社長・師範・加藤さんだけです。${PERSONAL_API_URL?'':'（「ここだけ」は準備中です）'}</span></span></label>
         <div class="crow" style="margin-top:0"><button type="button" class="btn primary" id="n_save">追加する</button><button type="button" class="btn" id="n_cancel">やめる</button><span class="msg" id="n_msg"></span></div>
       </div></div>`;
     $('n_task').focus();
@@ -355,7 +389,11 @@ textarea{width:100%;min-height:70px;resize:vertical}
       const m=$('n_msg');
       if (!v.task){ m.className='msg err'; m.textContent='やることを入れてください'; return; }
       $('n_save').disabled=true; m.className='msg'; m.textContent='追加中…';
-      try { const r = await api.post('addTask', v); if (r && r.task) tasks.push(r.task); adding=false; box.hidden=true; view='open'; render(); }
+      try {
+        if ($('n_share').checked){ const r = await api.post('addTask', v); if (r && r.task) tasks.push(r.task); }
+        else { const r = await api.ppost('add', {person:PERSON_KEY, task:v.task, due:v.due, priority:v.priority, dod:v.dod}); if (r && r.task) tasks.push({...r.task, _local:true}); }
+        adding=false; box.hidden=true; view='open'; render();
+      }
       catch(err){ m.className='msg err'; m.textContent=errText(err); $('n_save').disabled=false; }
     });
   }
