@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>加藤タスク</title>
+<meta name="apple-mobile-web-app-title" content="加藤タスク">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2E3A66">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho+B1:wght@800&display=swap">
+<style>
+:root{
+  --bg:#F6F3EC; --surface:#FFFFFF; --surface2:#EEEAE0; --line:#D9D3C5; --ink:#1F1C17; --muted:#726B60;
+  --accent:#2E3A66; --accent-ink:#FFFFFF; --accent-soft:#E3E6F1;
+  --good:#2F7A4E; --good-soft:#E1F0E6; --bad:#B2432E; --bad-soft:#F6E3DE; --warn:#9A6B12; --warn-soft:#F5EBD3;
+  --input-bg:#FBFAF7; --focus:#5B6BB0;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#17161A; --surface:#211F25; --surface2:#2A272F; --line:#3A3640; --ink:#ECE7DD; --muted:#A39B8E;
+    --accent:#8C9AD8; --accent-ink:#141625; --accent-soft:#2A2F47;
+    --good:#7FC79A; --good-soft:#1F3428; --bad:#E38B78; --bad-soft:#3E2521; --warn:#E0B65C; --warn-soft:#3A2F17;
+    --input-bg:#1B1A1F; --focus:#AEB9EE;
+  }
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;font-size:16px;line-height:1.55;margin:0;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;z-index:5}
+.hrow{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+h1{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;font-size:19px;margin:0;line-height:1.3}
+h1 small{display:block;font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.06em}
+.who{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}
+.who b{color:var(--ink);font-weight:500}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+main{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.status{font-size:12px;color:var(--muted);margin:0 2px 10px;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}.dot.ok{background:var(--good)}.dot.err{background:var(--bad)}
+/* アラート */
+.alert{border-radius:14px;padding:14px 16px;margin-bottom:12px;border:1px solid}
+.alert h2{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px}
+.alert.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.alert.bad h2{color:var(--bad)}
+.alert.warn{background:var(--warn-soft);border-color:var(--warn)}
+.alert.warn h2{color:var(--warn)}
+.alert.good{background:var(--good-soft);border-color:var(--good)}
+.alert.good h2{color:var(--good)}
+.alert ul{list-style:none;margin:8px 0 0;padding:0}
+.alert li{padding:8px 0;border-top:1px solid color-mix(in srgb, currentColor 15%, transparent);display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.alert li:first-child{border-top:none}
+.alert li .d{flex:none;font-weight:700;font-size:13px;min-width:5.5em}
+.alert.bad li .d{color:var(--bad)}.alert.warn li .d{color:var(--warn)}
+.alert li .t{flex:1}
+.pulse{animation:pulse 1.6s ease-in-out 2}
+@keyframes pulse{50%{transform:scale(1.015)}}
+@media (prefers-reduced-motion: reduce){.pulse{animation:none}}
+/* 数字 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer}
+.kpi .l{font-size:11px;color:var(--muted)}
+.kpi .v{font-size:24px;font-weight:700;line-height:1.2}
+.kpi.bad .v{color:var(--bad)}.kpi.warn .v{color:var(--warn)}.kpi.good .v{color:var(--good)}
+.kpi[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:-2px}
+/* 絞り込み */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;min-height:36px}
+.tab[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tabs .add{margin-left:auto;background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;min-height:36px}
+/* カード */
+.card{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.card.over{border-left-color:var(--bad)}
+.card.soon{border-left-color:var(--warn)}
+.card.done{opacity:.72}
+.card.flash{box-shadow:0 0 0 3px var(--focus)}
+.ct{font-weight:700;font-size:16px;margin:0 0 6px;word-break:break-word}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:500;background:var(--surface2);color:var(--ink)}
+.pill.red{background:var(--bad-soft);color:var(--bad)}.pill.yellow{background:var(--warn-soft);color:var(--warn)}.pill.green{background:var(--good-soft);color:var(--good)}
+.due{font-weight:700;color:var(--ink)}
+.due.over{color:var(--bad)}.due.soon{color:var(--warn)}
+.extra{margin-top:8px;font-size:14px;display:grid;gap:4px}
+.extra div{background:var(--surface2);border-radius:8px;padding:6px 10px;white-space:pre-wrap;word-break:break-word}
+.extra b{font-size:11px;color:var(--muted);font-weight:500;display:block}
+.crow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+select,input[type=text],input[type=date],input[type=password],textarea{background:var(--input-bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:40px;font-size:16px}
+textarea{width:100%;min-height:70px;resize:vertical}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn:disabled{opacity:.5}
+.msg{font-size:13px;color:var(--muted)}.msg.ok{color:var(--good)}.msg.err{color:var(--bad)}
+.form{display:grid;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.form label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form input,.form select{width:100%}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+.note{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.7}
+/* ログイン */
+#lock{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+#lock[hidden]{display:none}
+.lockbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:380px;width:100%}
+.lockbox h2{font-family:"Shippori Mincho B1",serif;margin:0 0 4px;font-size:20px}
+.people{display:grid;gap:8px;margin:12px 0}
+.people label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.people input{width:20px;height:20px}
+@media (max-width:420px){ .kpi .v{font-size:21px} .form .two{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div id="lock">
+  <form class="lockbox" id="lockForm" autocomplete="off">
+    <h2>加藤伊織指導員 タスク</h2>
+    <div class="msg">羅針盤と同じパスコードで開きます</div>
+    <div class="people" role="radiogroup" aria-label="見る人">
+      <label><input type="radio" name="viewer" value="加藤伊織"> 加藤伊織（本人）</label>
+      <label><input type="radio" name="viewer" value="塚本師範"> 塚本師範</label>
+      <label><input type="radio" name="viewer" value="田中"> 田中（理事）</label>
+    </div>
+    <label for="pc" class="msg">パスコード</label>
+    <input type="password" id="pc" inputmode="numeric" style="width:100%;margin:4px 0 12px">
+    <button class="btn primary" style="width:100%" type="submit">開く</button>
+    <div class="msg err" id="lockMsg" style="margin-top:8px" role="alert"></div>
+  </form>
+</div>
+
+<header>
+  <div class="hrow">
+    <h1><small>塚本道場羅針盤</small>加藤伊織指導員 タスク</h1>
+    <div class="who"><b id="viewerName"></b><br><button class="icon-btn" id="reload" type="button" aria-label="最新を読み込む">↻ 更新</button></div>
+  </div>
+</header>
+
+<main>
+  <div class="status"><span class="dot" id="dot"></span><span id="statusText">読み込み中…</span></div>
+  <section id="alertBox" aria-live="polite"></section>
+  <div class="kpis" id="kpis"></div>
+  <div class="tabs" id="tabs" role="group" aria-label="表示するタスク"></div>
+  <div id="addBox" hidden></div>
+  <div id="list"></div>
+  <p class="note">
+    このページは羅針盤の「タスク」と同じデータ（石川事務局長の会議ToDoシート）を表示しています。羅針盤で担当に「加藤伊織指導員」を入れたタスクは、ここに自動で出ます。ここで変えた内容も羅針盤に反映されます。<br>
+    開いている間は1分ごとに最新に更新します。期限を過ぎた未完了のタスクは、いちばん上に赤で出ます（3日以内は黄色）。<br>
+    スマホのホーム画面に置くとき：iPhone は Safari の共有ボタン →「ホーム画面に追加」、Android は Chrome のメニュー →「ホーム画面に追加」。
+  </p>
+</main>
+
+<script>
+(() => {
+  const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2upXDF4mnqGXVqjqUmj24NMUf7859FrEvrvdBOQds1PceP3w/exec";
+  // この人のページ（羅針盤の担当者一覧「加藤伊織指導員」と同じ見分け方）
+  const PERSON = { name:'加藤伊織指導員', match:['加藤伊織','伊織','加藤'] };
+  const VIEWERS = ['加藤伊織','塚本師範','田中'];
+  const SOON_DAYS = 3;
+  const CACHE_KEY = 'kato_tasks_cache_v1';
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const errText = err => '保存できませんでした。' + (err && err.message ? '（'+err.message+'）' : err && err.error ? '（'+err.error+'）' : '時間をおいてもう一度お試しください。');
+  const store = { get(k){ try{return localStorage.getItem(k)||'';}catch(e){return '';} }, set(k,v){ try{localStorage.setItem(k,v);}catch(e){} }, del(k){ try{localStorage.removeItem(k);}catch(e){} } };
+
+  let passcode = store.get('tsukamoto_passcode');
+  let viewer = store.get('kato_viewer');
+  let allTasks = [], tasks = [], tasksError = '';
+  let view = 'open', openId = null, adding = false, busy = 0;
+
+  const api = {
+    async get(){ const r = await fetch(`${API_URL}?key=${encodeURIComponent(passcode)}&t=${Date.now()}`, {redirect:'follow'}); const j = await r.json(); if (!j.ok) throw j; return j.data; },
+    async post(action, data){ const r = await fetch(API_URL, {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({key: passcode, action, data, by: viewer})}); const j = await r.json(); if (!j.ok) throw j; return j.data; }
+  };
+
+  // ---- 日付 ----
+  const today0 = () => { const d=new Date(); d.setHours(0,0,0,0); return d; };
+  const parseDate = s => { const m=String(s||'').match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; };
+  const toDateInput = s => { const d=parseDate(s); return d ? `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` : ''; };
+  const fromDateInput = s => s ? s.replace(/-/g,'/') : '';
+  const daysLeft = t => { const d=parseDate(t.due); return d ? Math.round((d - today0())/86400000) : null; };
+  const isDone = t => t.status==='完了';
+  const isOver = t => !isDone(t) && daysLeft(t)!==null && daysLeft(t) < 0;
+  const isSoon = t => !isDone(t) && daysLeft(t)!==null && daysLeft(t) >= 0 && daysLeft(t) <= SOON_DAYS;
+  const dueLabel = t => { const n=daysLeft(t); if (n===null) return '期限なし'; const md = (()=>{ const d=parseDate(t.due); return `${d.getMonth()+1}/${d.getDate()}`; })(); if (isDone(t)) return `期限 ${md}`; return n<0 ? `${md}（${-n}日過ぎ）` : n===0 ? `${md}（今日まで）` : `${md}（あと${n}日）`; };
+
+  const mine = t => { const o=String(t.owner||'').replace(/[\s　]/g,''); return PERSON.match.some(x=>o.includes(x)); };
+
+  // ---- 読み込み ----
+  function applyTasks(list, err){
+    allTasks = list; tasksError = err||'';
+    tasks = allTasks.filter(mine);
+  }
+  function setStatus(text, cls){ $('statusText').textContent=text; $('dot').className='dot'+(cls?' '+cls:''); }
+  const hm = d => `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  async function refresh(){
+    if (!passcode) return lock('');
+    try {
+      const d = await api.get();
+      applyTasks(Array.isArray(d.tasks)?d.tasks:[], d.tasksError);
+      store.set(CACHE_KEY, JSON.stringify({at:Date.now(), tasks}));
+      setStatus(tasksError ? 'タスクのシートを読めませんでした：'+tasksError : `最新（${hm(new Date())} 取得）`, tasksError?'err':'ok');
+      if (!editing()) render();
+      return true;
+    } catch(err){
+      if (err && err.error==='unauthorized'){ store.del('tsukamoto_passcode'); passcode=''; lock('パスコードが違います'); return false; }
+      setStatus('つながりませんでした。通信状況を確かめて「更新」を押してください', 'err');
+      return false;
+    }
+  }
+  function showCache(){
+    try { const c=JSON.parse(store.get(CACHE_KEY)||'null'); if (!c || !Array.isArray(c.tasks)) return; tasks=c.tasks; setStatus(`前回（${hm(new Date(c.at))}）の内容を表示中・最新を読み込み中…`); render(); } catch(e){}
+  }
+  const editing = () => adding || openId!==null || busy>0;
+
+  // ---- 表示 ----
+  function render(){
+    const open = tasks.filter(t=>!isDone(t)), over = tasks.filter(isOver), soon = tasks.filter(isSoon);
+    const ym = (()=>{ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; })();
+    const doneMonth = tasks.filter(t=>isDone(t) && toDateInput(t.lastUpdate).startsWith(ym));
+    const byDue = (a,b)=>{ const x=parseDate(a.due), y=parseDate(b.due); return (x?x.getTime():Infinity)-(y?y.getTime():Infinity) || String(a.id).localeCompare(String(b.id)); };
+
+    // アラート（ホーム画面のいちばん上）
+    const item = (t, cls) => `<li data-go="${esc(t.id)}"><span class="d">${esc(dueLabel(t))}</span><span class="t">${esc(t.task)}</span></li>`;
+    let html = '';
+    if (over.length){
+      html += `<div class="alert bad pulse" role="alert"><h2>⚠ 期限を過ぎたタスクが ${over.length} 件あります</h2><div class="msg" style="color:inherit">終わっていれば「完了」に、まだなら期限か進み具合を更新してください。</div><ul>${[...over].sort(byDue).map(t=>item(t)).join('')}</ul></div>`;
+    }
+    if (soon.length){
+      html += `<div class="alert warn"><h2>⏰ ${SOON_DAYS}日以内が期限のタスク ${soon.length} 件</h2><ul>${[...soon].sort(byDue).map(t=>item(t)).join('')}</ul></div>`;
+    }
+    if (!over.length && !soon.length){
+      html = `<div class="alert good"><h2>✓ 期限を過ぎたタスクはありません</h2><div class="msg" style="color:inherit">未完了 ${open.length} 件。${SOON_DAYS}日以内が期限のものもありません。</div></div>`;
+    }
+    $('alertBox').innerHTML = html;
+    $('alertBox').querySelectorAll('[data-go]').forEach(li=>li.addEventListener('click', ()=>goTo(li.dataset.go)));
+
+    // 数字
+    const k = [['open','未完了',open.length,''],['over','期限切れ',over.length,over.length?'bad':''],['soon',`${SOON_DAYS}日以内`,soon.length,soon.length?'warn':''],['done','今月完了',doneMonth.length,'good']];
+    $('kpis').innerHTML = k.map(([v,l,n,c])=>`<button type="button" class="kpi ${c}" data-v="${v}" aria-pressed="${view===v}"><div class="l">${l}</div><div class="v num">${n}</div></button>`).join('');
+    $('kpis').querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click', ()=>{ view=b.dataset.v; render(); }));
+
+    // タブ
+    const tabs = [['open','未完了'],['over','期限切れ'],['soon',`${SOON_DAYS}日以内`],['done','完了'],['all','すべて']];
+    $('tabs').innerHTML = tabs.map(([v,l])=>`<button type="button" class="tab" data-v="${v}" aria-pressed="${view===v}">${l}</button>`).join('') + `<button type="button" class="add" id="addBtn">＋ 追加</button>`;
+    $('tabs').querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click', ()=>{ view=b.dataset.v; render(); }));
+    $('addBtn').addEventListener('click', toggleAdd);
+
+    // 一覧
+    let list = view==='open' ? open : view==='over' ? over : view==='soon' ? soon : view==='done' ? tasks.filter(isDone) : tasks;
+    list = [...list].sort(view==='done' ? (a,b)=>String(toDateInput(b.lastUpdate)).localeCompare(String(toDateInput(a.lastUpdate))) : (a,b)=> (isDone(a)-isDone(b)) || byDue(a,b));
+    $('list').innerHTML = list.length ? list.map(cardHtml).join('') : `<div class="empty">${view==='over'?'期限を過ぎたタスクはありません':view==='done'?'完了したタスクはまだありません':'該当するタスクはありません'}</div>`;
+    wireCards();
+
+    // タブの題名とホーム画面アイコンのバッジに期限切れの件数
+    document.title = (over.length ? `(${over.length}) ` : '') + '加藤タスク';
+    try { if ('setAppBadge' in navigator) { over.length ? navigator.setAppBadge(over.length) : navigator.clearAppBadge(); } } catch(e){}
+  }
+
+  const prioPill = p => `<span class="pill ${p==='高'?'red':p==='中'?'yellow':''}">優先 ${esc(p||'—')}</span>`;
+  const stPill = s => `<span class="pill ${s==='完了'?'green':s==='進行中'?'yellow':s==='保留'?'':'red'}">${esc(s||'未着手')}</span>`;
+  const STATUS = ['未着手','進行中','保留','完了'];
+  const PROG = ['0%','25%','50%','75%','100%'];
+  const opts = (list, cur) => { const l=[...list]; if (cur && !l.includes(cur)) l.push(cur); return l.map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join(''); };
+
+  function cardHtml(t){
+    const cls = isDone(t) ? 'done' : isOver(t) ? 'over' : isSoon(t) ? 'soon' : '';
+    const dcls = isOver(t) ? 'over' : isSoon(t) ? 'soon' : '';
+    const ex = [['完了の条件',t.dod],['次にやること',t.nextAction],['会議で報告する内容',t.reportNote],['困っていること',t.blocker]].filter(([,v])=>v);
+    const isOpen = openId===t.id;
+    return `<article class="card ${cls}" id="c_${esc(t.id)}">
+      <p class="ct">${esc(t.task)}</p>
+      <div class="meta"><span class="due ${dcls}">${esc(dueLabel(t))}</span>${stPill(t.status)}${prioPill(t.priority)}${t.progress?`<span class="pill">${esc(t.progress)}</span>`:''}${t.theme?`<span>${esc(t.theme)}</span>`:''}${t.report==='要'?'<span class="pill yellow">次回報告</span>':''}</div>
+      ${ex.length?`<div class="extra">${ex.map(([l,v])=>`<div><b>${l}</b>${esc(v)}</div>`).join('')}</div>`:''}
+      <div class="crow">
+        <label class="msg" for="st_${esc(t.id)}">状態</label>
+        <select id="st_${esc(t.id)}" data-st="${esc(t.id)}" aria-label="状態を変える">${opts(STATUS, t.status||'未着手')}</select>
+        <button type="button" class="btn" data-edit="${esc(t.id)}" aria-expanded="${isOpen}">${isOpen?'閉じる':'くわしく更新'}</button>
+        <span class="msg" id="m_${esc(t.id)}"></span>
+      </div>
+      ${isOpen ? editHtml(t) : ''}
+      <div class="msg" style="margin-top:6px">${esc(t.id)}　最終更新 ${esc(t.lastUpdate)||'—'}${t.owner && t.owner.replace(/[\s　]/g,'')!==PERSON.name ? `　担当 ${esc(t.owner)}` : ''}</div>
+    </article>`;
+  }
+  function editHtml(t){
+    const canDue = viewer!=='加藤伊織'; // 期限を動かすのは師範・田中だけ
+    return `<div class="form">
+      <div class="two">
+        <div><label for="pg_${esc(t.id)}">進み具合</label><select id="pg_${esc(t.id)}">${opts(PROG, t.progress||'0%')}</select></div>
+        <div><label for="du_${esc(t.id)}">期限${canDue?'':'（変えるときは師範・田中に相談）'}</label><input type="date" id="du_${esc(t.id)}" value="${toDateInput(t.due)}"${canDue?'':' disabled'}></div>
+      </div>
+      <div><label for="na_${esc(t.id)}">次にやること</label><textarea id="na_${esc(t.id)}">${esc(t.nextAction||'')}</textarea></div>
+      <div><label for="rn_${esc(t.id)}">会議で報告する内容</label><textarea id="rn_${esc(t.id)}">${esc(t.reportNote||'')}</textarea></div>
+      <div><label for="bl_${esc(t.id)}">困っていること</label><textarea id="bl_${esc(t.id)}">${esc(t.blocker||'')}</textarea></div>
+      <div class="crow" style="margin-top:0"><button type="button" class="btn primary" data-save="${esc(t.id)}">保存する</button><button type="button" class="btn" data-close="1">閉じる</button><span class="msg" id="em_${esc(t.id)}"></span></div>
+    </div>`;
+  }
+  function wireCards(){
+    $('list').querySelectorAll('[data-st]').forEach(el=>el.addEventListener('change', ()=>{
+      const t=tasks.find(x=>x.id===el.dataset.st); if (!t) return;
+      const ch={status:el.value}; if (el.value==='完了') ch.progress='100%';
+      if (el.value==='完了' && !confirm(`「${t.task}」を完了にしますか？`)) { el.value=t.status||'未着手'; return; }
+      send(t, ch, $('m_'+t.id));
+    }));
+    $('list').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click', ()=>{ openId = openId===b.dataset.edit ? null : b.dataset.edit; render(); }));
+    $('list').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click', ()=>{ openId=null; render(); }));
+    $('list').querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click', ()=>{
+      const id=b.dataset.save, t=tasks.find(x=>x.id===id); if (!t) return;
+      const v = { progress:$('pg_'+id).value, nextAction:$('na_'+id).value.trim(), reportNote:$('rn_'+id).value.trim(), blocker:$('bl_'+id).value.trim() };
+      if (!$('du_'+id).disabled) v.due = fromDateInput($('du_'+id).value);
+      const ch={}; Object.keys(v).forEach(k=>{ const a = k==='due' ? toDateInput(v[k]) : v[k]; const o = k==='due' ? toDateInput(t[k]) : String(t[k]||'').trim(); if (a!==o) ch[k]=v[k]; });
+      if (!Object.keys(ch).length){ const m=$('em_'+id); m.className='msg'; m.textContent='変更はありません'; return; }
+      if (ch.progress==='100%' && t.status!=='完了' && confirm('進み具合が100%です。状態も「完了」にしますか？')) ch.status='完了';
+      send(t, ch, $('em_'+id), true);
+    }));
+  }
+  async function send(t, changes, msgEl, closeAfter){
+    const orig={}; Object.keys(changes).forEach(k=>orig[k]=t[k]||'');
+    busy++; msgEl.className='msg'; msgEl.textContent='保存中…';
+    try {
+      const r = await api.post('updateTask', {id:t.id, changes, orig});
+      Object.assign(t, changes, (r && r.task) || {});
+      busy--; if (closeAfter) openId=null; render();
+      const m=$('m_'+t.id); if (m){ m.className='msg ok'; m.textContent='保存しました（羅針盤にも反映）'; }
+    } catch(err){
+      busy--; msgEl.className='msg err';
+      msgEl.textContent = errText(err) + ' 別の人が同時に直した可能性があります。最新を読み込みます。';
+      setTimeout(()=>{ openId=null; refresh(); }, 1800);
+    }
+  }
+  function goTo(id){
+    view = isDone(tasks.find(t=>t.id===id)||{}) ? 'all' : 'open'; render();
+    const el=$('c_'+id); if (!el) return;
+    el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 1800);
+  }
+
+  // ---- 追加（担当は加藤伊織指導員で固定） ----
+  function toggleAdd(){
+    const box=$('addBox'); adding = box.hidden; box.hidden = !adding;
+    if (!adding) return;
+    box.innerHTML = `<div class="card" style="border-left-color:var(--accent)"><p class="ct">新しいタスク（担当：${PERSON.name}）</p>
+      <div class="form" style="border-top:none;margin-top:0;padding-top:0">
+        <div><label for="n_task">やること</label><input type="text" id="n_task" style="width:100%" placeholder="例：八王子の体験会チラシを駅前に配る"></div>
+        <div class="two">
+          <div><label for="n_due">期限</label><input type="date" id="n_due"></div>
+          <div><label for="n_prio">優先度</label><select id="n_prio">${opts(['高','中','低'],'中')}</select></div>
+        </div>
+        <div><label for="n_dod">完了の条件（任意）</label><input type="text" id="n_dod" style="width:100%"></div>
+        <div class="crow" style="margin-top:0"><button type="button" class="btn primary" id="n_save">追加する</button><button type="button" class="btn" id="n_cancel">やめる</button><span class="msg" id="n_msg"></span></div>
+      </div></div>`;
+    $('n_task').focus();
+    $('n_cancel').addEventListener('click', ()=>{ adding=false; box.hidden=true; });
+    $('n_save').addEventListener('click', async ()=>{
+      const v = { task:$('n_task').value.trim(), due:fromDateInput($('n_due').value), priority:$('n_prio').value, dod:$('n_dod').value.trim(), owner:PERSON.name, status:'未着手', progress:'0%', report:'要', theme:'', reportDue:'', risk:'', reportNote:'', nextAction:'', blocker:'' };
+      const m=$('n_msg');
+      if (!v.task){ m.className='msg err'; m.textContent='やることを入れてください'; return; }
+      $('n_save').disabled=true; m.className='msg'; m.textContent='追加中…';
+      try { const r = await api.post('addTask', v); if (r && r.task) tasks.push(r.task); adding=false; box.hidden=true; view='open'; render(); }
+      catch(err){ m.className='msg err'; m.textContent=errText(err); $('n_save').disabled=false; }
+    });
+  }
+
+  // ---- ログイン ----
+  function lock(msg){
+    $('lock').hidden=false; $('lockMsg').textContent=msg||'';
+    document.querySelectorAll('input[name=viewer]').forEach(r=>{ r.checked = r.value===viewer; });
+    if (passcode) $('pc').value=passcode;
+    return false;
+  }
+  $('lockForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    const v = (document.querySelector('input[name=viewer]:checked')||{}).value;
+    const p = $('pc').value.trim();
+    if (!v){ $('lockMsg').textContent='見る人を選んでください'; return; }
+    if (!p){ $('lockMsg').textContent='パスコードを入れてください'; return; }
+    viewer=v; passcode=p; $('lockMsg').textContent='確認中…';
+    const ok = await refresh();
+    if (ok){ store.set('tsukamoto_passcode', p); store.set('kato_viewer', v); $('lock').hidden=true; showViewer(); }
+    else if (!$('lockMsg').textContent.includes('違います')) $('lockMsg').textContent='つながりませんでした。通信状況を確かめてください';
+  });
+  function showViewer(){ $('viewerName').textContent = viewer ? `${viewer} さん` : ''; }
+  $('viewerName').addEventListener('click', ()=>lock(''));
+  $('reload').addEventListener('click', ()=>{ setStatus('読み込み中…'); refresh(); });
+
+  // ---- 開始 ----
+  if (!passcode || !VIEWERS.includes(viewer)) { lock(''); }
+  else { $('lock').hidden=true; showViewer(); showCache(); refresh(); }
+  setInterval(()=>{ if (!document.hidden && passcode && !editing()) refresh(); }, 60000);
+  document.addEventListener('visibilitychange', ()=>{ if (!document.hidden && passcode && !editing()) refresh(); });
+})();
+</script>
+</body>
+</html>
