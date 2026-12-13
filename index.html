@@ -56,15 +56,21 @@ select:focus-visible,input:focus-visible,button.primary:focus-visible{outline:2p
 @media(max-width:720px){#kpis{grid-template-columns:repeat(2,1fr)}}
 .dash-sec{font-size:17px;margin:4px 0 10px;font-weight:700}
 #goalCard .goals{grid-template-columns:repeat(4,1fr)} @media(max-width:980px){#goalCard .goals{grid-template-columns:repeat(2,1fr)}} @media(max-width:520px){#goalCard .goals{grid-template-columns:1fr}}
-#goalCard .goal{padding:16px} .goal .gv{font-size:26px;font-weight:700} #goalCard .goal .gv{font-size:38px;line-height:1.1} #goalCard .goal .bar{height:12px}
+#goalCard .goal{padding:16px 18px;gap:4px} .goal .gv{font-size:26px;font-weight:700} #goalCard .goal .gv{font-size:46px;line-height:1.05}
+#goalCard .goal .bar{height:14px} #goalCard .goal .t{font-size:20px;align-items:center} #goalCard .goal .t .sub{font-size:14px}
+#goalCard .g-gain{font-size:34px;font-weight:700;line-height:1} #goalCard .g-from{font-size:26px;white-space:nowrap} #goalCard .g-from .gv{font-size:46px} #goalCard .g-line{font-size:15px;color:var(--muted)}
+#sumCard .s-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 22px} #sumCard .s-gain{font-size:60px;font-weight:700;line-height:1.05} #sumCard .s-gain small{font-size:24px}
+#sumCard .s-from{font-size:28px;white-space:nowrap} #sumCard .s-from b{font-size:42px} #sumCard .bar{height:16px;margin:12px 0 6px} #sumCard .s-line{font-size:15px;color:var(--muted);margin-bottom:14px}
+#sumCard .s-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px} #sumCard .s-tiles div{background:var(--surface2);border-radius:8px;padding:10px 12px;text-align:center} #sumCard .s-tiles .l{font-size:14px;color:var(--muted)} #sumCard .s-tiles .v{font-size:34px;font-weight:700;line-height:1.15}
+@media(max-width:600px){#sumCard .s-gain{font-size:48px} #sumCard .s-from{font-size:22px} #sumCard .s-from b{font-size:34px} #sumCard .s-tiles{grid-template-columns:repeat(2,1fr)} #sumCard .s-tiles .v{font-size:28px} #goalCard .goal .gv,#goalCard .g-from .gv{font-size:40px}}
 #tab-dash .card h2{font-size:17px}
 details.more{margin-bottom:18px} details.more>summary{cursor:pointer;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 details.more>summary::-webkit-details-marker{display:none} details.more>summary .note{font-size:12px;color:var(--muted);font-weight:400;flex:1 1 240px}
 details.more>summary::after{content:"▾ 開く";font-weight:400;color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap} details.more[open]>summary::after{content:"▴ 閉じる"}
 details.more[open]>summary{margin-bottom:18px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-weight:400} .seg button{border:0;background:var(--surface);color:var(--muted);padding:4px 12px;font-size:13px;cursor:pointer;font-family:inherit} .seg button[aria-selected="true"]{background:var(--accent);color:#fff}
-#mvDashTable{font-size:20px;min-width:640px} #mvDashTable th{font-size:15px;padding:8px 6px;white-space:nowrap;text-align:center} #mvDashTable td{padding:10px 6px;text-align:center} #mvDashTable td.dj{text-align:left;font-size:17px;font-weight:600;white-space:nowrap} #mvDashTable .z{color:var(--muted);opacity:.55} #mvDashTable tr.total td{font-weight:700;border-top:2px solid var(--line)} #mvDashRate{font-size:15px} #mvDashTable th:first-child,#mvDashTable td.dj{position:sticky;left:0;z-index:1;background:var(--surface)} #mvDashTable tr.total td.dj{background:var(--surface2)} #flTop{font-size:20px;min-width:640px} #flTop th{font-size:15px;padding:8px 6px;white-space:nowrap;text-align:center} #flTop td{padding:10px 6px;text-align:center} #flTop td:first-child{text-align:left;font-size:17px;font-weight:600;white-space:nowrap} #flTop th:first-child{text-align:left} #flTop .z{color:var(--muted);opacity:.55} #flTop tr.total td{font-weight:700;border-top:2px solid var(--line)} #flTop th:first-child,#flTop td:first-child{position:sticky;left:0;z-index:1;background:var(--surface)} #flTop tr.total td:first-child{background:var(--surface2)}
-#mvDashTable .sh,#flTop .sh{display:none} @media(max-width:600px){#mvDashTable .sh,#flTop .sh{display:inline} #mvDashTable .lg,#flTop .lg{display:none} #mvDashTable,#flTop{font-size:18px;min-width:560px} #mvDashTable th,#flTop th{font-size:13px;padding:6px 4px} #mvDashTable td,#flTop td{padding:8px 4px} #mvDashTable td.dj,#flTop td:first-child{font-size:15px}}
+#mvDashTable{font-size:28px;min-width:680px;font-weight:600} #mvDashTable th{font-size:16px;padding:8px 6px;white-space:nowrap;text-align:center;font-weight:600} #mvDashTable td{padding:12px 6px;text-align:center} #mvDashTable td.dj{text-align:left;font-size:20px;font-weight:700;white-space:nowrap} #mvDashTable th.rc,#mvDashTable td.rc{background:var(--surface2)} #mvDashTable td.in{color:var(--good)} #mvDashCard .seg button{padding:8px 20px;font-size:16px} #mvDashTable .z{color:var(--muted);opacity:.55} #mvDashTable tr.total td{font-weight:700;border-top:2px solid var(--line)} #mvDashRate{font-size:15px} #mvDashTable th:first-child,#mvDashTable td.dj{position:sticky;left:0;z-index:1;background:var(--surface)} #mvDashTable tr.total td.dj{background:var(--surface2)} #flTop{font-size:20px;min-width:640px} #flTop th{font-size:15px;padding:8px 6px;white-space:nowrap;text-align:center} #flTop td{padding:10px 6px;text-align:center} #flTop td:first-child{text-align:left;font-size:17px;font-weight:600;white-space:nowrap} #flTop th:first-child{text-align:left} #flTop .z{color:var(--muted);opacity:.55} #flTop tr.total td{font-weight:700;border-top:2px solid var(--line)} #flTop th:first-child,#flTop td:first-child{position:sticky;left:0;z-index:1;background:var(--surface)} #flTop tr.total td:first-child{background:var(--surface2)}
+#mvDashTable .sh,#flTop .sh{display:none} @media(max-width:600px){#mvDashTable .sh,#flTop .sh{display:inline} #mvDashTable .lg,#flTop .lg{display:none} #mvDashTable{font-size:22px;min-width:560px} #flTop{font-size:18px;min-width:560px} #mvDashTable th,#flTop th{font-size:13px;padding:6px 4px} #mvDashTable td,#flTop td{padding:8px 4px} #mvDashTable td.dj,#flTop td:first-child{font-size:15px}}
 .tk-files{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.tk-files .tf-h{font-weight:700;font-size:14px}.tk-files .tf-h .note{font-weight:400;font-size:12px;color:var(--muted)}.tf-list{margin:6px 0;padding-left:0;list-style:none}.tf-list li{margin:4px 0}.tf-open{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-size:13px;margin-right:4px}.tk-fcell{min-width:90px;max-width:200px}.tf-cell{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;text-decoration:none;margin:1px 0}.tf-pick{display:inline-block;cursor:pointer;padding:6px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
 .mt-body{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:var(--input-bg);font-size:14px;line-height:1.7}
 .mt-body .h{font-weight:700;font-size:15px;margin:10px 0 4px}.mt-body .l1{font-weight:700;margin-top:8px}.mt-body .sk{color:var(--muted)}.mt-body .row{border-bottom:1px solid var(--line);padding:4px 0;white-space:pre-wrap}.mt-body .row.hd{font-weight:700}
@@ -314,6 +320,38 @@ nav.tabs button{padding-left:12px;padding-right:12px}
 .ai-voice label{display:flex;align-items:center;gap:6px;cursor:pointer}
 #aiStop{padding:4px 10px;font-size:12px}
 @media (max-width:600px){.ai-ask{flex-direction:column}}
+
+/* ---- 発表モード（2026-12-13） ---- */
+#pm{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column}
+#pm[hidden]{display:none}
+#pmStageWrap{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
+#pmStage{width:960px;height:540px;flex:none;transform-origin:center center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 28px;box-sizing:border-box;display:flex;flex-direction:column;color:var(--ink)}
+#pmBar{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px;border-top:1px solid var(--line);background:var(--surface)}
+#pmBar button{padding:10px 18px;font-size:16px}
+.pm-h{display:flex;justify-content:space-between;align-items:baseline}
+.pm-name{font-size:34px;font-weight:700} .pm-name small{font-size:15px;color:var(--muted);font-weight:400;margin-left:6px}
+.pm-per{font-size:15px;color:var(--muted)} .pm-dots i{display:inline-block;width:9px;height:9px;border-radius:5px;background:var(--line);margin:0 3px} .pm-dots i.on{background:var(--accent)}
+.pm-cols{display:grid;grid-template-columns:450px 1fr;gap:26px;flex:1;margin-top:10px;min-height:0}
+.pm-lb{font-size:15px;color:var(--muted);margin-bottom:4px} .pm-lb b{color:var(--ink)}
+.pm-from{font-size:30px;white-space:nowrap} .pm-from b{font-size:58px} .pm-gain{font-size:48px;font-weight:700}
+.pm-bar{height:14px;background:var(--surface2);border-radius:7px;overflow:hidden;margin:6px 0 4px} .pm-bar i{display:block;height:100%;background:var(--good)}
+.pm-sm{font-size:14px;color:var(--muted)}
+.pm-t4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px} .pm-t4>div,.pm-t2>div{background:var(--surface2);border-radius:8px;text-align:center;padding:6px 0}
+.pm-t4 .n{font-size:36px;font-weight:700;line-height:1.1}
+.pm-t5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center} .pm-t5>div{border:1px solid var(--line);border-radius:8px;padding:4px 0} .pm-t5 .v{font-size:30px;font-weight:700;line-height:1.1}
+.pm-t2{display:grid;grid-template-columns:1fr 1fr;gap:8px} .pm-t2 .n{font-size:30px;font-weight:700;line-height:1.15}
+.pm-z{color:var(--muted);opacity:.5}
+.pm-rep{flex:1;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:21px;line-height:1.5;white-space:pre-wrap}
+.pm-rep.empty{font-size:15px;color:var(--muted)} .pm-rep.multi{font-size:15px;line-height:1.4;white-space:normal} .pm-rep1{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px}
+
+/* ---- 入力ページ（2026-12-13 整理） ---- */
+.in-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;padding:12px 18px}
+.in-top label{font-weight:700;font-size:16px} .in-top select{font-size:17px;min-width:160px;font-weight:700} .in-by{font-size:13px;color:var(--muted);margin-left:auto}
+.in-kinds{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px} @media(max-width:720px){.in-kinds{grid-template-columns:repeat(3,1fr)}}
+.in-kinds button{padding:12px 4px;font-size:15px;font-weight:700;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer;font-family:inherit}
+.in-kinds button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#rp_week{min-width:320px} #repForm textarea{width:100%;background:var(--input-bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;resize:vertical}
+#inRecent td,#inRecent th{white-space:nowrap} #inRecent td.mm{white-space:normal;text-align:left;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -360,14 +398,17 @@ nav.tabs button{padding-left:12px;padding-right:12px}
     <div class="banner alert" id="dashAlert" hidden></div>
     <div class="toolbar">
       <label>表示する月 <select id="dashMonth"></select></label>
+      <button type="button" class="primary" id="pmOpen" style="padding:8px 16px;font-size:15px">発表モード</button>
       <span class="msg" id="dashNote"></span>
     </div>
+    <div class="card" id="sumCard">
+      <h2 id="kpiHead">今月のまとめ（全道場）</h2>
+      <div id="sumBody"></div>
+    </div>
     <div class="card" id="goalCard">
-      <h2>目標への進捗 <span class="note">2027年12月末の目標まで。実働会員で数えます</span> <button type="button" class="ghost" id="goGoals" style="padding:4px 10px;font-size:12px;margin-left:6px">目標を設定する</button></h2>
+      <h2>各道場 目標への進捗 <span class="note">2027年12月末の目標まで。実働会員（在籍 − 休会）で数えます</span> <button type="button" class="ghost" id="goGoals" style="padding:4px 10px;font-size:12px;margin-left:6px">目標を設定する</button></h2>
       <div class="goals" id="goal"></div>
     </div>
-    <h2 class="dash-sec" id="kpiHead">今月のまとめ</h2>
-    <div class="kpis" id="kpis"></div>
     <div class="card" id="mvDashCard">
       <h2>先週・今週の動き <span class="seg" id="mvDashSeg" role="tablist"><button type="button" data-p="last">先週</button><button type="button" data-p="cur">今週</button><button type="button" data-p="month">今月</button></span><span class="note" id="mvDashNote"></span></h2>
       <div class="tw"><table id="mvDashTable"></table></div>
@@ -385,13 +426,14 @@ nav.tabs button{padding-left:12px;padding-right:12px}
     </div>
     <details class="more" id="dashMore">
       <summary><span>くわしく見る</span><span class="note">在籍・売上・審査会・チラシ、道場別の当月実績、登録状況、新規入会と退会の内訳、AI に聞く</span></summary>
+      <div class="kpis" id="kpis"></div>
       <div class="kpis" id="kpis2"></div>
       <div class="card">
         <h2>道場別 当月実績 <span class="note">道場生数は実働会員（在籍 − 休会）で数えます。月会費売上は各道場に帰属。</span></h2>
         <div class="tw"><table id="dashTable"></table></div>
       </div>
       <div class="card">
-        <h2>登録状況 <span class="note">数字は実働会員。セルを押すとその道場・月の入力に移ります</span></h2>
+        <h2>登録状況 <span class="note">数字は実働会員。「起点」は目標の起点（キックオフで決めた値）、月の欄は月次入力の実績です。セルを押すとその道場・月の入力に移ります</span></h2>
         <div class="tw"><table class="matrix" id="dashMatrix"></table></div>
       </div>
       <div class="card">
@@ -426,74 +468,71 @@ nav.tabs button{padding-left:12px;padding-right:12px}
   <!-- ===== Input ===== -->
   <!-- ===== Moves (weekly) ===== -->
   <section id="tab-input" hidden>
-    <nav class="in-jump" aria-label="このページ内の移動"><a href="#mvRecord">① 体験・入会・退会</a><a href="#flyerInput">② チラシ</a><a href="#monthlyInput">③ 月末の会員数</a><a href="#mvWeekly">④ 週ごとの集計</a><a href="#flyerRef">⑤ チラシの地図・履歴</a></nav>
+    <nav class="in-jump" aria-label="このページ内の移動"><a href="#mvRecord">① あったことを記録</a><a href="#repCard">② 今週の報告</a><a href="#monthlyInput">③ 月末の会員数</a><a href="#inView">④ 見るだけ</a></nav>
+    <div class="card in-top" id="inTop">
+      <label for="inTopDojo">道場</label><select id="inTopDojo"></select>
+      <span class="in-by">記録者 <b id="inTopBy"></b>（ログインの名前）</span>
+    </div>
     <div class="card" id="mvRecord">
-      <h2>① 体験・入会・退会を記録する <span class="note">体験の申込・体験に来た日・入会・退会を、あった日にその場で1人ずつ記録します（同じ区分・経路なら人数をまとめても可）。入会と退会がある月は、月次入力の「新規」「退会」とその内訳がここから自動で入ります。体験申込・体験は月次の会員数には入りません</span></h2>
+      <h2>① あったことを記録する <span class="note">あった日に、その場で記録します。入会・退会は月次の会員数（新規・退会）に自動で足されます</span></h2>
+      <div class="in-kinds" id="inKinds" role="tablist">
+        <button type="button" data-k="apply">体験申込</button><button type="button" data-k="trial">体験に来た</button><button type="button" data-k="in">入会</button>
+        <button type="button" data-k="out">退会</button><button type="button" data-k="post">ポスティング</button><button type="button" data-k="rack">道場前チラシ</button>
+      </div>
       <form id="mvForm" autocomplete="off">
         <div class="form-grid">
           <div class="field"><label for="mv_date">日付</label><input type="date" id="mv_date" required></div>
-          <div class="field"><label for="mv_dojo">道場</label><select id="mv_dojo"></select></div>
-          <div class="field"><label for="mv_kind">種別</label><select id="mv_kind"><option value="apply">体験申込</option><option value="trial">体験（来た日）</option><option value="in" selected>入会</option><option value="out">退会</option></select></div>
+          <div class="field" hidden><label for="mv_dojo">道場</label><select id="mv_dojo"></select></div>
+          <div class="field" hidden><label for="mv_kind">種別</label><select id="mv_kind"><option value="apply">体験申込</option><option value="trial">体験（来た日）</option><option value="in" selected>入会</option><option value="out">退会</option></select></div>
           <div class="field"><label for="mv_cat">区分</label><select id="mv_cat"></select></div>
           <div class="field" id="mv_routeWrap"><label for="mv_route">経路（何を見て来たか）</label><select id="mv_route"></select></div>
           <div class="field" id="mv_reasonWrap" hidden><label for="mv_reason">退会の理由</label><select id="mv_reason"></select></div>
           <div class="field"><label for="mv_n">人数</label><input type="number" id="mv_n" min="1" step="1" value="1" inputmode="numeric"></div>
-          <div class="field wide"><label for="mv_memo">メモ（任意。氏名は書かない）</label><input type="text" id="mv_memo" placeholder="例：体験会から入会／中学進学で部活へ"></div>
-          <div class="field"><label for="mv_by">記録者</label><input type="text" id="mv_by"></div>
+          <div class="field wide"><label for="mv_memo">メモ（任意・名前は書かない）</label><input type="text" id="mv_memo" placeholder="例：体験会から入会／中学進学で部活へ"></div>
+          <div class="field" hidden><label for="mv_by">記録者</label><input type="text" id="mv_by"></div>
         </div>
         <div class="actions"><button type="submit" class="primary" id="mvSave">記録する</button><span class="msg" id="mvMsg"></span></div>
       </form>
-    </div>
-    
-    <h2 class="in-sec" id="flyerInput">② チラシを記録する <span class="note">道場前のチラシを補充した日と、ポスティングをした日に記録します</span></h2>
-    <div class="card" id="rackCard">
-      <h2>道場前のチラシを記録する <span class="note">道場の前に置いたチラシを補充したら、その日に記録します。「持っていかれた数」は、前に記録してから減った枚数です（補充前に残りを数えて、前回置いた数から引く）</span></h2>
-      <form id="rackForm" autocomplete="off">
-        <div class="form-grid" style="margin-bottom:12px">
-          <div class="field"><label for="rk_dojo">道場</label><select id="rk_dojo"></select></div>
-          <div class="field"><label for="rk_date">追加日</label><input type="date" id="rk_date" required></div>
-          <div class="field"><label for="rk_added">追加枚数</label><input type="number" id="rk_added" min="0" step="1" inputmode="numeric" placeholder="0"></div>
-          <div class="field"><label for="rk_taken">持っていかれた数</label><input type="number" id="rk_taken" min="0" step="1" inputmode="numeric" placeholder="0"></div>
-          <div class="field wide"><label for="rk_memo">メモ（任意。氏名は書かない）</label><input type="text" id="rk_memo" placeholder="例：雨で濡れて10枚交換"></div>
+      <form id="flyerForm" autocomplete="off" hidden>
+        <div class="form-grid">
+          <div class="field"><label for="fl_date">日付（配った日）</label><input type="date" id="fl_date" required></div>
+          <div class="field" hidden><label for="fl_dojo">道場</label><select id="fl_dojo"></select></div>
+          <div class="field wide"><label for="fl_area">配布エリア（町名＋丁目まで。地図に塗られます）</label><input type="text" id="fl_area" placeholder="例：野沢3丁目、下馬6丁目"></div>
+          <div class="field"><label for="fl_count">枚数</label><input type="number" id="fl_count" min="1" step="1" inputmode="numeric" required></div>
+          <div class="field"><label for="fl_by">配った人</label><input type="text" id="fl_by" placeholder="例：森岡"></div>
+          <div class="field wide"><label for="fl_memo">メモ（任意・名前は書かない）</label><input type="text" id="fl_memo" placeholder="例：雨で途中終了、拒否の建物あり"></div>
         </div>
+        <div class="actions"><button type="submit" class="primary" id="flyerSave">記録する</button><span class="msg" id="flyerMsg"></span></div>
+      </form>
+      <form id="rackForm" autocomplete="off" hidden>
+        <div class="form-grid">
+          <div class="field"><label for="rk_date">日付（補充した日）</label><input type="date" id="rk_date" required></div>
+          <div class="field" hidden><label for="rk_dojo">道場</label><select id="rk_dojo"></select></div>
+          <div class="field"><label for="rk_added">補充した枚数</label><input type="number" id="rk_added" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="rk_taken">持っていかれた枚数</label><input type="number" id="rk_taken" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+          <div class="field wide"><label for="rk_memo">メモ（任意・名前は書かない）</label><input type="text" id="rk_memo" placeholder="例：雨で濡れて10枚交換"></div>
+        </div>
+        <p class="hint" style="margin:0 0 10px">持っていかれた枚数は、前に記録してから減った数です（補充する前に残りを数えて、前回置いた数から引く）。</p>
         <div class="actions"><button type="submit" class="primary" id="rackSave">記録する</button><span class="msg" id="rackMsg"></span></div>
       </form>
-      <div class="tw" style="margin-top:14px"><table id="rackList"></table></div>
+      <h2 style="margin-top:18px;font-size:15px">この道場の最近の記録 <span class="note">体験・入会・退会・チラシがまとめて新しい順に並びます。間違えたらここで削除</span></h2>
+      <div class="tw"><table id="inRecent"></table></div>
     </div>
-    <div class="grid2">
-      <div class="card">
-        <h2>ポスティングを報告する <span class="note">配布したその日に、枚数を入れるだけ。Googleフォームからの報告もここに並びます</span></h2>
-        <form id="flyerForm" autocomplete="off">
-          <div class="form-grid" style="margin-bottom:12px">
-            <div class="field"><label for="fl_dojo">道場</label><select id="fl_dojo"></select></div>
-            <div class="field"><label for="fl_date">配布日</label><input type="date" id="fl_date" required></div>
-            <div class="field"><label for="fl_count">配布枚数</label><input type="number" id="fl_count" min="1" step="1" inputmode="numeric" required></div>
-            <div class="field wide"><label for="fl_area">配布エリア（町名＋丁目を入れると地図に塗られます）</label><input type="text" id="fl_area" placeholder="例：野沢3丁目、下馬6丁目"></div>
-            <div class="field wide"><label for="fl_by">配布者</label><input type="text" id="fl_by" placeholder="例：山田"></div>
-            <div class="field wide"><label for="fl_memo">メモ（任意）</label><input type="text" id="fl_memo" placeholder="例：反応が良かった、雨で途中終了 など"></div>
-          </div>
-          <div class="actions">
-            <button type="submit" class="primary" id="flyerSave">報告する</button>
-            <span class="msg" id="flyerMsg"></span>
-          </div>
-        </form>
-      </div>
-      <div class="card">
-        <h2>当月のポスティング <span class="note" id="flyerMonthNote"></span></h2>
-        <div class="tw"><table id="flyerSummary"></table></div>
-        <p class="hint" style="margin-top:12px">月次入力の「チラシ配布枚数」を空欄にしておくと、ここで報告された枚数の合計が自動でダッシュボードに使われます。</p>
-      </div>
+    <div class="card" id="repCard">
+      <h2>② 今週の報告 <span class="note">発表モードの「その他報告」に出ます。1つの道場・1つの週に1件（入れ直すと上書き、空にして記録すると消えます）</span></h2>
+      <form id="repForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="field"><label for="rp_week">週</label><select id="rp_week"></select></div>
+          <div class="field wide"><label for="rp_text">報告（120文字まで・名前は書かない）</label><textarea id="rp_text" maxlength="120" rows="3" placeholder="例：年末年始の休館日、体験会の予定、困っていること"></textarea><div class="hint" style="text-align:right;margin:2px 0 0"><span id="rp_cnt">0</span> / 120</div></div>
+        </div>
+        <div class="actions"><button type="submit" class="primary" id="rpSave">記録する</button><span class="msg" id="rpMsg"></span></div>
+      </form>
     </div>
-
-    <h2 class="in-sec" id="monthlyInput">③ 月末の会員数（月次入力） <span class="note">在籍・休会など区分ごとの人数を月末に入れます。新規・退会は①の記録から自動で入ります</span></h2>
-    <div class="card">
-      <h2>登録状況 <span class="note">数字は実働会員。セルを押すとその道場・月の入力に移ります</span></h2>
-      <div class="tw"><table class="matrix" id="matrix"></table></div>
-    </div>
+    <h2 class="in-sec" id="monthlyInput">③ 月末の会員数（月に1回） <span class="note">区分ごとの在籍・休会だけを入れます。新規・退会・チラシの枚数は①の記録から自動で入ります</span></h2>
     <div class="card">
       <h2>月次入力（月末の会員数）</h2>
       <div class="toolbar">
-        <label>道場 <select id="inDojo"></select></label>
+        <label hidden>道場 <select id="inDojo"></select></label>
         <label>月 <select id="inMonth"></select></label>
         <span class="msg" id="inMeta"></span>
       </div>
@@ -503,7 +542,7 @@ nav.tabs button{padding-left:12px;padding-right:12px}
           <div class="form-grid" id="memberFields"></div>
         </fieldset>
         <fieldset>
-          <legend>チラシ・審査会</legend>
+          <legend>審査会</legend>
           <div class="note" id="mvLockNote" style="margin:0 0 10px;font-size:13px"></div>
           <div class="form-grid" id="moveFields"></div>
         </fieldset>
@@ -525,7 +564,7 @@ nav.tabs button{padding-left:12px;padding-right:12px}
           <div class="preview" id="preview"></div>
         </fieldset>
         <div class="form-grid" style="margin-bottom:14px">
-          <div class="field wide"><label for="inBy">入力者（任意）</label><input type="text" id="inBy" placeholder="例：山田"></div>
+          <div class="field wide" hidden><label for="inBy">入力者</label><input type="text" id="inBy" placeholder="例：山田"></div>
         </div>
         <div class="actions">
           <button type="submit" class="primary" id="saveBtn">保存する</button>
@@ -534,7 +573,9 @@ nav.tabs button{padding-left:12px;padding-right:12px}
         </div>
       </form>
     </div>
-    <h2 class="in-sec" id="mvWeekly">④ 週ごとの集計（見るだけ） <span class="note">月曜〜日曜。月曜の定例ミーティングでは「先週」を見ます</span></h2>
+    <details class="more" id="inView">
+      <summary><span>④ 見るだけ</span><span class="note">週ごとの集計・登録状況・記録一覧・チラシの地図と履歴・Googleフォームの URL</span></summary>
+      <h2 class="in-sec" id="mvWeekly">週ごとの集計 <span class="note">月曜〜日曜。月曜の定例ミーティングでは「先週」を見ます</span></h2>
     <div class="toolbar">
       <label>週 <select id="mvWeekSel"></select></label>
       <button type="button" class="ghost" id="mvPrevWeek" style="padding:6px 10px">◀ 前の週</button>
@@ -563,7 +604,19 @@ nav.tabs button{padding-left:12px;padding-right:12px}
       <div class="actions"><button type="button" class="ghost" id="mvImportPreview">移す内容を確認する</button><button type="button" class="primary" id="mvImportRun" hidden>この内容で移す</button><span class="msg" id="mvImportMsg"></span></div>
       <div class="tw" id="mvImportBox" hidden style="margin-top:10px"></div>
     </div>
-    <h2 class="in-sec" id="flyerRef">⑤ チラシの地図・履歴（見るだけ） <span class="note">配った場所の地図、ポスティングの報告履歴、スマホ用の報告フォーム</span></h2>
+      <div class="card">
+        <h2>登録状況 <span class="note">数字は実働会員。「起点」は目標の起点（キックオフで決めた値）、月の欄は月次入力の実績です。セルを押すとその道場・月の入力に移ります</span></h2>
+        <div class="tw"><table class="matrix" id="matrix"></table></div>
+      </div>
+      <div class="card">
+        <h2>道場前のチラシの記録一覧</h2>
+        <div class="tw"><table id="rackList"></table></div>
+      </div>
+      <div class="card">
+        <h2>当月のポスティング <span class="note" id="flyerMonthNote"></span></h2>
+        <div class="tw"><table id="flyerSummary"></table></div>
+      </div>
+      <h2 class="in-sec" id="flyerRef">チラシの地図・履歴</h2>
     <div class="card" id="flyerMapCard">
       <h2>チラシ配布マップ <span class="note">道場から半径1.5kmの町丁目。配った町丁目ほど濃く塗られます。白い町丁目が「まだ配っていない」場所です</span></h2>
       <div id="flyerMapRoot"></div>
@@ -581,8 +634,8 @@ nav.tabs button{padding-left:12px;padding-right:12px}
         <span class="msg" id="flyerCopyMsg"></span>
       </div>
     </div>
+    </details>
   </section>
-
   <!-- ===== Flyer ===== -->
 
   <!-- ===== Schedule ===== -->
@@ -895,6 +948,16 @@ nav.tabs button{padding-left:12px;padding-right:12px}
 </main>
 <footer>道場生数は実働会員（在籍 − 休会）で数えます（2026年9月 キックオフミーティング決定）。数値は各道場主が『月次入力』で登録したものです。</footer>
 
+<div id="pm" hidden role="dialog" aria-label="発表モード">
+  <div id="pmStageWrap"><div id="pmStage"></div></div>
+  <div id="pmBar">
+    <button type="button" class="ghost" id="pmPrev">◀ 前へ</button>
+    <span class="seg" id="pmSeg"><button type="button" data-p="last">先週</button><button type="button" data-p="cur">今週</button></span>
+    <button type="button" class="primary" id="pmNext">次の道場 ▶</button>
+    <button type="button" class="ghost" id="pmFull">全画面</button>
+    <button type="button" class="ghost" id="pmClose">閉じる</button>
+  </div>
+</div>
 <script>
 // ===== 設定 =====
 // Apps Script をウェブアプリとしてデプロイしたときの URL（/exec で終わる）
@@ -929,6 +992,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   const TAIKAI_REASONS = ['進学・受験','部活・他の習い事へ','引っ越し・転勤','時間が合わない（仕事・学校）','費用','本人の意欲低下・飽き','けが・体調','家庭の事情','指導・道場の雰囲気','その他・不明'];
   // 新機能のお知らせ（日付から7日間、ダッシュボード上部に表示。×で閉じると再表示しない）
   const RELEASE_NOTES = [
+    {date:'2026-12-13', items:['ダッシュボードの一番上に「今月のまとめ（全道場）」を置き、起点（2026年7月）から全道場で何人増えたかを大きく出すようにしました（前月から・今月の入会・退会・入会−退会も）','「目標への進捗」を「各道場 目標への進捗」に変え、「起点 → いま」と起点からの増減を大きく出すようにしました','「先週・今週の動き」の表の文字を大きくしました（入会の経路5列は灰色の背景）','「発表モード」を追加しました。ダッシュボードの「発表モード」を押すと、全道場→野沢→八王子→用賀→上野の順に1画面ずつ、目標への進捗・先週の動き・入会の経路・チラシのまとめ・その他報告が出ます（◀▶キーでも切り替え、「全画面」でテレビ向け）','入力のページを整理しました：道場は上で1回だけ選びます。体験申込・体験に来た・入会・退会・ポスティング・道場前チラシのボタンを押すと、どれも「日付 → 中身 → 人数・枚数 → メモ → 記録する」の同じ並びで入力欄が出ます。記録者はログインの名前を自動で使います','入力のページに「この道場の最近の記録」（体験・入会・退会・チラシをまとめて新しい順、ここで削除）と「② 今週の報告」（発表モードの「その他報告」に出る。120文字まで）を追加しました','月末の会員数（月次入力）からチラシ枚数の欄を外しました（ポスティングの記録から自動）。週ごとの集計・登録状況・地図などの見るだけの欄は「④ 見るだけ」にまとめて閉じています','登録状況の表に「起点（決定値）」の列を足しました。目標の起点はキックオフで決めた値（野沢203・八王子50・用賀61・上野28名）で、7月の欄は月次入力の実績です','スプレッドシート側（Apps Script）は 12/13 第9版に貼り替えてください（今週の報告を保存するために必要です。シート「app_週報告」が自動で作られます）']},
     {date:'2026-11-20', items:['ダッシュボードの「先週・今週の動き」の表を大きくし、入会の経路を「チラシ・紹介・web・SNS・家族兄弟」の5列に分けて、ほかの数字と同じ大きさで出すようにしました','入会の経路を、記録・月次入力・ダッシュボードの内訳・月別の推移など、すべての画面で「チラシ・紹介・web・SNS・家族兄弟」の5つにしました（SNS と web を分けました）','これまでの「SNS・web」の数字は「SNS」として数えます。web だった記録は、記録一覧で削除して経路「web」で入れ直してください','スプレッドシート側（Apps Script）は 11/20 第8版に貼り替えてください（web を保存するために必要です。年間入力シートの N列は SNS と web の合計のまま、AF列に web の人数が入ります）','使い方（書面・音声）を11/20版に更新しました。音声版は画面イメージの経路を5つに直しました（読み上げの内容は変わりません）','ダッシュボード：「先週・今週の動き」の表の色分けと上の見出し行をやめて1行の見出しにし、その下に「チラシのまとめ」（今月／先月・道場別）を出すようにしました','入力のページを1つにまとめました（タブ名「入退会・チラシ・月次入力」）。上から ① 体験・入会・退会 → ② チラシ（道場前・ポスティング）→ ③ 月末の会員数 → ④ 週ごとの集計（見るだけ）の順に並べ、道場主が上から順に入れられるようにしました。「チラシ配布報告」タブはこのページに入りました']},
     {date:'2026-11-16', items:['タスク一覧に「添付」の列を追加しました。添付したファイルの名前がタスクの行に出て、押すとそのまま開けます']},
     {date:'2026-11-16', items:['タスクの添付ファイルが保存できなかった不具合を直しました（スプレッドシート側に添付の保存処理が入っていませんでした）','タスクの「編集」を開いた下の「添付ファイル」で、ファイルを選ぶとその場で保存されるようにしました。保存したファイルは同じ欄に一覧で出て、「開く」を押すと開けます','ファイルを保存しても、編集中のほかの項目は消えません']},
@@ -1028,6 +1092,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     }
     flyers = Array.isArray(d.flyers) ? d.flyers : [];
     racks = Array.isArray(d.racks) ? d.racks : [];
+    reports = Array.isArray(d.reports) ? d.reports : [];
     if (Array.isArray(d.taskFiles)) taskFiles = d.taskFiles;
     { const next = d.schedules && typeof d.schedules==='object' ? d.schedules : {}; if (scDirty && schedules[scDojo]) next[scDojo] = schedules[scDojo]; schedules = next; }
     tasks = Array.isArray(d.tasks) ? d.tasks : [];
@@ -1084,6 +1149,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   let monthly = {}; // key `${month}_${dojo}` -> record
   let flyers = [];  // {id, dojo, date, count, area, by, memo, createdAt}
   let taskFiles = [];  // タスクの添付 {id, taskId, name, mime, size, url, by, at}
+  let reports = []; // 週の報告 {dojo, week(月曜), text, by, updatedAt}（2026-12-13）
   let racks = [];   // 道場前チラシ {id, date, dojo, added, taken, memo, by, createdAt}
   let moves = [];   // 入退会の記録 {id, date, dojo, kind:'in'|'out', cat, route, reason, n, memo, by, createdAt}
   let schedules = {}; // dojoId -> {capacity, note, classes[], scenarios[], active}
@@ -1326,7 +1392,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     ['dash','input','sched','tasks','mtg','tour','news','trend','rates'].concat(['portal','ads','help']).forEach(t => $('tab-'+t).hidden = (t!==b.dataset.tab));
     if (window.helpUI) window.helpUI.place(b.dataset.tab);
     if (b.dataset.tab==='portal') portalUI.render();
-    if (b.dataset.tab==='input'){ renderMoves(); renderFlyers(); }
+    if (b.dataset.tab==='input'){ renderMoves(); renderFlyers(); inSyncDojo(); }
     if (b.dataset.tab==='ads') adsUI.render();
     if (b.dataset.tab==='trend') renderTrend();
     if (b.dataset.tab==='sched') renderSched();
@@ -1351,6 +1417,20 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     if (latest && latest !== selMonth){ selMonth = latest; $('dashMonth').value = latest; }
   }
 
+  /** 道場の目標への進捗（ダッシュボード・発表モード共通）。起点は「目標」の設定値（決定値）、空欄なら起点月の実績 */
+  function goalInfo(dojoId, month, row){
+    const g = goals[dojoId] || {};
+    const e = row ? {carriedFrom: row.carriedFrom} : effRec(month, dojoId);
+    const v = row ? row.v : derive(e.rec, dojoId, month);
+    const cur = v.jitsudo, target = Number(g.target)||0;
+    const deadline = g.deadline && MONTHS.includes(g.deadline) ? g.deadline : '2027-12';
+    const remainMonths = Math.max(0, MONTHS.indexOf(deadline) - MONTHS.indexOf(month));
+    let base = Number(g.base)||0, baseFixed = !!base; const baseLabel = g.baseMonth ? fmtMonth(g.baseMonth) : '';
+    if (!base && g.baseMonth && MONTHS.includes(g.baseMonth)) { base = derive(effRec(g.baseMonth, dojoId).rec, dojoId, g.baseMonth).jitsudo; }
+    const goalGain = base ? target - base : 0, gain = base ? cur - base : 0;
+    const pct = !target ? 0 : goalGain > 0 ? Math.max(0, Math.min(100, gain/goalGain*100)) : Math.min(100, cur/target*100);
+    return {cur, target, deadline, remainMonths, base, baseFixed, baseLabel, gain, goalGain, pct, need: Math.max(0, target-cur), entered: v.entered, carriedFrom: e.carriedFrom};
+  }
   function renderDash(){
     const rows = DOJOS.map(d => { const e = effRec(selMonth, d.id); const v = derive(e.rec, d.id, selMonth); return {d, rec:e.rec, v, carriedFrom:e.carriedFrom, actual: !e.carriedFrom && v.entered}; });
     const entered = rows.filter(r=>r.actual);
@@ -1383,7 +1463,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     const kpiHtml = a => a.map(([l,v,d])=>`<div class="kpi"><div class="l">${l}</div><div class="v num">${v}</div><div class="d num">${d}</div></div>`).join('');
     $('kpis').innerHTML = kpiHtml([KPI[0],KPI[3],KPI[4],KPI[5]]);
     $('kpis2').innerHTML = kpiHtml([KPI[1],KPI[2],KPI[6],KPI[7]]);
-    $('kpiHead').textContent = `今月のまとめ（${fmtMonth(selMonth)}）`;
+    $('kpiHead').textContent = `今月のまとめ（全道場・${fmtMonth(selMonth)}）`;
 
     const head = ['道場','実働会員','在籍','休会','新規','退会','純増減','月会費売上','実働1名売上','審査会参加','チラシ配布','チラシ反応率','状態'];
     const tr = (name,v,kyukai,cls,status) => `<tr class="${cls||''}"><td>${esc(name)}</td><td class="num" style="font-weight:700">${num(v.jitsudo)}</td><td class="num" style="color:var(--muted)">${num(v.zaiseki)}</td><td class="num" style="color:var(--muted)">${num(kyukai)}</td><td class="num">${num(v.shinki)}</td><td class="num">${num(v.taikai)}</td><td class="num ${v.junzo>0?'pos':v.junzo<0?'neg':''}">${signed(v.junzo)}</td><td class="num">${yen(v.uriage)}</td><td class="num">${v.jitsudo?yen(v.uriage/v.jitsudo):'—'}</td><td class="num">${num(v.shinsa)}</td><td class="num">${num(v.chirashi)}</td><td class="num" title="${v.chirashi?`チラシ経由の新規 ${num(Math.round(v.hanno*v.chirashi))}名 ÷ 配布 ${num(v.chirashi)}枚`:''}">${v.chirashi?(v.hanno*100).toFixed(2)+'%':'—'}</td><td>${status}</td></tr>`;
@@ -1391,32 +1471,39 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
       rows.map(r=>tr(r.d.name, r.v, Number(r.rec&&r.rec.kyukai)||0, '', r.actual?`<span class="chip ok">登録済</span>`:r.carriedFrom?`<span class="chip miss" title="${fmtMonth(r.carriedFrom)}の会員数を引き継いで表示しています">未入力・${fmtMonth(r.carriedFrom).replace(/^\d+年/,'')}引継</span>`:`<span class="chip miss">未登録</span>`)).join('') +
       tr('合計', {...tot, hanno: tot.chirashi? tot.chirashiShinki/tot.chirashi : 0}, tot.kyukai, 'total', `${entered.length}/${DOJOS.length}`) + '</tbody>';
 
-    // goals per dojo
-    $('goal').innerHTML = rows.map(r => {
-      const g = goals[r.d.id] || {};
-      const cur = r.v.jitsudo;
-      const target = Number(g.target)||0;
-      const deadline = g.deadline && MONTHS.includes(g.deadline) ? g.deadline : '2027-12';
-      const remainMonths = Math.max(0, MONTHS.indexOf(deadline) - MONTHS.indexOf(selMonth));
-      // 起点：設定があればそれ、なければ起点月の実績（引継ぎ後）
-      let base = Number(g.base)||0, baseLabel = g.baseMonth ? fmtMonth(g.baseMonth) : '';
-      if (!base && g.baseMonth && MONTHS.includes(g.baseMonth)) { base = derive(effRec(g.baseMonth, r.d.id).rec, r.d.id, g.baseMonth).jitsudo; }
+    // goals per dojo（2026-12-13：数字を大きく。「起点 → いま」と起点からの増減を主役に）
+    const gis = rows.map(r => ({r, gi: goalInfo(r.d.id, selMonth, r)}));
+    $('goal').innerHTML = gis.map(({r, gi}) => {
       const carriedNote = r.carriedFrom ? `（${fmtMonth(r.carriedFrom)}の値）` : '';
-      if (!target) {
-        return `<div class="goal unset"><div class="t"><span>${r.d.name}${r.d.hq?' <span class="sub">本部</span>':''}</span><span class="sub">目標 未設定</span></div>
-          <div><span class="num gv">${r.v.entered?num(cur):'—'}</span><span style="font-size:13px;color:var(--muted)"> 名（実働）${carriedNote}</span></div>
-          <div class="bar"><i style="width:0%"></i></div>
-          <div class="msg num">${base?`起点 ${num(base)}名（${baseLabel}）から <span class="${cur-base>=0?'pos':'neg'}">${signed(cur-base)}名</span>。`:''}目標は道場主と決定後に「料金マスタ・目標」タブで設定</div></div>`;
-      }
-      // 進み具合＝起点から何人増えたか ÷ 増やす目標（目標 − 起点）。起点が無いときは 実働 ÷ 目標
-      const goalGain = base ? target - base : 0, gain = base ? cur - base : 0;
-      const pct = goalGain > 0 ? Math.max(0, Math.min(100, gain/goalGain*100)) : Math.min(100, cur/target*100);
-      const need = Math.max(0, target-cur);
-      return `<div class="goal${r.d.hq?' hq':''}"><div class="t"><span>${r.d.name}${r.d.hq?' <span class="sub">本部</span>':''}</span><span class="sub">${fmtMonth(deadline)}末 目標 ${num(target)}名</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="num gv">${r.v.entered?num(cur):'—'}<span style="font-size:13px;color:var(--muted)"> / ${num(target)}名</span></span><span class="msg num" style="text-align:right;white-space:nowrap">${r.v.entered?(goalGain>0?`<b style="font-size:16px;color:var(--ink)">${pct.toFixed(0)}%</b><br><span class="${gain>=0?'pos':'neg'}">${signed(gain)}</span>／+${num(goalGain)}名`:pct.toFixed(0)+'%'):''}</span></div>
-        <div class="bar"><i style="width:${r.v.entered?pct:0}%"></i></div>
-        <div class="msg num">${r.v.entered ? `${base?`起点 ${num(base)}名（${baseLabel}）から <span class="${cur-base>=0?'pos':'neg'}">${signed(cur-base)}名</span>。`:''}あと ${num(need)}名、残り${remainMonths}か月 → 月あたり +${remainMonths>0?(need/remainMonths).toFixed(1):'—'}名の純増が必要${carriedNote}` : `${fmtMonth(selMonth)}分が未登録です`}</div></div>`;
+      const head = `<div class="t"><span>${r.d.name.replace('道場','')}${r.d.hq?' <span class="sub">本部</span>':''}</span>${r.v.entered&&gi.base?`<span class="g-gain num ${gi.gain>=0?'pos':'neg'}">${signed(gi.gain)}</span>`:''}</div>`;
+      if (!r.v.entered) return `<div class="goal${r.d.hq?' hq':''}">${head}<div class="msg">${fmtMonth(selMonth)}分が未登録です</div></div>`;
+      const fromHtml = gi.base ? `<span class="g-from num">${num(gi.base)} → <span class="gv">${num(gi.cur)}</span><span style="font-size:16px">名</span></span>` : `<span class="g-from num"><span class="gv">${num(gi.cur)}</span><span style="font-size:16px">名</span></span>`;
+      const line = gi.target ? `目標 ${num(gi.target)}名・${gi.goalGain>0?gi.pct.toFixed(0)+'%・':''}あと ${num(gi.need)}名・月 ${gi.remainMonths>0?(gi.need/gi.remainMonths).toFixed(1):'—'}名ずつ${carriedNote}` : `目標は「料金マスタ・目標」タブで設定${carriedNote}`;
+      return `<div class="goal${r.d.hq?' hq':''}${gi.target?'':' unset'}">${head}
+        <div>${fromHtml}</div>
+        <div class="bar"><i style="width:${gi.target?Math.max(gi.pct,1):0}%"></i></div>
+        <div class="g-line num">${line}</div>
+        ${gi.base?`<div class="g-line" style="font-size:12px">起点 ${num(gi.base)}名（${gi.baseLabel}${gi.baseFixed?'・決定値':'の実績'}）</div>`:''}</div>`;
     }).join('');
+
+    // 今月のまとめ（全道場）：起点からの増減を一番大きく
+    {
+      const all = gis.filter(x=>x.r.v.entered && x.gi.base);
+      const sb = all.reduce((s,x)=>s+x.gi.base,0), sc = all.reduce((s,x)=>s+x.gi.cur,0), st = all.reduce((s,x)=>s+(x.gi.target||0),0);
+      const sg = sc - sb, sp = st>sb ? Math.max(0,Math.min(100,sg/(st-sb)*100)) : 0;
+      const mIn = tot.shinki, mOut = tot.taikai;
+      $('sumBody').innerHTML = !all.length ? `<div class="msg">${fmtMonth(selMonth)}の会員数がまだ登録されていません</div>` :
+        `<div class="msg" style="font-size:14px">起点（2026年7月）から${all.length<DOJOS.length?`（${all.map(x=>x.r.d.name.replace('道場','')).join('・')}）`:''}</div>
+        <div class="s-top"><span class="s-gain num ${sg>=0?'pos':'neg'}">${signed(sg)}<small>名</small></span><span class="s-from num">${num(sb)} → <b>${num(sc)}</b>名</span></div>
+        <div class="bar"><i style="width:${Math.max(sp,1)}%"></i></div>
+        <div class="s-line num">全道場の目標 ${num(st)}名まで あと ${num(Math.max(0,st-sc))}名（${sp.toFixed(0)}%）${carried.length?`／未入力の道場は前月の値`:''}</div>
+        <div class="s-tiles num">
+          <div><div class="l">前月から</div><div class="v ${diff>0?'pos':diff<0?'neg':''}">${diff==null?'—':signed(diff)}</div></div>
+          <div><div class="l">${fmtMonth(selMonth).replace(/^\d+年/,'')}の入会</div><div class="v ${mIn?'pos':''}">${num(mIn)}</div></div>
+          <div><div class="l">${fmtMonth(selMonth).replace(/^\d+年/,'')}の退会</div><div class="v ${mOut?'neg':''}">${num(mOut)}</div></div>
+          <div><div class="l">入会 − 退会</div><div class="v ${tot.junzo>0?'pos':tot.junzo<0?'neg':''}">${signed(tot.junzo)}</div></div>
+        </div>`;
+    }
 
     // routes
     const rt = ROUTES.map(([k,l])=>[l, rows.reduce((s,r)=>s+(Number(r.rec&&r.rec[k])||0),0)]);
@@ -1564,7 +1651,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     const rec = formRecord();
     rec.month = inMonth; rec.dojo = inDojo;
     rec.updatedAt = new Date().toISOString();
-    rec.updatedBy = $('inBy').value.trim();
+    rec.updatedBy = userName || $('inBy').value.trim();
     const k = key(inMonth,inDojo);
     const msg = $('saveMsg');
     $('saveBtn').disabled = true; msg.className='msg'; msg.textContent='保存中…';
@@ -1580,8 +1667,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
 
   function renderMatrix(){
     const shown = MONTHS.filter(m => m <= nowMonth || Object.keys(monthly).some(k=>k.startsWith(m+'_')));
-    const html = `<thead><tr><th>道場</th>${shown.map(m=>`<th>${fmtMonth(m).replace('年','/').replace('月','')}</th>`).join('')}</tr></thead><tbody>` +
-      DOJOS.map(d=>`<tr><td>${d.name}</td>${shown.map(m=>{ const v=derive(monthly[key(m,d.id)], d.id, m); return `<td><button type="button" data-m="${m}" data-d="${d.id}" title="${d.name} ${fmtMonth(m)}">${v.entered?`<span class="chip ok num" title="実働 ${num(v.jitsudo)}名（在籍 ${num(v.zaiseki)}）">${num(v.jitsudo)}</span>`:`<span class="chip miss">未</span>`}</button></td>`; }).join('')}</tr>`).join('') + '</tbody>';
+    const html = `<thead><tr><th>道場</th><th title="目標の起点（2026年7月・決定値）。7月の欄は月次入力の実績です">起点<br><span style="font-weight:400;font-size:11px">決定値</span></th>${shown.map(m=>`<th>${fmtMonth(m).replace('年','/').replace('月','')}</th>`).join('')}</tr></thead><tbody>` +
+      DOJOS.map(d=>`<tr><td>${d.name}</td><td class="num" style="font-weight:700;text-align:center">${(()=>{ const gi=goalInfo(d.id, nowMonth); return gi.base?num(gi.base):'—'; })()}</td>${shown.map(m=>{ const v=derive(monthly[key(m,d.id)], d.id, m); return `<td><button type="button" data-m="${m}" data-d="${d.id}" title="${d.name} ${fmtMonth(m)}">${v.entered?`<span class="chip ok num" title="実働 ${num(v.jitsudo)}名（在籍 ${num(v.zaiseki)}）">${num(v.jitsudo)}</span>`:`<span class="chip miss">未</span>`}</button></td>`; }).join('')}</tr>`).join('') + '</tbody>';
     ['matrix','dashMatrix'].forEach(id=>{ const el=$(id); if (!el) return; el.innerHTML = html;
       el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ if (id==='dashMatrix') showTab('input'); inMonth=b.dataset.m; inDojo=b.dataset.d; $('inMonth').value=inMonth; $('inDojo').value=inDojo; loadForm(); $('inputForm').scrollIntoView({behavior:'smooth',block:'start'}); })); });
   }
@@ -2346,6 +2433,79 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   function sumMoves(list){ const t={apply:0,trial:0,in:0,out:0,n:list.length,routes:{}}; list.forEach(x=>{ const k=MOVE_KINDS.some(([kk])=>kk===x.kind)?x.kind:'in'; const n=Number(x.n)||0; t[k]+=n; if(k==='in'){ const r=mvRoute(x.route); t.routes[r]=(t.routes[r]||0)+n; } }); t.net=t.in-t.out; return t; }
   const routesHtml = t => { const a=MV_ROUTES.filter(([k])=>t.routes[k]).map(([k,l])=>`${l}${t.routes[k]}`); return a.length?`<span class="rt">${a.join('・')}</span>`:''; };
   const isMember = x => x.kind==='in' || x.kind==='out' || !x.kind;
+
+  // ============================================================
+  //  発表モード（2026-12-13）：月曜の定例で、道場ごとに1画面で発表する
+  // ============================================================
+  let pmIdx = 0, pmP = 'last';
+  const pmSlides = () => [{id:'', name:'全道場'}].concat(DOJOS.map(d=>({id:d.id, name:d.name, hq:d.hq})));
+  const pmIds = id => id ? [id] : DOJOS.map(d=>d.id);
+  function pmData(id){
+    const cw = weekStart(todayYmd()), ws = pmP==='last' ? addDays(cw,-7) : cw, we = addDays(ws,6);
+    const ids = pmIds(id), mo = todayYmd().slice(0,7);
+    // 目標への進捗（表示する月の実働）
+    let base=0, cur=0, target=0, remain=0, any=false;
+    ids.forEach(did=>{ const gi=goalInfo(did, selMonth); if (gi.entered && gi.base){ any=true; base+=gi.base; cur+=gi.cur; target+=gi.target; remain=Math.max(remain, gi.remainMonths); } });
+    const mv = sumMoves(moves.filter(x=>x.date>=ws && x.date<=we && ids.includes(x.dojo)));
+    const fl = flyers.filter(f=>ids.includes(f.dojo));
+    const post = fl.filter(f=>String(f.date||'')>=ws && String(f.date||'')<=we).reduce((a,f)=>a+(Number(f.count)||0),0);
+    const rk = racks.filter(r=>ids.includes(r.dojo));
+    const rack = rk.filter(r=>r.date>=ws && r.date<=we).reduce((a,r)=>a+(Number(r.taken)||0),0);
+    const chM = moves.filter(x=>x.date>=ws && x.date<=we && ids.includes(x.dojo) && x.route==='shinkiChirashi');
+    const chTrial = chM.filter(x=>x.kind==='trial').reduce((a,x)=>a+(Number(x.n)||0),0), chIn = chM.filter(x=>x.kind==='in').reduce((a,x)=>a+(Number(x.n)||0),0);
+    const mPost = fl.filter(f=>String(f.date||'').slice(0,7)===mo).reduce((a,f)=>a+(Number(f.count)||0),0);
+    const mRack = rk.filter(r=>String(r.date||'').slice(0,7)===mo).reduce((a,r)=>a+(Number(r.taken)||0),0);
+    const lastPost = id ? (fl.map(f=>String(f.date||'')).filter(Boolean).sort().pop()||'') : '';
+    const reps = reports.filter(r=>r.week===ws && ids.includes(r.dojo) && String(r.text||'').trim());
+    return {ws, we, any, base, cur, target, remain, mv, post, rack, chTrial, chIn, mPost, mRack, mo, lastPost, reps};
+  }
+  function renderPm(){
+    const sl = pmSlides(); pmIdx = (pmIdx + sl.length) % sl.length;
+    const S = sl[pmIdx], D = pmData(S.id);
+    const z = v => v ? '' : ' pm-z';
+    const gain = D.cur - D.base, gg = D.target - D.base, pct = gg>0 ? Math.max(0,Math.min(100,gain/gg*100)) : 0, need = Math.max(0, D.target-D.cur);
+    const mdShort = s => { const d=parseYmd(s); return `${d.getMonth()+1}/${d.getDate()}`; };
+    const perLabel = (pmP==='last'?'先週':'今週') + ' ' + fmtWeek(D.ws);
+    const repHtml = !D.reps.length ? `<div class="pm-rep empty">まだ入力がありません（道場主が「入退会・チラシ・月次入力」の「今週の報告」で入れると、ここに出ます）</div>`
+      : S.id ? `<div class="pm-rep">${esc(D.reps[0].text)}</div>`
+      : `<div class="pm-rep multi">${D.reps.map(r=>`<div class="pm-rep1"><b>${esc(((DOJOS.find(d=>d.id===r.dojo)||{}).name||r.dojo).replace('道場',''))}</b>　${esc(r.text)}</div>`).join('')}</div>`;
+    $('pmStage').innerHTML = `
+      <div class="pm-h"><span class="pm-name">${esc(S.name)}${S.hq?'<small>本部</small>':''}</span><span class="pm-per">${perLabel}　<span class="pm-dots">${sl.map((_,k)=>`<i class="${k===pmIdx?'on':''}"></i>`).join('')}</span></span></div>
+      <div class="pm-cols"><div>
+        <div class="pm-lb">目標への進捗　<b>目標 ${num(D.target)}名</b>（起点は2026年7月・${parseInt(selMonth.slice(5),10)}月の実働）</div>
+        ${D.any ? `<div style="display:flex;align-items:baseline;gap:18px"><span class="pm-from num">${num(D.base)} → <b>${num(D.cur)}</b>名</span><span class="pm-gain num ${gain>=0?'pos':'neg'}">${signed(gain)}</span></div>
+        <div class="pm-bar"><i style="width:${Math.max(pct,1)}%"></i></div>
+        <div class="pm-sm num" style="margin-bottom:12px">${pct.toFixed(0)}%・あと ${num(need)}名・月 ${D.remain>0?(need/D.remain).toFixed(1):'—'}名ずつ</div>` : `<div class="pm-sm" style="margin:10px 0 40px">${fmtMonth(selMonth)}の会員数が未登録です</div>`}
+        <div class="pm-lb">${pmP==='last'?'先週':'今週'}の動き　<b>増減 <span class="num ${D.mv.net>0?'pos':D.mv.net<0?'neg':''}" style="font-size:20px">${signed(D.mv.net)}名</span></b></div>
+        <div class="pm-t4 num">${[['体験申込',D.mv.apply,''],['体験',D.mv.trial,''],['入会',D.mv.in,'pos'],['退会',D.mv.out,'neg']].map(([l,v,c])=>`<div><div class="pm-sm">${l}</div><div class="n ${v?c:'pm-z'}">${num(v)}</div></div>`).join('')}</div>
+        <div class="pm-lb" style="margin-top:10px">入会の経路</div>
+        <div class="pm-t5 num">${MV_ROUTES.map(([k,l])=>`<div><div class="pm-sm">${l}</div><div class="v${z(D.mv.routes[k])}">${num(D.mv.routes[k]||0)}</div></div>`).join('')}</div>
+      </div><div style="display:flex;flex-direction:column;min-height:0">
+        <div class="pm-lb">チラシのまとめ${D.lastPost?`　最後のポスティング <b style="font-size:18px">${mdShort(D.lastPost)}</b>`:''}</div>
+        <div class="pm-t2 num">
+          <div><div class="pm-sm">${pmP==='last'?'先週':'今週'} ポスティング</div><div class="n${z(D.post)}">${num(D.post)}<span style="font-size:14px">枚</span></div></div>
+          <div><div class="pm-sm">${pmP==='last'?'先週':'今週'} 道場前で持ち帰り</div><div class="n${z(D.rack)}">${num(D.rack)}<span style="font-size:14px">枚</span></div></div>
+          <div><div class="pm-sm">チラシで来た 体験／入会</div><div class="n${z(D.chTrial+D.chIn)}">${num(D.chTrial)}／${num(D.chIn)}</div></div>
+          <div><div class="pm-sm">${parseInt(D.mo.slice(5),10)}月の累計 配布・持ち帰り</div><div style="font-size:20px;font-weight:700;padding:6px 0 4px">${num(D.mPost)}枚・${num(D.mRack)}枚</div></div>
+        </div>
+        <div class="pm-lb" style="margin-top:12px">その他報告</div>
+        ${repHtml}
+      </div></div>`;
+    $('pmNext').textContent = pmIdx===sl.length-1 ? '最初に戻る ▶' : '次の道場 ▶';
+    $('pmSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', b.dataset.p===pmP?'true':'false'));
+    pmFit();
+  }
+  function pmFit(){ const w=$('pmStageWrap'); if (!w || $('pm').hidden) return; const sc=Math.min((w.clientWidth-24)/960, (w.clientHeight-24)/540); $('pmStage').style.transform=`scale(${Math.max(0.2,sc)})`; }
+  function pmOpenFn(){ pmIdx=0; pmP='last'; $('pm').hidden=false; document.body.style.overflow='hidden'; renderPm(); }
+  function pmCloseFn(){ $('pm').hidden=true; document.body.style.overflow=''; try{ if (document.fullscreenElement) document.exitFullscreen(); }catch(e){} }
+  $('pmOpen').addEventListener('click', pmOpenFn);
+  $('pmClose').addEventListener('click', pmCloseFn);
+  $('pmNext').addEventListener('click', ()=>{ pmIdx++; renderPm(); });
+  $('pmPrev').addEventListener('click', ()=>{ pmIdx--; renderPm(); });
+  $('pmFull').addEventListener('click', ()=>{ try{ if (document.fullscreenElement) document.exitFullscreen(); else $('pm').requestFullscreen(); }catch(e){} });
+  $('pmSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ pmP=b.dataset.p; renderPm(); }));
+  window.addEventListener('resize', pmFit); document.addEventListener('fullscreenchange', ()=>setTimeout(pmFit,50));
+  document.addEventListener('keydown', e=>{ if ($('pm').hidden) return; if (e.key==='ArrowRight'){ pmIdx++; renderPm(); } else if (e.key==='ArrowLeft'){ pmIdx--; renderPm(); } else if (e.key==='Escape' && !document.fullscreenElement) pmCloseFn(); });
   const netHtml = v => `<span class="${v>0?'pos':v<0?'neg':''}">${signed(v)}</span>`;
   // 記録がある道場×月は、月次の「新規」「退会」と内訳を記録から作る（手入力より記録を正とする）
   function applyMovesToMonthly(){
@@ -2364,7 +2524,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     // 新規・退会はこの画面では入力しない。①の記録（無い月は以前の月次入力）の人数を表示だけする
     const n = k => Number(rec && rec[k]) || 0;
     const shinki = ROUTES.reduce((a,[k])=>a+n(k),0), taikai = n('taikai');
-    $('mvLockNote').innerHTML = `この月の新規入会 <b>${num(shinki)}名</b>・退会 <b>${num(taikai)}名</b>（${rec && rec.fromMoves ? '上の①の記録から自動' : '以前の月次入力の値'}）。新規・退会は上の「① 入会・退会を記録する」で入れてください。`;
+    $('mvLockNote').innerHTML = `この月の新規入会 <b>${num(shinki)}名</b>・退会 <b>${num(taikai)}名</b>（${rec && rec.fromMoves ? '上の①の記録から自動' : '以前の月次入力の値'}）。新規・退会は上の「① あったことを記録する」で入れてください（チラシの枚数もポスティングの記録から自動）。`;
   }
   let mvDashP = ((new Date()).getDay()===1) ? 'last' : 'cur';   // 月曜は先週を既定に
   function renderMovesDash(){
@@ -2474,9 +2634,9 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   });
   $('mvListAll').addEventListener('change', renderMovesList);
   $('mvDashSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ mvDashP=b.dataset.p; renderMovesDash(); }));
-  $('flDashRec').addEventListener('click', ()=>{ showTab('input'); const t=$('flyerInput'); if (t) t.scrollIntoView({block:'start'}); });
+  $('flDashRec').addEventListener('click', ()=>{ showTab('input'); inSetKind('post'); const t=$('mvRecord'); if (t) t.scrollIntoView({block:'start'}); });
   $('mvDashRec').addEventListener('click', ()=>{ showTab('input'); const t=$('mvRecord'); if (t) t.scrollIntoView({block:'start'}); $('mv_date').focus(); });
-  $('mvDashGo').addEventListener('click', ()=>{ mvWeek=addDays(weekStart(todayYmd()),-7); showTab('input'); renderMoves(); const t=$('mvWeekly'); if (t) t.scrollIntoView({block:'start'}); });
+  $('mvDashGo').addEventListener('click', ()=>{ mvWeek=addDays(weekStart(todayYmd()),-7); showTab('input'); renderMoves(); $('inView').open=true; const t=$('mvWeekly'); if (t) t.scrollIntoView({block:'start'}); });
   $('mvForm').addEventListener('submit', async e => {
     e.preventDefault();
     const kind=$('mv_kind').value;
@@ -2522,12 +2682,12 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     const rep = { dojo: $('fl_dojo').value, date: $('fl_date').value, count: Math.max(1, Math.round(Number($('fl_count').value)||0)),
       area: $('fl_area').value.trim(), by: $('fl_by').value.trim(), memo: $('fl_memo').value.trim(), createdAt: new Date().toISOString() };
     const msg = $('flyerMsg');
-    if (!rep.date){ msg.className='msg err'; msg.textContent='配布日を入れてください。'; return; }
+    if (!rep.date){ msg.className='msg err'; msg.textContent='日付を入れてください。'; return; }
     $('flyerSave').disabled=true; msg.className='msg'; msg.textContent='送信中…';
     try {
       const saved = await api.post('addFlyer', rep);
       flyers.push(saved && saved.id ? saved : {id:'tmp'+Date.now(), ...rep, source:'app'}); renderAll(); renderFlyers(); refresh(true);
-      msg.className='msg ok'; msg.textContent=`${DOJOS.find(d=>d.id===rep.dojo).name} ${rep.date} ${num(rep.count)}枚 を報告しました`;
+      msg.className='msg ok'; msg.textContent=`${DOJOS.find(d=>d.id===rep.dojo).name} ${fmtMd(rep.date)} ポスティング ${num(rep.count)}枚 を記録しました`;
       $('fl_count').value=''; $('fl_area').value=''; $('fl_memo').value='';
     } catch(err){ msg.className='msg err'; msg.textContent=errText(err); }
     finally { $('flyerSave').disabled=false; }
@@ -2582,14 +2742,14 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     e.preventDefault();
     const rec = { dojo:$('rk_dojo').value, date:$('rk_date').value, added:Math.max(0,Math.round(Number($('rk_added').value)||0)), taken:Math.max(0,Math.round(Number($('rk_taken').value)||0)), memo:$('rk_memo').value.trim(), by:userName };
     const msg=$('rackMsg');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(rec.date)){ msg.className='msg err'; msg.textContent='追加日を入れてください。'; return; }
-    if (!rec.added && !rec.taken){ msg.className='msg err'; msg.textContent='追加枚数か、持っていかれた数を入れてください。'; return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(rec.date)){ msg.className='msg err'; msg.textContent='日付を入れてください。'; return; }
+    if (!rec.added && !rec.taken){ msg.className='msg err'; msg.textContent='補充した枚数か、持っていかれた枚数を入れてください。'; return; }
     $('rackSave').disabled=true; msg.className='msg'; msg.textContent='保存中…';
     try {
       const r = await api.post('addRack', rec);
       racks.push((r && r.saved) ? r.saved : {id:'tmp'+Date.now(), ...rec, createdAt:new Date().toISOString()});
       renderFlyers(); refresh(true);
-      msg.className='msg ok'; msg.textContent=`${DOJOS.find(d=>d.id===rec.dojo).name} ${fmtMd(rec.date)} 追加 ${num(rec.added)}枚・持っていかれた ${num(rec.taken)}枚 を記録しました`;
+      msg.className='msg ok'; msg.textContent=`${DOJOS.find(d=>d.id===rec.dojo).name} ${fmtMd(rec.date)} 補充 ${num(rec.added)}枚・持っていかれた ${num(rec.taken)}枚 を記録しました`;
       $('rk_added').value=''; $('rk_taken').value=''; $('rk_memo').value='';
     } catch(err){ msg.className='msg err'; msg.textContent = (err && err.error==='unknown_action') ? 'スプレッドシート側（Apps Script）が 10/26 第5版より前のため、まだ保存できません。管理者に第5版への貼り替えを依頼してください' : errText(err); }
     finally { $('rackSave').disabled=false; }
@@ -3341,7 +3501,81 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     $('newsTable').querySelectorAll('button[data-ndel]').forEach(b=>b.addEventListener('click', async ()=>{ if(!confirm('この情報を削除しますか？')) return; try { await api.post('deleteNews',{id:b.dataset.ndel}); news=news.filter(n=>n.id!==b.dataset.ndel); renderNews(); } catch(err){ alert(errText(err)); } }));
   }
 
-  function renderAll(){ renderReleaseBanner(); renderDash(); renderMovesDash(); renderMatrix(); renderAiCard(); if(!$('tab-tasks').hidden) renderTaskLineCard(); if(!$('tab-trend').hidden) renderTrend(); renderFlyers(); if(!$('tab-input').hidden) renderMoves(); }
+
+  // ============================================================
+  //  入力ページの整理（2026-12-13）：道場は上で1回・出来事ボタン・最近の記録・今週の報告
+  // ============================================================
+  let inKind = 'in';
+  const inDojoSaved = (()=>{ try { return localStorage.getItem('tsukamoto_in_dojo')||''; } catch(e){ return ''; } })();
+  $('inTopDojo').innerHTML = DOJOS.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
+  if (DOJOS.some(d=>d.id===inDojoSaved)) $('inTopDojo').value = inDojoSaved;
+  function inSyncDojo(){
+    const id = $('inTopDojo').value; try { localStorage.setItem('tsukamoto_in_dojo', id); } catch(e){}
+    ['mv_dojo','rk_dojo','fl_dojo'].forEach(k=>{ const el=$(k); if (el && el.value!==id){ el.value=id; el.dispatchEvent(new Event('change')); } });
+    if ($('inDojo') && $('inDojo').value!==id){ $('inDojo').value=id; $('inDojo').dispatchEvent(new Event('change')); }
+    renderInRecent(); repLoad();
+  }
+  $('inTopDojo').addEventListener('change', inSyncDojo);
+  function inSetKind(k){
+    inKind = k;
+    $('inKinds').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', b.dataset.k===k?'true':'false'));
+    const mv = ['apply','trial','in','out'].includes(k);
+    $('mvForm').hidden = !mv; $('flyerForm').hidden = k!=='post'; $('rackForm').hidden = k!=='rack';
+    if (mv){ $('mv_kind').value = k; $('mv_kind').dispatchEvent(new Event('change')); }
+    ['mvMsg','flyerMsg','rackMsg'].forEach(id=>{ const m=$(id); if (m){ m.textContent=''; m.className='msg'; } });
+  }
+  $('inKinds').querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>inSetKind(b.dataset.k)));
+  // 月次入力のチラシ枚数はポスティングの記録から自動（欄は隠し、以前に入れた値はそのまま保つ）
+  { const f=$('f_chirashi'); if (f && f.closest('.field')) f.closest('.field').hidden = true; }
+
+  function renderInRecent(){
+    const t=$('inRecent'); if (!t) return;
+    const id=$('inTopDojo').value; $('inTopBy').textContent = userName || '（名前未設定）';
+    const items = [];
+    moves.filter(x=>x.dojo===id).forEach(x=>items.push({type:'mv', id:x.id, date:x.date, at:x.createdAt||'', what:kindLabel(x.kind||'in'), detail:`${catLabel(x.cat)}・${x.kind==='out'?(x.reason||''):routeLabel(x.route)}`, n:`${num(Number(x.n)||0)}人`, memo:x.memo||'', by:x.by||''}));
+    flyers.filter(f=>f.dojo===id).forEach(f=>items.push({type:'fl', id:f.id, date:String(f.date||''), at:f.createdAt||'', what:'ポスティング', detail:f.area||'', n:`${num(Number(f.count)||0)}枚`, memo:f.memo||'', by:f.by||''}));
+    racks.filter(r=>r.dojo===id).forEach(r=>items.push({type:'rk', id:r.id, date:r.date, at:r.createdAt||'', what:'道場前チラシ', detail:`補充 ${num(Number(r.added)||0)}枚`, n:`持ち帰り ${num(Number(r.taken)||0)}枚`, memo:r.memo||'', by:r.by||''}));
+    items.sort((a,b)=>String(b.date).localeCompare(String(a.date)) || String(b.at).localeCompare(String(a.at)));
+    const shown = items.slice(0,12);
+    t.innerHTML = `<thead><tr><th>日付</th><th>出来事</th><th style="text-align:left">中身</th><th>人数・枚数</th><th style="text-align:left">メモ</th><th>記録者</th><th></th></tr></thead><tbody>` +
+      (shown.length ? shown.map(x=>`<tr><td class="num">${/^\d{4}-\d{2}-\d{2}$/.test(x.date)?esc(fmtMd(x.date)):esc(x.date)}</td><td><b>${esc(x.what)}</b></td><td style="white-space:normal;text-align:left">${esc(x.detail)}</td><td class="num">${esc(x.n)}</td><td class="mm">${esc(x.memo)}</td><td>${esc(x.by)}</td><td>${String(x.id).startsWith('tmp')?'':`<button type="button" class="ghost" data-recdel="${x.type}:${esc(x.id)}" style="padding:3px 10px;font-size:12px">削除</button>`}</td></tr>`).join('')
+        : `<tr><td colspan="7" style="color:var(--muted);font-size:13px">まだ記録がありません</td></tr>`) + '</tbody>';
+    t.querySelectorAll('button[data-recdel]').forEach(b=>b.addEventListener('click', async ()=>{
+      const [type, rid] = b.dataset.recdel.split(/:(.+)/);
+      const it = items.find(x=>x.type===type && String(x.id)===rid); if (!it) return;
+      if (!confirm(`${it.date} ${it.what} ${it.detail} ${it.n} を削除しますか？`)) return;
+      b.disabled = true;
+      try {
+        if (type==='mv'){ const x=moves.find(y=>y.id===rid); await api.post('deleteMove', {id:rid}); moves=moves.filter(y=>y.id!==rid);
+          if (x){ const k=key(String(x.date).slice(0,7),x.dojo); if (monthly[k] && !moves.some(y=>isMember(y) && y.dojo===x.dojo && String(y.date).slice(0,7)===String(x.date).slice(0,7))) monthly[k].fromMoves=false; }
+          applyMovesToMonthly(); renderMoves(); loadForm(); }
+        else if (type==='fl'){ await api.post('deleteFlyer', {id:rid}); flyers=flyers.filter(f=>f.id!==rid); renderFlyers(); }
+        else { await api.post('deleteRack', {id:rid}); racks=racks.filter(r=>r.id!==rid); renderFlyers(); }
+        renderAll(); refresh(true);
+      } catch(err){ alert(errText(err)); b.disabled=false; }
+    }));
+  }
+  // 今週の報告
+  function repWeeks(){ const cw=weekStart(todayYmd()); return [[addDays(cw,-7),'先週'],[cw,'今週'],[addDays(cw,-14),'2週前']]; }
+  $('rp_week').innerHTML = repWeeks().map(([w,l])=>`<option value="${w}">${l} ${fmtWeek(w)}${l==='先週'?'（月曜の定例で発表）':''}</option>`).join('');
+  function repLoad(){ const r=reports.find(x=>x.dojo===$('inTopDojo').value && x.week===$('rp_week').value); $('rp_text').value = r ? r.text : ''; $('rp_cnt').textContent = $('rp_text').value.length; $('rpMsg').textContent = r ? `記録済み（${r.by||''}${r.updatedAt?' '+new Date(r.updatedAt).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):''}）` : ''; $('rpMsg').className='msg'; }
+  $('rp_week').addEventListener('change', repLoad);
+  $('rp_text').addEventListener('input', ()=>{ $('rp_cnt').textContent = $('rp_text').value.length; });
+  $('repForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    const rec = {dojo:$('inTopDojo').value, week:$('rp_week').value, text:$('rp_text').value.trim().slice(0,120), by:userName};
+    const msg=$('rpMsg'); $('rpSave').disabled=true; msg.className='msg'; msg.textContent='保存中…';
+    try {
+      const r = await api.post('saveReport', rec);
+      reports = reports.filter(x=>!(x.dojo===rec.dojo && x.week===rec.week));
+      if (rec.text) reports.push((r && r.saved) ? r.saved : {...rec, updatedAt:new Date().toISOString()});
+      msg.className='msg ok'; msg.textContent = rec.text ? `${DOJOS.find(d=>d.id===rec.dojo).name} ${fmtWeek(rec.week)} の報告を記録しました` : '報告を消しました';
+      if (!$('pm').hidden) renderPm(); refresh(true);
+    } catch(err){ msg.className='msg err'; msg.textContent = (err && err.error==='unknown_action') ? 'スプレッドシート側（Apps Script）が 12/13 第9版より前のため、まだ保存できません。管理者に第9版への貼り替えを依頼してください' : errText(err); }
+    finally { $('rpSave').disabled=false; }
+  });
+  inSetKind('in'); inSyncDojo();
+  function renderAll(){ if (!$('pm').hidden) renderPm(); if (!$('tab-input').hidden) renderInRecent(); renderReleaseBanner(); renderDash(); renderMovesDash(); renderMatrix(); renderAiCard(); if(!$('tab-tasks').hidden) renderTaskLineCard(); if(!$('tab-trend').hidden) renderTrend(); renderFlyers(); if(!$('tab-input').hidden) renderMoves(); }
 
   // ---------- boot ----------
   renderRates(); renderExtras(); renderInstructors(); renderGoals(); loadForm(); renderAll(); renderFlyers();
@@ -3478,5 +3712,6 @@ place('dash');
 return { place };
 })();
 </script>
+
 </body>
 </html>
