@@ -996,7 +996,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   const TAIKAI_REASONS = ['進学・受験','部活・他の習い事へ','引っ越し・転勤','時間が合わない（仕事・学校）','費用','本人の意欲低下・飽き','けが・体調','家庭の事情','指導・道場の雰囲気','その他・不明'];
   // 新機能のお知らせ（日付から7日間、ダッシュボード上部に表示。×で閉じると再表示しない）
   const RELEASE_NOTES = [
-    {date:'2026-12-16', items:['「都大会」タブを追加しました（「大会」の右）。第5回 東京都大会（2027）の管理表から、目標利益（500万円・最低300万円）と今の予算の収支、期限切れ・2週間以内のタスク、相見積が足りない費目・予算超過の費目を担当者別に見られます。入力はこれまでどおり管理表（Googleスプレッドシート）で行い、タブのボタンから管理表・見積書フォルダ・使い方マニュアルを開けます']},
+    {date:'2026-12-16', items:['「都大会」タブを追加しました（「大会」の右）。第5回 東京都大会（2027）の「まとめ」「タスク」「予算・見積・実績」「東京都提出用」を羅針盤の中で入力・確認できます。タスクの担当・状態、費目の予算・見積（3社まで）・実績、出場件数を入れると、目標利益（500万円・最低300万円）との差、相見積の判定がすぐ変わります。東京都向けの予算書・会計報告（A4・1枚）は、収入と支出を合わせてからスプレッドシートに書き出し、直してから PDF にできます。データは都大会の管理表（Googleスプレッドシート）に保存されます']},
     {date:'2026-12-13', items:['ダッシュボードの一番上に「今月のまとめ（全道場）」を置き、起点（2026年7月）から全道場で何人増えたかを大きく出すようにしました（前月から・今月の入会・退会・入会−退会も）','「目標への進捗」を「各道場 目標への進捗」に変え、「起点 → いま」と起点からの増減を大きく出すようにしました','「先週・今週の動き」の表の文字を大きくしました（入会の経路5列は灰色の背景）','「発表モード」を追加しました。ダッシュボードの「発表モード」を押すと、全道場→野沢→八王子→用賀→上野の順に1画面ずつ、目標への進捗・先週の動き・入会の経路・チラシのまとめ・その他報告が出ます（◀▶キーでも切り替え、「全画面」でテレビ向け）','入力のページを整理しました：道場は上で1回だけ選びます。体験申込・体験に来た・入会・退会・ポスティング・道場前チラシのボタンを押すと、どれも「日付 → 中身 → 人数・枚数 → メモ → 記録する」の同じ並びで入力欄が出ます。記録者はログインの名前を自動で使います','入力のページに「この道場の最近の記録」（体験・入会・退会・チラシをまとめて新しい順、ここで削除）と「② 今週の報告」（発表モードの「その他報告」に出る。120文字まで）を追加しました','月末の会員数（月次入力）からチラシ枚数の欄を外しました（ポスティングの記録から自動）。週ごとの集計・登録状況・地図などの見るだけの欄は「④ 見るだけ」にまとめて閉じています','登録状況の表に「起点（決定値）」の列を足しました。目標の起点はキックオフで決めた値（野沢203・八王子50・用賀61・上野28名）で、7月の欄は月次入力の実績です','スプレッドシート側（Apps Script）は 12/13 第9版に貼り替えてください（今週の報告を保存するために必要です。シート「app_週報告」が自動で作られます）']},
     {date:'2026-11-20', items:['ダッシュボードの「先週・今週の動き」の表を大きくし、入会の経路を「チラシ・紹介・web・SNS・家族兄弟」の5列に分けて、ほかの数字と同じ大きさで出すようにしました','入会の経路を、記録・月次入力・ダッシュボードの内訳・月別の推移など、すべての画面で「チラシ・紹介・web・SNS・家族兄弟」の5つにしました（SNS と web を分けました）','これまでの「SNS・web」の数字は「SNS」として数えます。web だった記録は、記録一覧で削除して経路「web」で入れ直してください','スプレッドシート側（Apps Script）は 11/20 第8版に貼り替えてください（web を保存するために必要です。年間入力シートの N列は SNS と web の合計のまま、AF列に web の人数が入ります）','使い方（書面・音声）を11/20版に更新しました。音声版は画面イメージの経路を5つに直しました（読み上げの内容は変わりません）','ダッシュボード：「先週・今週の動き」の表の色分けと上の見出し行をやめて1行の見出しにし、その下に「チラシのまとめ」（今月／先月・道場別）を出すようにしました','入力のページを1つにまとめました（タブ名「入退会・チラシ・月次入力」）。上から ① 体験・入会・退会 → ② チラシ（道場前・ポスティング）→ ③ 月末の会員数 → ④ 週ごとの集計（見るだけ）の順に並べ、道場主が上から順に入れられるようにしました。「チラシ配布報告」タブはこのページに入りました']},
     {date:'2026-11-16', items:['タスク一覧に「添付」の列を追加しました。添付したファイルの名前がタスクの行に出て、押すとそのまま開けます']},
@@ -3605,6 +3605,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     const ok = await refresh(cached);
     if (ok) setInterval(()=>refresh(true), 60000);   // 1分ごとに同期
   })();
+  // 都大会タブ（別の script）から使う窓口 2026-12-16
+  window.rashinbanApi = { post: (a, d) => api.post(a, d) };
 })();
 </script>
 
@@ -3723,147 +3725,250 @@ return { place };
 
 <script>
 // =====================================================================
-//  都大会タブ（第5回 東京都大会 管理表を見るだけ。入力は管理表で）2026-12-16
-//  管理表（Googleスプレッドシート、リンクを知っている人は閲覧可）を gviz で読む
+//  都大会タブ（第5回 東京都大会）2026-12-16 第2版
+//  入力も表示も羅針盤で。データは管理表（Googleスプレッドシート）に Apps Script（todaiGet / todaiSave / todaiExport）経由で読み書き
 // =====================================================================
 window.todaiUI = (function(){
-  const SHEET_ID = '11DEUQp8KCTvojppu1T5pvDa2kyswxlwvVA9zgQS9F5w';
-  const SHEET_URL = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit';
   const FOLDER_URL = 'https://drive.google.com/drive/folders/1LGwUhcmiBlPlh6vclMsrv-0Q_cRSfSiF';
   const MANUAL_URL = 'https://claude.ai/artifact/9AoZafKZtqrNDJxUhKbPUf';
+  const OWNERS = ['田中','石川','加藤','塚本'];
+  const STATES = ['未着手','進行中','完了','保留','不要'];
+  const MITS = ['要','対象外','今回は無し'];
   const $ = id => document.getElementById(id);
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const yen = n => (n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ja-JP')+'円';
+  const yen = n => n==null||n==='' ? '' : (n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ja-JP');
   const man = n => (n<0?'−':'')+(Math.abs(n)/10000).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円';
-  let seq = 0, data = null, loading = null, owner = '';
-
-  function q(sheet, range){
-    return new Promise((resolve, reject) => {
-      const cb = '__todai_cb' + (++seq);
-      const s = document.createElement('script');
-      const t = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 15000);
-      function cleanup(){ clearTimeout(t); delete window[cb]; s.remove(); }
-      window[cb] = res => { cleanup();
-        if (!res || res.status === 'error') return reject(new Error((res && res.errors && res.errors[0] && res.errors[0].detailed_message) || 'error'));
-        resolve((res.table.rows || []).map(r => (r.c || []).map(c => c ? c.v : null))); };
-      s.onerror = () => { cleanup(); reject(new Error('load')); };
-      s.src = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=responseHandler:'+cb+'&headers=0&sheet='+encodeURIComponent(sheet)+'&range='+range+'&_='+Date.now();
-      document.head.appendChild(s);
-    });
-  }
-  function toDate(v){ if (v == null) return null; const m = /Date\((\d+),(\d+),(\d+)/.exec(String(v)); return m ? new Date(+m[1], +m[2], +m[3]) : null; }
-  const num = v => (typeof v === 'number' && isFinite(v)) ? v : null;
+  const num = v => (typeof v === 'number' && isFinite(v)) ? v : (typeof v === 'string' && v.trim() !== '' && isFinite(+v.replace(/[,，円\s]/g,''))) ? +v.replace(/[,，円\s]/g,'') : null;
+  const toD = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s||''); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; };
   const fmtD = d => d ? (d.getMonth()+1)+'/'+d.getDate()+'('+'日月火水木金土'[d.getDay()]+')' : '';
+  const col = i => String.fromCharCode(65+i);
+  const shortN = s => String(s||'').replace(/（.*?）/g,'');
+  let D = null, loading = null, view = 'sum', owner = '', tFilter = {state:'open', step:''}, openCost = -1, repMode = '予算', msg = '';
 
-  async function load(){
-    const [rule, day, tasks, cost, quotes, judge, income] = await Promise.all([
-      q('ルール','B3:B7'), q('タスク','B3:B3'), q('タスク','A9:F200'),
-      q('予算','A23:H59'), q('予算','P23:P59'), q('予算','S23:S59'), q('予算','F15:F18')
-    ]);
-    const today = new Date(); today.setHours(0,0,0,0);
-    const T = tasks.filter(r => r[2]).map(r => ({ no:r[0], step:r[1]||'', title:r[2], owner:r[3]||'', due:toDate(r[4]), st:r[5]||'未着手' }));
-    const C = cost.map((r,i) => ({ cat:r[0]||'', item:r[1]||'', b4:num(r[3]), bud:num(r[4]), act:num(r[5]), mit:r[6]||'', owner:r[7]||'', n:num((quotes[i]||[])[0])||0, judge:(judge[i]||[])[0]||'' })).filter(c => c.item);
-    const inc = income.map(r => num(r[0])).filter(v => v != null);
-    const actCost = C.map(c => c.act).filter(v => v != null);
-    data = {
-      at: new Date(), today,
-      goal: num((rule[0]||[])[0]), min: num((rule[1]||[])[0]), budPL: num((rule[2]||[])[0]),
-      day: toDate((day[0]||[])[0]), T, C,
-      actInc: inc.length ? inc.reduce((a,b)=>a+b,0) : null,
-      actCost: actCost.length ? actCost.reduce((a,b)=>a+b,0) : null
-    };
+  const api = (a, d) => { if (!window.rashinbanApi) throw new Error('ログインしてください'); return window.rashinbanApi.post(a, d); };
+  async function load(){ D = await api('todaiGet', {}); }
+  async function save(edits, okText){
+    setMsg('保存中…');
+    try { D = await api('todaiSave', { edits }); setMsg(okText || '保存しました', 'ok'); draw(); }
+    catch(e){ setMsg('保存できませんでした：' + (e && (e.message || e.error) || e), 'err'); }
+  }
+  function setMsg(t, cls){ msg = t; const m = $('tdMsg'); if (m){ m.className = 'msg ' + (cls||''); m.textContent = t; } }
+
+  // ---------- 計算 ----------
+  function costs(){ return (D.costs||[]).map((r,i) => ({ row:23+i, cat:r[0], item:r[1], b4:num(r[2]), a4:num(r[3]), bud:num(r[4]), act:num(r[5]), mit:r[6]||'', owner:r[7]||'', q:[[r[9],num(r[10])],[r[11],num(r[12])],[r[13],num(r[14])]], n:num(r[15])||0, adopt:num(r[16]), judge:r[18]||'', memo:r[19]||'', rep:r[20]||'', folder:(D.folders||[])[i]||'' })).filter(c => c.item); }
+  function tasks(){ return (D.tasks||[]).map((r,i) => ({ row:9+i, no:r[0], step:r[1]||'', title:r[2]||'', owner:r[3]||'', due:toD(r[4]), st:r[5]||'未着手', note:r[6]||'' })).filter(t => t.title); }
+  function income(){ return (D.income||[]).map((r,i) => ({ row:15+i, item:r[0], a4:num(r[1]), unit:num(r[2]), cnt:num(r[3]), bud:num(r[4]), act:num(r[5]), memo:r[6]||'' })); }
+  const today = () => { const t = new Date(); t.setHours(0,0,0,0); return t; };
+  const mine = x => !owner || String(x.owner).split(/[、,・\s]+/).includes(owner);
+
+  // 東京都向けの1枚
+  function report(mode){
+    const key = mode === '予算' ? 'bud' : 'act';
+    const C = costs(), lines = (D.report && D.report.lines) || [];
+    const inc = income().slice(0,3).map(r => {
+      const amt = r[key] || 0, cnt = mode === '予算' ? r.cnt : (r.unit ? Math.round(amt / r.unit) : null);
+      return { item: r.item === '組手のみ' ? '組手参加費' : r.item === '型のみ' ? '型参加費' : '組手＆型参加費', amount: amt, note: cnt != null && r.unit ? cnt.toLocaleString('ja-JP') + '名 × ' + r.unit.toLocaleString('ja-JP') + '円' : '' };
+    });
+    const incomeTotal = inc.reduce((a,b) => a + b.amount, 0);
+    const L = lines.map((l,i) => {
+      const members = C.filter(c => c.rep === l[1] && c.mit !== '今回は無し');
+      const base = members.reduce((a,c) => a + (c[key] || 0), 0);
+      const adj = Math.min(base, Math.max(0, num(mode === '予算' ? l[3] : l[4]) || 0));
+      const userNote = mode === '予算' ? l[5] : l[6];
+      const auto = members.filter(c => c[key]).length > 1 && !adj ? members.filter(c => c[key]).map(c => shortN(c.item) + yen(c[key])).join('／') : '';
+      return { idx:i, row:8+i, cat:l[0], item:l[1], ok:l[2] === '○', base, adj, amount: base - adj, note: userNote || auto, userNote, members };
+    });
+    const excluded = C.filter(c => c.mit !== '今回は無し').filter(c => !c.rep || c.rep === '含めない' || !lines.some(l => l[1] === c.rep)).filter(c => c[key]);
+    const expense = L.reduce((a,b) => a + b.amount, 0);
+    const diff = incomeTotal - expense;      // ＞0：余り（繰越金）、＜0：支出が多い
+    const groups = [];
+    L.filter(l => l.amount || l.members.length).forEach(l => { let g = groups.find(g => g.cat === l.cat); if (!g) groups.push(g = { cat: l.cat, lines: [] }); g.lines.push({ item: l.item, amount: l.amount, note: l.note }); });
+    if (diff > 0) { let g = groups.find(g => g.cat === 'その他'); if (!g) groups.push(g = { cat:'その他', lines:[] }); g.lines.push({ item:'次回大会への繰越金', amount: diff, note:'' }); }
+    return { mode, inc, incomeTotal, L, groups, expense, diff, excluded, exclTotal: excluded.reduce((a,c) => a + c[key], 0), adjTotal: L.reduce((a,b) => a + b.adj, 0), expenseTotal: expense + Math.max(0, diff) };
+  }
+  function autoBalance(mode){
+    const R = report(mode); let over = -R.diff; if (over <= 0) return [];
+    const col = mode === '予算' ? 'D' : 'E', edits = [];
+    R.L.filter(l => l.ok && l.amount > 0).sort((a,b) => b.amount - a.amount).forEach(l => { if (over <= 0) return; const cut = Math.min(l.amount, over); over -= cut; edits.push({ sheet:'東京都報告', cell: col + l.row, value: l.adj + cut }); });
+    return over > 0 ? null : edits;
   }
 
+  // ---------- 描画 ----------
   function kpi(l, v, d, cls){ return `<div class="kpi"><div class="l">${l}</div><div class="v"${cls?` style="color:var(--${cls})"`:''}>${v}</div>${d?`<div class="d">${d}</div>`:''}</div>`; }
+  const sel = (attrs, opts, v, blank) => `<select ${attrs}>${blank!=null?`<option value="">${blank}</option>`:''}${opts.concat(v && !opts.includes(v) ? [v] : []).map(o => `<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  const inp = (attrs, v, w) => `<input type="text" inputmode="numeric" ${attrs} value="${v==null?'':esc(typeof v==='number'?v.toLocaleString('ja-JP'):v)}" style="width:${w||110}px;text-align:right">`;
 
   function draw(){
     const host = $('todaiRoot'); if (!host) return;
-    if (!data){ host.innerHTML = '<div class="card">読み込み中…</div>'; return; }
-    const D = data, today = D.today;
-    const left = D.day ? Math.round((D.day - today)/86400000) : null;
-    const pl = D.budPL, plCls = pl == null ? '' : pl >= D.goal ? 'good' : pl >= D.min ? 'warn' : 'bad';
-    const open = D.T.filter(t => t.st !== '完了' && t.st !== '不要');
-    const over = open.filter(t => t.due && t.due < today);
-    const soon = open.filter(t => t.due && t.due >= today && (t.due - today)/86400000 <= 14);
-    const done = D.T.filter(t => t.st === '完了').length;
-    const needQ = D.C.filter(c => /^相見積が必要/.test(c.judge));
-    const overB = D.C.filter(c => /予算超過/.test(c.judge));
-    const okC = D.C.filter(c => c.judge === '発注OK');
-    const actPL = (D.actInc != null || D.actCost != null) ? (D.actInc||0) - (D.actCost||0) : null;
-
-    // 担当の候補
-    const owners = [...new Set(D.T.map(t=>t.owner).concat(D.C.map(c=>c.owner)).filter(Boolean))];
-    const ownerOpts = '<option value="">全員</option>' + owners.map(o => `<option${o===owner?' selected':''}>${esc(o)}</option>`).join('');
-    const byOwner = x => !owner || x.owner.split(/[、,・\s]+/).includes(owner) || x.owner === owner;
-
-    const list = over.concat(soon).filter(byOwner).sort((a,b) => a.due - b.due);
-    const taskRows = list.map(t => {
-      const late = t.due < today, d = Math.round((t.due - today)/86400000);
-      return `<tr><td style="white-space:nowrap;text-align:left">${fmtD(t.due)}<br><span class="pill ${late?'red':'yellow'}">${late?(-d)+'日過ぎ':d===0?'今日':'あと'+d+'日'}</span></td><td style="text-align:left;white-space:nowrap">${esc(t.step)}</td><td style="text-align:left">${esc(t.title)}</td><td>${esc(t.owner)||'<span class="pill gray">未定</span>'}</td><td><span class="pill ${t.st==='進行中'?'green':'gray'}">${esc(t.st)}</span></td></tr>`;
-    }).join('') || `<tr><td colspan="5" style="text-align:center;color:var(--muted)">${owner?esc(owner)+'さんの':''}期限切れ・2週間以内のタスクはありません</td></tr>`;
-
-    const costList = D.C.filter(c => c.judge && c.judge !== '発注OK' && c.judge !== '今回は無し').filter(byOwner)
-      .sort((a,b) => (b.bud||0) - (a.bud||0));
-    const costRows = costList.map(c => `<tr><td style="text-align:left">${esc(c.item)}<div class="note" style="font-size:11px;color:var(--muted)">${esc(c.cat)}</div></td><td>${c.bud!=null?yen(c.bud):''}</td><td>${c.n}社</td><td>${esc(c.owner)||'<span class="pill gray">未定</span>'}</td><td><span class="pill ${/予算超過/.test(c.judge)?'red':/^対象外/.test(c.judge)?'gray':'yellow'}">${esc(c.judge)}</span></td></tr>`).join('')
-      || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">発注前の確認が残っている費目はありません</td></tr>';
-
+    if (!D){ host.innerHTML = '<div class="card">読み込み中…</div>'; return; }
+    const views = [['sum','まとめ'],['task','タスク'],['money','予算・見積・実績'],['rep','東京都提出用（予算書・会計報告）']];
     host.innerHTML = `
-      <div class="banner" style="background:var(--accent-soft);color:var(--ink)">第5回 東京都大会（2027）の管理表の要約です。<b>入力は管理表で</b>行い、ここは見るだけです（このタブを開くたびに最新を読み込みます。${D.at.getHours()}:${String(D.at.getMinutes()).padStart(2,'0')} 読み込み）。</div>
-      <div class="actions" style="margin-bottom:16px;flex-wrap:wrap;gap:8px">
-        <a class="primary" href="${SHEET_URL}#gid=0" target="_blank" rel="noopener" style="background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:10px 16px;font-weight:700;text-decoration:none">管理表を開く</a>
-        <a class="tf-open" href="${SHEET_URL}#gid=1" target="_blank" rel="noopener" style="padding:9px 14px">予算</a>
-        <a class="tf-open" href="${SHEET_URL}#gid=2" target="_blank" rel="noopener" style="padding:9px 14px">ルール</a>
-        <a class="tf-open" href="${FOLDER_URL}" target="_blank" rel="noopener" style="padding:9px 14px">見積書フォルダ</a>
-        <a class="tf-open" href="${MANUAL_URL}" target="_blank" rel="noopener" style="padding:9px 14px">使い方マニュアル</a>
-        <button type="button" class="ghost" id="todaiReload">最新を読み込む</button>
+      <div class="actions" style="margin-bottom:12px;flex-wrap:wrap;gap:6px">
+        ${views.map(([k,l]) => `<button type="button" class="${view===k?'primary':'ghost'}" data-tdv="${k}">${l}</button>`).join('')}
+        <span style="flex:1"></span>
+        <label>担当 ${sel('id="tdOwner"', OWNERS.concat([...new Set(tasks().map(t=>t.owner).concat(costs().map(c=>c.owner)).filter(o=>o && !OWNERS.includes(o)))]), owner, '全員')}</label>
+        <button type="button" class="ghost" id="tdReload">最新を読み込む</button>
       </div>
-      <div class="kpis">
-        ${kpi('開催日', D.day ? fmtD(D.day) : '未定', D.day ? D.day.getFullYear()+'年・'+(left>=0?'あと'+left+'日':'終了') : '管理表のタスクタブで入力')}
-        ${kpi('目標利益 / 最低', D.goal!=null?man(D.goal):'―', D.min!=null?'最低 '+man(D.min)+'（これを下回る予算は組まない）':'')}
-        ${kpi('いまの予算の収支', pl!=null?man(pl):'―', pl==null?'':pl>=D.goal?'目標に届いています':pl>=D.min?'目標まで あと'+man(D.goal-pl):'最低ラインまで あと'+man(D.min-pl), plCls)}
-        ${kpi('実績の収支', actPL!=null?man(actPL):'まだ入力なし', actPL!=null?'収入 '+man(D.actInc||0)+' − 費用 '+man(D.actCost||0):'支払いが決まったら予算タブの実績欄へ', actPL==null?'':actPL>=D.min?'good':'bad')}
-      </div>
-      <div class="card">
-        <h2>タスク <span class="note">全${D.T.length}件。期限切れと、2週間以内に期限が来る未完了のタスク</span></h2>
-        <div class="kpis" style="margin-bottom:12px">
-          ${kpi('完了', done+' / '+D.T.length+'件', Math.round(done/Math.max(1,D.T.length)*100)+'%')}
-          ${kpi('期限切れ', over.length+'件', over.length?'早めに片付けるか、期限を相談':'なし', over.length?'bad':'good')}
-          ${kpi('2週間以内', soon.length+'件', '')}
-          ${kpi('担当が未定', open.filter(t=>!t.owner).length+'件', '管理表の「担当」で選ぶ')}
-        </div>
-        <div class="actions" style="margin-bottom:8px"><label>担当 <select id="todaiOwner">${ownerOpts}</select></label></div>
-        <div class="tw"><table><thead><tr><th style="text-align:left">期限</th><th style="text-align:left">工程</th><th style="text-align:left">タスク</th><th>担当</th><th>状態</th></tr></thead><tbody>${taskRows}</tbody></table></div>
-      </div>
-      <div class="card">
-        <h2>お金（相見積と発注） <span class="note">ルール：発注の前に必ず2社以上の相見積を取る。「発注OK」になるまで発注しない</span></h2>
-        <div class="kpis" style="margin-bottom:12px">
-          ${kpi('相見積が足りない', needQ.length+'費目', '見積を集める', needQ.length?'warn':'good')}
-          ${kpi('予算超過（要承認）', overB.length+'費目', '最安でも予算を超えている', overB.length?'bad':'good')}
-          ${kpi('発注OK', okC.length+'費目', '最安の業者に発注してよい', 'good')}
-        </div>
-        <details class="more"${owner?' open':''}><summary>発注前の確認が残っている費目（${costList.length}）<span class="note">予算の大きい順。担当で絞り込めます（上の「担当」）</span></summary>
-          <div class="tw" style="margin-top:8px"><table><thead><tr><th style="text-align:left">費目</th><th>第5回予算</th><th>見積</th><th>担当</th><th>判定</th></tr></thead><tbody>${costRows}</tbody></table></div>
-        </details>
-        <p class="note" style="font-size:12px;color:var(--muted);margin-top:10px">第5回予算は、理事会で決めるまで第4回の実績を仮に入れています。見積書は費目ごとのフォルダへ入れ、業者名と金額を予算タブに入れると判定が変わります。</p>
-      </div>`;
-    $('todaiReload').onclick = () => render(true);
-    $('todaiOwner').onchange = e => { owner = e.target.value; draw(); };
+      <div class="msg" id="tdMsg" style="margin-bottom:8px"></div>
+      <div id="tdBody">${view==='sum'?drawSum():view==='task'?drawTasks():view==='money'?drawMoney():drawRep()}</div>
+      <p class="note" style="font-size:12px;color:var(--muted)">データは管理表（Googleスプレッドシート）に保存されます。<a href="${esc(D.sheetUrl)}" target="_blank" rel="noopener">管理表を開く</a>・<a href="${FOLDER_URL}" target="_blank" rel="noopener">見積書フォルダ</a>・<a href="${MANUAL_URL}" target="_blank" rel="noopener">使い方マニュアル</a>（${new Date(D.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})} 読み込み）</p>`;
+    if (msg) setMsg(msg, /できません/.test(msg) ? 'err' : 'ok');
+    bind(host);
   }
 
-  function fail(err){
-    const host = $('todaiRoot'); if (!host) return;
-    host.innerHTML = `<div class="card"><h2>都大会の管理表を読み込めませんでした</h2><p>通信が混んでいるか、管理表の共有設定が変わった可能性があります（${esc(err && err.message)}）。</p><div class="actions"><button type="button" class="primary" id="todaiRetry">もう一度読み込む</button><a class="tf-open" href="${SHEET_URL}" target="_blank" rel="noopener" style="padding:9px 14px">管理表を直接開く</a></div></div>`;
-    $('todaiRetry').onclick = () => render(true);
+  function drawSum(){
+    const T = tasks(), C = costs(), t0 = today(), day = toD(D.day), left = day ? Math.round((day - t0)/86400000) : null;
+    const goal = num(D.rule.goal), min = num(D.rule.min), pl = num(D.rule.budPL);
+    const open = T.filter(t => t.st !== '完了' && t.st !== '不要');
+    const over = open.filter(t => t.due && t.due < t0), soon = open.filter(t => t.due && t.due >= t0 && (t.due - t0)/86400000 <= 14);
+    const I = income(), actInc = I.map(r=>r.act).filter(v=>v!=null), actCost = C.map(c=>c.act).filter(v=>v!=null);
+    const actPL = actInc.length || actCost.length ? actInc.reduce((a,b)=>a+b,0) - actCost.reduce((a,b)=>a+b,0) : null;
+    const needQ = C.filter(c => /^相見積が必要/.test(c.judge)).length, overB = C.filter(c => /予算超過/.test(c.judge)).length;
+    const list = over.concat(soon).filter(mine).sort((a,b) => a.due - b.due);
+    return `
+      <div class="kpis">
+        ${kpi('開催日', day ? fmtD(day) : '未定', day ? day.getFullYear()+'年・'+(left>=0?'あと'+left+'日':'終了') : '')}
+        ${kpi('目標利益 / 最低', goal!=null?man(goal):'―', min!=null?'最低 '+man(min)+'（これを下回る予算は組まない）':'')}
+        ${kpi('いまの予算の収支', pl!=null?man(pl):'―', pl==null?'':pl>=goal?'目標に届いています':pl>=min?'目標まで あと'+man(goal-pl):'最低ラインまで あと'+man(min-pl), pl==null?'':pl>=goal?'good':pl>=min?'warn':'bad')}
+        ${kpi('実績の収支', actPL!=null?man(actPL):'まだ入力なし', actPL!=null?'入力済みの実績だけで計算':'「予算・見積・実績」で入力', actPL==null?'':actPL>=min?'good':'bad')}
+      </div>
+      <div class="kpis">
+        ${kpi('タスク完了', T.filter(t=>t.st==='完了').length+' / '+T.length+'件', '')}
+        ${kpi('期限切れ', over.length+'件', '', over.length?'bad':'good')}
+        ${kpi('相見積が足りない', needQ+'費目', '', needQ?'warn':'good')}
+        ${kpi('予算超過（要承認）', overB+'費目', '', overB?'bad':'good')}
+      </div>
+      <div class="card"><h2>期限切れ・2週間以内のタスク${owner?'（'+esc(owner)+'）':''}</h2>
+        <div class="tw"><table><thead><tr><th style="text-align:left">期限</th><th style="text-align:left">タスク</th><th>担当</th><th>状態</th></tr></thead><tbody>
+        ${list.map(t => { const d = Math.round((t.due - t0)/86400000); return `<tr><td style="text-align:left;white-space:nowrap">${fmtD(t.due)} <span class="pill ${d<0?'red':'yellow'}">${d<0?(-d)+'日過ぎ':d===0?'今日':'あと'+d+'日'}</span></td><td style="text-align:left">${esc(t.title)}</td><td>${esc(t.owner)||'<span class="pill gray">未定</span>'}</td><td>${esc(t.st)}</td></tr>`; }).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">ありません</td></tr>'}
+        </tbody></table></div></div>
+      <div class="card"><h2>ルール <span class="note">状態の変更は管理表の「ルール」タブで</span></h2>
+        <div class="tw"><table><tbody>${(D.rule.rows||[]).map(r => `<tr><td style="width:2em">${esc(r[0])}</td><td style="text-align:left">${esc(r[1])}</td><td><span class="pill ${r[2]==='決定'?'green':'yellow'}">${esc(r[2])}</span></td><td style="white-space:nowrap">${esc(r[3])}</td></tr>`).join('')}</tbody></table></div></div>`;
+  }
+
+  function drawTasks(){
+    const t0 = today(); const steps = [...new Set(tasks().map(t => t.step))];
+    const T = tasks().filter(mine).filter(t => tFilter.state === 'open' ? (t.st !== '完了' && t.st !== '不要') : tFilter.state === 'over' ? (t.st !== '完了' && t.st !== '不要' && t.due && t.due < t0) : tFilter.state === 'none' ? !t.owner : true).filter(t => !tFilter.step || t.step === tFilter.step);
+    return `<div class="card">
+      <div class="actions" style="flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <label>開催日 <input type="date" id="tdDay" value="${esc(D.day||'')}"></label>
+        <label>表示 <select id="tdTState">${[['open','未完了'],['over','期限切れ'],['none','担当が未定'],['all','すべて']].map(([k,l])=>`<option value="${k}"${tFilter.state===k?' selected':''}>${l}</option>`).join('')}</select></label>
+        <label>工程 ${sel('id="tdTStep"', steps, tFilter.step, 'すべて')}</label>
+        <span class="note" style="font-size:12px;color:var(--muted)">${T.length}件。担当と状態は選ぶとすぐ保存されます。期限は開催日から自動で決まります</span>
+      </div>
+      <div class="tw"><table><thead><tr><th>No</th><th style="text-align:left">期限</th><th style="text-align:left">工程</th><th style="text-align:left">タスク</th><th>担当</th><th>状態</th></tr></thead><tbody>
+      ${T.map(t => { const late = t.due && t.due < t0 && t.st !== '完了' && t.st !== '不要'; return `<tr${late?' style="color:var(--bad)"':''}><td>${esc(t.no)}</td><td style="text-align:left;white-space:nowrap">${fmtD(t.due)}</td><td style="text-align:left;white-space:nowrap;font-size:12px">${esc(t.step)}</td><td style="text-align:left">${esc(t.title)}${t.note?`<div style="font-size:11px;color:var(--muted)">${esc(t.note)}</div>`:''}</td><td>${sel(`data-tdset="タスク!D${t.row}"`, OWNERS, t.owner, '未定')}</td><td>${sel(`data-tdset="タスク!F${t.row}"`, STATES, t.st)}</td></tr>`; }).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted)">ありません</td></tr>'}
+      </tbody></table></div></div>`;
+  }
+
+  function drawMoney(){
+    const I = income(), C = costs().filter(mine);
+    const incRows = I.map((r,i) => `<tr><td style="text-align:left">${esc(r.item)}</td><td>${yen(r.a4)}</td><td>${r.unit?yen(r.unit):''}</td><td>${i<3?inp(`data-tdnum="予算!D${r.row}"`, r.cnt, 70):''}</td><td>${i===3?inp(`data-tdnum="予算!E18"`, r.bud):yen(r.bud)}</td><td>${inp(`data-tdnum="予算!F${r.row}"`, r.act)}</td><td style="text-align:left;font-size:12px;color:var(--muted)">${esc(r.memo)}</td></tr>`).join('');
+    const pill = j => `<span class="pill ${j==='発注OK'?'green':/予算超過/.test(j)?'red':/^対象外|今回は無し/.test(j)?'gray':'yellow'}">${esc(j)}</span>`;
+    const rows = C.map(c => {
+      const open = openCost === c.row;
+      const main = `<tr${c.act!=null&&c.bud!=null&&c.act>c.bud?' style="background:var(--bad-soft)"':''}><td style="text-align:left">${esc(c.item)}<div style="font-size:11px;color:var(--muted)">${esc(c.cat)}</div></td><td>${inp(`data-tdnum="予算!E${c.row}"`, c.bud)}</td><td>${c.n}社${c.adopt!=null?'<div style="font-size:11px">最安 '+yen(c.adopt)+'</div>':''}</td><td>${pill(c.judge)}</td><td>${sel(`data-tdset="予算!H${c.row}"`, OWNERS, c.owner, '未定')}</td><td>${inp(`data-tdnum="予算!F${c.row}"`, c.act)}</td><td><button type="button" class="ghost" data-tdopen="${c.row}" style="padding:3px 8px;font-size:12px">${open?'閉じる':'見積・詳細'}</button></td></tr>`;
+      if (!open) return main;
+      const lines = ((D.report&&D.report.lines)||[]).map(l => l[1]).concat(['含めない']);
+      return main + `<tr><td colspan="7" style="text-align:left;background:var(--surface2)">
+        <div class="actions" style="flex-wrap:wrap;gap:10px;align-items:flex-end">
+          <label>相見積 ${sel(`data-tdrow="G${c.row}"`, MITS, c.mit)}</label>
+          ${[0,1,2].map(k => `<label>見積${k+1} 業者 <input type="text" data-tdrow="${col(9+k*2)}${c.row}" value="${esc(c.q[k][0]||'')}" style="width:150px"></label><label>金額 ${inp(`data-tdrow="${col(10+k*2)}${c.row}"`, c.q[k][1], 100)}</label>`).join('')}
+          <label style="flex:1 1 260px">メモ <input type="text" data-tdrow="T${c.row}" value="${esc(c.memo)}" style="width:100%"></label>
+          <label>東京都報告の項目 ${sel(`data-tdrow="U${c.row}"`, lines, c.rep)}</label>
+          <button type="button" class="primary" data-tdrowsave="${c.row}">保存</button>
+          ${c.folder?`<a class="tf-open" href="${esc(c.folder)}" target="_blank" rel="noopener" style="padding:8px 12px">見積書フォルダを開く</a>`:''}
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px">第4回 予算 ${yen(c.b4)||'―'} ／ 実績 ${yen(c.a4)||'―'}。見積書はフォルダに入れ、業者名と金額をここに入れると判定が変わります（${esc(D.need)}社以上で「発注OK」）</div>
+      </td></tr>`;
+    }).join('');
+    return `<div class="card"><h2>収入 <span class="note">件数・スポンサー・実績を入れると、予算と目標の差が自動で変わります（入力欄は離れると保存）</span></h2>
+      <div class="tw"><table><thead><tr><th style="text-align:left">項目</th><th>第4回実績</th><th>単価</th><th>見込み件数</th><th>第5回予算</th><th>第5回実績</th><th style="text-align:left">メモ</th></tr></thead><tbody>${incRows}</tbody></table></div>
+      <div class="actions" style="margin-top:8px;gap:12px;flex-wrap:wrap"><label>出場件数の実績 ${inp('data-tdnum="予算!G4"', num(D.entriesAct), 80)}</label><label>相見積の必要社数 ${inp('data-tdnum="予算!F3"', num(D.need), 50)}</label></div></div>
+      <div class="card"><h2>費用 <span class="note">予算・担当・実績はその場で、見積は「見積・詳細」から。予算を超えた実績は赤</span></h2>
+      <div class="tw"><table><thead><tr><th style="text-align:left">費目</th><th>第5回予算</th><th>見積</th><th>判定</th><th>担当</th><th>第5回実績</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  }
+
+  function drawRep(){
+    const R = report(repMode), key = repMode === '予算' ? 'D' : 'E', nkey = repMode === '予算' ? 'F' : 'G';
+    const h = (D.report && D.report.head) || [];
+    const bal = R.diff === 0 ? '<span class="pill green">収入と支出が一致</span>' : R.diff > 0 ? `<span class="pill yellow">収入が ${yen(R.diff)}円 多い → 「次回大会への繰越金」の行で合わせています</span>` : `<span class="pill red">支出が ${yen(-R.diff)}円 多い → 調整が必要です</span>`;
+    return `<div class="card">
+      <div class="actions" style="flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <button type="button" class="${repMode==='予算'?'primary':'ghost'}" data-tdrep="予算">予算書（申請時）</button>
+        <button type="button" class="${repMode==='決算'?'primary':'ghost'}" data-tdrep="決算">会計報告（大会後）</button>
+        <span style="flex:1"></span>
+        <button type="button" class="primary" id="tdExport">スプレッドシートに書き出す（PDFも）</button>
+      </div>
+      <div id="tdExportOut"></div>
+      <div class="actions" style="flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <label>タイトル1行目 <input type="text" data-tdset2="東京都報告!B3" value="${esc(h[0]||'')}" style="width:360px"></label>
+        <label>タイトル2行目 <input type="text" data-tdset2="東京都報告!B4" value="${esc(h[1]||'')}" style="width:360px"></label>
+      </div>
+      <p style="margin:6px 0">${bal}</p>
+      <div class="tw"><table><thead><tr><th style="text-align:left">区分</th><th style="text-align:left">項目</th><th>費目の${repMode==='予算'?'予算':'実績'}</th><th>調整（下げる額）</th><th>報告額</th><th style="text-align:left">摘要（空欄なら内訳を自動で入れます）</th></tr></thead><tbody>
+        <tr style="background:var(--surface2)"><td colspan="6" style="text-align:left"><b>収入</b>（出場料だけ。スポンサーは含めない）</td></tr>
+        ${R.inc.map(r => `<tr><td></td><td style="text-align:left">${esc(r.item)}</td><td>${yen(r.amount)}</td><td></td><td><b>${yen(r.amount)}</b></td><td style="text-align:left;font-size:12px">${esc(r.note)}</td></tr>`).join('')}
+        <tr><td></td><td style="text-align:left"><b>収入 合計</b></td><td></td><td></td><td><b>${yen(R.incomeTotal)}</b></td><td></td></tr>
+        <tr style="background:var(--surface2)"><td colspan="6" style="text-align:left"><b>支出</b></td></tr>
+        ${R.L.map(l => `<tr><td style="text-align:left;font-size:12px">${esc(l.cat)}</td><td style="text-align:left">${esc(l.item)}${l.ok?' <span class="pill gray" title="自動で合わせるときに下げてよい行">調整可</span>':''}<div style="font-size:11px;color:var(--muted)">${esc(l.members.map(c=>c.item).join('、')||'費目の割り当てなし')}</div></td><td>${yen(l.base)}</td><td>${inp(`data-tdset2num="東京都報告!${key}${l.row}" data-max="${l.base}"`, l.adj || '', 100)}</td><td><b>${yen(l.amount)}</b></td><td><input type="text" data-tdset2="東京都報告!${nkey}${l.row}" value="${esc(l.userNote)}" placeholder="${esc(l.userNote?'':l.note)}" style="width:100%;min-width:200px"></td></tr>`).join('')}
+        ${R.diff>0?`<tr><td style="text-align:left;font-size:12px">その他</td><td style="text-align:left">次回大会への繰越金</td><td></td><td></td><td><b>${yen(R.diff)}</b></td><td style="font-size:12px;color:var(--muted)">収入と支出の差（自動）</td></tr>`:''}
+        <tr><td></td><td style="text-align:left"><b>支出 合計</b></td><td></td><td></td><td><b>${yen(R.expenseTotal)}</b></td><td></td></tr>
+      </tbody></table></div>
+      ${R.diff<0?`<div class="actions" style="margin-top:10px"><button type="button" class="primary" id="tdAuto">「調整可」の行を大きい順に下げて合わせる</button><span class="note" style="font-size:12px;color:var(--muted)">下げた額は下の「東京都の書類に載らない分」に出ます。どの行を下げるかは手でも直せます</span></div>`:''}
+      <div style="margin-top:14px;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;font-size:13px">
+        <b>東京都の書類に載らない分（羅針盤の中だけの記録）</b>：${yen(R.exclTotal + R.adjTotal)}円 ＝ 含めない費目 ${yen(R.exclTotal)}円（${esc(R.excluded.map(c=>shortN(c.item)).join('・')||'なし')}）＋ 調整で下げた額 ${yen(R.adjTotal)}円。スポンサー収入などの別の財源で払う分です。<br>
+        報告額は各行の${repMode==='予算'?'予算':'実績'}を超えられません（実際にない支出は載せない）。含める費目は「予算・見積・実績」→「見積・詳細」の「東京都報告の項目」で変えられます。
+      </div></div>`;
+  }
+
+  // ---------- 操作 ----------
+  function bind(host){
+    host.querySelectorAll('[data-tdv]').forEach(b => b.onclick = () => { view = b.dataset.tdv; msg = ''; draw(); });
+    $('tdReload').onclick = () => render(true);
+    $('tdOwner').onchange = e => { owner = e.target.value; draw(); };
+    const cellOf = s => { const [sheet, cell] = s.split('!'); return { sheet, cell }; };
+    host.querySelectorAll('select[data-tdset]').forEach(s => s.onchange = () => save([{ ...cellOf(s.dataset.tdset), value: s.value }]));
+    host.querySelectorAll('input[data-tdnum]').forEach(s => s.onchange = () => { const v = s.value.trim() === '' ? '' : num(s.value); if (v === null) return setMsg('数字で入れてください', 'err'); save([{ ...cellOf(s.dataset.tdnum), value: v }]); });
+    host.querySelectorAll('input[data-tdset2]').forEach(s => s.onchange = () => save([{ ...cellOf(s.dataset.tdset2), value: s.value }]));
+    host.querySelectorAll('input[data-tdset2num]').forEach(s => s.onchange = () => { const v = s.value.trim() === '' ? 0 : num(s.value), max = +s.dataset.max; if (v === null || v < 0) return setMsg('調整は0以上の数字で入れてください', 'err'); if (v > max) return setMsg('調整はその行の金額（' + yen(max) + '円）までです。実際にない支出は載せられません', 'err'); save([{ ...cellOf(s.dataset.tdset2num), value: v }]); });
+    const day = $('tdDay'); if (day) day.onchange = () => save([{ sheet:'タスク', cell:'B3', value: day.value }], '開催日を変えました。期限も変わります');
+    const ts = $('tdTState'); if (ts) ts.onchange = () => { tFilter.state = ts.value; draw(); };
+    const tp = $('tdTStep'); if (tp) tp.onchange = () => { tFilter.step = tp.value; draw(); };
+    host.querySelectorAll('[data-tdopen]').forEach(b => b.onclick = () => { const r = +b.dataset.tdopen; openCost = openCost === r ? -1 : r; draw(); });
+    host.querySelectorAll('[data-tdrowsave]').forEach(b => b.onclick = () => {
+      const row = b.dataset.tdrowsave, edits = [];
+      for (const el of host.querySelectorAll('[data-tdrow]')) {
+        const cell = el.dataset.tdrow; if (!cell.endsWith(row) || cell.slice(1) !== row) continue;
+        let v = el.value; if (/^[KMO]/.test(cell)) { v = v.trim() === '' ? '' : num(v); if (v === null) return setMsg('見積の金額は数字で入れてください', 'err'); }
+        edits.push({ sheet:'予算', cell, value: v });
+      }
+      save(edits, '見積と詳細を保存しました');
+    });
+    host.querySelectorAll('[data-tdrep]').forEach(b => b.onclick = () => { repMode = b.dataset.tdrep; msg = ''; draw(); });
+    const au = $('tdAuto'); if (au) au.onclick = () => { const e = autoBalance(repMode); if (e === null) return setMsg('「調整可」の行だけでは合わせきれません。行の「調整可」を増やすか、手で調整してください', 'err'); if (!e.length) return; save(e, '調整して収入と支出を合わせました'); };
+    const ex = $('tdExport'); if (ex) ex.onclick = async () => {
+      const R = report(repMode), h = (D.report && D.report.head) || [];
+      ex.disabled = true; setMsg('書き出し中…');
+      try {
+        const r = await api('todaiExport', { mode: repMode, title1: h[0], title2: h[1], income: R.inc, incomeTotal: R.incomeTotal, groups: R.groups, expenseTotal: R.expenseTotal });
+        setMsg('', 'ok');
+        $('tdExportOut').innerHTML = `<div class="banner" style="background:var(--good-soft);color:var(--ink)">管理表に「${esc(r.name)}」を作りました（前の分は上書き）。シートで直してから PDF を出せます。
+          <div class="actions" style="margin-top:8px;gap:8px"><a class="primary" href="${esc(r.url)}" target="_blank" rel="noopener" style="background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:8px 14px;font-weight:700;text-decoration:none">スプレッドシートで開く</a><a class="tf-open" href="${esc(r.pdf)}" target="_blank" rel="noopener" style="padding:8px 14px">PDF（A4・1枚）をダウンロード</a></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px">シートを直したあとは、このボタンをもう一度押さず、「PDFをダウンロード」を押してください（もう一度書き出すと、羅針盤の数字で上書きされます）。</div></div>`;
+      } catch(e){ setMsg('書き出せませんでした：' + (e && (e.message || e.error) || e), 'err'); }
+      finally { ex.disabled = false; }
+    };
   }
 
   function render(force){
-    if (data && !force){ draw(); }
+    draw();
+    if (D && !force) return Promise.resolve();
     if (loading) return loading;
-    if (!data) draw();
-    loading = load().then(draw, fail).finally(() => { loading = null; });
+    loading = load().then(() => { msg = ''; draw(); }, e => { const host = $('todaiRoot'); if (host) host.innerHTML = `<div class="card"><h2>都大会のデータを読み込めませんでした</h2><p>${esc(e && (e.message || e.error) || e)}</p><button type="button" class="primary" id="tdRetry">もう一度</button></div>`; const b = $('tdRetry'); if (b) b.onclick = () => render(true); }).finally(() => { loading = null; });
     return loading;
   }
-  return { render };
+  return { render, _report: () => D && report(repMode) };
 })();
 </script>
 </body>
