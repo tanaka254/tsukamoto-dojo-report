@@ -81,3 +81,97 @@ function doPost(e){
     return out_({ok:false, error:'unknown_action'});
   } finally { lock.releaseLock(); }
 }
+
+/* ============================================================
+ * Google カレンダー連携（一方向：タスク → カレンダー）
+ * 専用カレンダー「加藤タスク」に、期限のある未完了タスクを入れる。
+ *   ・期限の日の 9:00〜9:30 の予定（前日9時と当日9時に通知）
+ *   ・期限を過ぎた未完了タスクは「今日」の 9:00 に【期限切れ○日】として毎日出す
+ *   ・完了・削除・羅針盤へ移したタスクの予定は消す
+ * カレンダー側で予定を動かしてもタスクには戻さない。1時間ごとに合わせ直す。
+ * 準備：サービスに「Google Calendar API」を追加 → setupCalendar を1回実行
+ * ============================================================ */
+const RASHINBAN_API = 'https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2upXDF4mnqGXVqjqUmj24NMUf7859FrEvrvdBOQds1PceP3w/exec';
+const CAL_PEOPLE = { kato: { name:'加藤タスク', match:['加藤伊織','伊織','加藤'], share:['wbd43252@gmail.com'] } };
+const PAGE_URL = 'https://tanaka254.github.io/tsukamoto-dojo-report/kato/';
+
+function props_(){ return PropertiesService.getScriptProperties(); }
+function calFor_(person){
+  const key = 'CAL_ID_' + person; let id = props_().getProperty(key);
+  let cal = id ? CalendarApp.getCalendarById(id) : null;
+  if (!cal){
+    cal = CalendarApp.createCalendar(CAL_PEOPLE[person].name, {timeZone:'Asia/Tokyo', color: CalendarApp.Color.RED, summary:'塚本道場 ' + CAL_PEOPLE[person].name + '（自動。タスクの変更はページか羅針盤で）'});
+    props_().setProperty(key, cal.getId());
+  }
+  return cal;
+}
+function setupCalendar(){
+  Object.keys(CAL_PEOPLE).forEach(person=>{
+    const cal = calFor_(person);
+    CAL_PEOPLE[person].share.forEach(email=>{
+      try { Calendar.Acl.insert({role:'reader', scope:{type:'user', value:email}}, cal.getId(), {sendNotifications:true}); Logger.log('共有しました：' + email); }
+      catch(e){ Logger.log('共有できませんでした（' + email + '）：' + e.message); }
+    });
+  });
+  ScriptApp.getProjectTriggers().filter(t=>t.getHandlerFunction()==='syncCalendar').forEach(t=>ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('syncCalendar').timeBased().everyHours(1).create();
+  syncCalendar();
+}
+
+function parseYmd_(s){ const m = String(s||'').match(/(\d{4})\D(\d{1,2})\D(\d{1,2})/); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; }
+function ymd_(d){ return Utilities.formatDate(d, 'Asia/Tokyo', 'yyyy-MM-dd'); }
+
+function rashinbanTasks_(){
+  const r = UrlFetchApp.fetch(RASHINBAN_API + '?key=' + encodeURIComponent(passcode_()) + '&t=' + Date.now(), {muteHttpExceptions:true, followRedirects:true});
+  const j = JSON.parse(r.getContentText());
+  if (!j.ok) throw new Error('羅針盤を読めませんでした：' + (j.error||''));
+  return (j.data && j.data.tasks) || [];
+}
+
+function syncCalendar(){
+  const lock = LockService.getScriptLock(); if (!lock.tryLock(30000)) return;
+  try {
+    const today = new Date(); today.setHours(0,0,0,0);
+    let rTasks; try { rTasks = rashinbanTasks_(); } catch(e){ Logger.log(e.message); return; } // 読めないときは何も消さない
+    const local = rows_().filter(o=>o.deleted!=='1' && !o.movedTo);
+    Object.keys(CAL_PEOPLE).forEach(person=>{
+      const conf = CAL_PEOPLE[person], cal = calFor_(person);
+      const mine = t => { const o = String(t.owner||'').replace(/[\s　]/g,''); return conf.match.some(x=>o.indexOf(x)>=0); };
+      const list = rTasks.filter(mine).map(t=>({key:'R:'+t.id, t:t, src:'羅針盤'}))
+        .concat(local.filter(o=>o.person===person).map(t=>({key:'P:'+t.id, t:t, src:'ここだけ'})));
+      // 期限のある未完了タスク → 予定の中身
+      const want = {};
+      list.forEach(x=>{
+        const t = x.t; if (t.status==='完了') return;
+        const due = parseYmd_(t.due); if (!due) return;
+        const days = Math.round((due - today)/86400000);
+        const day = days < 0 ? today : due;
+        const title = (days < 0 ? '【期限切れ' + (-days) + '日】' : days === 0 ? '【今日まで】' : '') + t.task;
+        const desc = ['期限：' + t.due, '状態：' + (t.status||'未着手') + '　進み具合：' + (t.progress||'—'), '優先度：' + (t.priority||'—'),
+          t.dod ? '完了の条件：' + t.dod : '', t.nextAction ? '次にやること：' + t.nextAction : '',
+          '（' + x.src + '　' + t.id + '）', '更新はこちら：' + PAGE_URL].filter(Boolean).join('\n');
+        want[x.key] = {title:title, day:ymd_(day), desc:desc};
+      });
+      const mapKey = 'CAL_MAP_' + person;
+      const map = JSON.parse(props_().getProperty(mapKey) || '{}');
+      // 要らなくなった予定を消す
+      Object.keys(map).forEach(k=>{ if (!want[k]){ try { const ev = cal.getEventById(map[k].id); if (ev) ev.deleteEvent(); } catch(e){} delete map[k]; } });
+      // 作る・直す
+      Object.keys(want).forEach(k=>{
+        const w = want[k], sig = w.title + '|' + w.day + '|' + w.desc;
+        let ev = map[k] ? cal.getEventById(map[k].id) : null;
+        if (ev && map[k].sig === sig) return;
+        const p = w.day.split('-'); const start = new Date(+p[0], +p[1]-1, +p[2], 9, 0), end = new Date(+p[0], +p[1]-1, +p[2], 9, 30);
+        if (!ev){ ev = cal.createEvent(w.title, start, end, {description:w.desc}); }
+        else { ev.setTitle(w.title); ev.setTime(start, end); ev.setDescription(w.desc); }
+        ev.removeAllReminders(); ev.addPopupReminder(0); ev.addPopupReminder(24*60);
+        map[k] = {id: ev.getId(), sig: sig};
+      });
+      props_().setProperty(mapKey, JSON.stringify(map));
+      Logger.log(conf.name + '：予定 ' + Object.keys(map).length + ' 件');
+    });
+  } finally { lock.releaseLock(); }
+}
+
+// 権限の確認（外部への接続を許可し直すとき1回実行）
+function authorize(){ ScriptApp.requireScopes(ScriptApp.AuthMode.FULL, ['https://www.googleapis.com/auth/script.external_request']); Logger.log('許可されています'); }
