@@ -378,6 +378,7 @@ nav.tabs button{padding-left:12px;padding-right:12px}
   <button role="tab" aria-selected="false" data-tab="tasks">タスク</button>
   <button role="tab" aria-selected="false" data-tab="mtg">会議メモ</button>
   <button role="tab" aria-selected="false" data-tab="tour">大会</button>
+  <button role="tab" aria-selected="false" data-tab="todai">都大会</button>
   <button role="tab" aria-selected="false" data-tab="news">周辺情報</button>
   <button role="tab" aria-selected="false" data-tab="portal">掲載サイト</button>
   <button role="tab" aria-selected="false" data-tab="ads">Google広告</button>
@@ -808,6 +809,9 @@ nav.tabs button{padding-left:12px;padding-right:12px}
     </div>
   </section>
 
+  <!-- ===== 都大会（第5回 管理表の要約） ===== -->
+  <section id="tab-todai" hidden><div id="todaiRoot"></div></section>
+
   <!-- ===== News (周辺情報) ===== -->
   <section id="tab-news" hidden>
     <div class="card">
@@ -992,6 +996,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   const TAIKAI_REASONS = ['進学・受験','部活・他の習い事へ','引っ越し・転勤','時間が合わない（仕事・学校）','費用','本人の意欲低下・飽き','けが・体調','家庭の事情','指導・道場の雰囲気','その他・不明'];
   // 新機能のお知らせ（日付から7日間、ダッシュボード上部に表示。×で閉じると再表示しない）
   const RELEASE_NOTES = [
+    {date:'2026-12-16', items:['「都大会」タブを追加しました（「大会」の右）。第5回 東京都大会（2027）の管理表から、目標利益（500万円・最低300万円）と今の予算の収支、期限切れ・2週間以内のタスク、相見積が足りない費目・予算超過の費目を担当者別に見られます。入力はこれまでどおり管理表（Googleスプレッドシート）で行い、タブのボタンから管理表・見積書フォルダ・使い方マニュアルを開けます']},
     {date:'2026-12-13', items:['ダッシュボードの一番上に「今月のまとめ（全道場）」を置き、起点（2026年7月）から全道場で何人増えたかを大きく出すようにしました（前月から・今月の入会・退会・入会−退会も）','「目標への進捗」を「各道場 目標への進捗」に変え、「起点 → いま」と起点からの増減を大きく出すようにしました','「先週・今週の動き」の表の文字を大きくしました（入会の経路5列は灰色の背景）','「発表モード」を追加しました。ダッシュボードの「発表モード」を押すと、全道場→野沢→八王子→用賀→上野の順に1画面ずつ、目標への進捗・先週の動き・入会の経路・チラシのまとめ・その他報告が出ます（◀▶キーでも切り替え、「全画面」でテレビ向け）','入力のページを整理しました：道場は上で1回だけ選びます。体験申込・体験に来た・入会・退会・ポスティング・道場前チラシのボタンを押すと、どれも「日付 → 中身 → 人数・枚数 → メモ → 記録する」の同じ並びで入力欄が出ます。記録者はログインの名前を自動で使います','入力のページに「この道場の最近の記録」（体験・入会・退会・チラシをまとめて新しい順、ここで削除）と「② 今週の報告」（発表モードの「その他報告」に出る。120文字まで）を追加しました','月末の会員数（月次入力）からチラシ枚数の欄を外しました（ポスティングの記録から自動）。週ごとの集計・登録状況・地図などの見るだけの欄は「④ 見るだけ」にまとめて閉じています','登録状況の表に「起点（決定値）」の列を足しました。目標の起点はキックオフで決めた値（野沢203・八王子50・用賀61・上野28名）で、7月の欄は月次入力の実績です','スプレッドシート側（Apps Script）は 12/13 第9版に貼り替えてください（今週の報告を保存するために必要です。シート「app_週報告」が自動で作られます）']},
     {date:'2026-11-20', items:['ダッシュボードの「先週・今週の動き」の表を大きくし、入会の経路を「チラシ・紹介・web・SNS・家族兄弟」の5列に分けて、ほかの数字と同じ大きさで出すようにしました','入会の経路を、記録・月次入力・ダッシュボードの内訳・月別の推移など、すべての画面で「チラシ・紹介・web・SNS・家族兄弟」の5つにしました（SNS と web を分けました）','これまでの「SNS・web」の数字は「SNS」として数えます。web だった記録は、記録一覧で削除して経路「web」で入れ直してください','スプレッドシート側（Apps Script）は 11/20 第8版に貼り替えてください（web を保存するために必要です。年間入力シートの N列は SNS と web の合計のまま、AF列に web の人数が入ります）','使い方（書面・音声）を11/20版に更新しました。音声版は画面イメージの経路を5つに直しました（読み上げの内容は変わりません）','ダッシュボード：「先週・今週の動き」の表の色分けと上の見出し行をやめて1行の見出しにし、その下に「チラシのまとめ」（今月／先月・道場別）を出すようにしました','入力のページを1つにまとめました（タブ名「入退会・チラシ・月次入力」）。上から ① 体験・入会・退会 → ② チラシ（道場前・ポスティング）→ ③ 月末の会員数 → ④ 週ごとの集計（見るだけ）の順に並べ、道場主が上から順に入れられるようにしました。「チラシ配布報告」タブはこのページに入りました']},
     {date:'2026-11-16', items:['タスク一覧に「添付」の列を追加しました。添付したファイルの名前がタスクの行に出て、押すとそのまま開けます']},
@@ -1389,7 +1394,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   // ---------- tabs ----------
   document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected', String(x===b)));
-    ['dash','input','sched','tasks','mtg','tour','news','trend','rates'].concat(['portal','ads','help']).forEach(t => $('tab-'+t).hidden = (t!==b.dataset.tab));
+    ['dash','input','sched','tasks','mtg','tour','news','trend','rates'].concat(['portal','ads','help','todai']).forEach(t => $('tab-'+t).hidden = (t!==b.dataset.tab));
     if (window.helpUI) window.helpUI.place(b.dataset.tab);
     if (b.dataset.tab==='portal') portalUI.render();
     if (b.dataset.tab==='input'){ renderMoves(); renderFlyers(); inSyncDojo(); }
@@ -1399,6 +1404,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     if (b.dataset.tab==='tasks'){ renderTasks(); renderTaskLineCard(); }
     if (b.dataset.tab==='mtg') renderMeeting(false);
     if (b.dataset.tab==='tour') renderTour();
+    if (b.dataset.tab==='todai' && window.todaiUI) window.todaiUI.render(true);
     if (b.dataset.tab==='news') renderNews();
   }));
   function showTab(t){ document.querySelector(`nav.tabs button[data-tab="${t}"]`).click(); }
@@ -3715,5 +3721,150 @@ return { place };
 })();
 </script>
 
+<script>
+// =====================================================================
+//  都大会タブ（第5回 東京都大会 管理表を見るだけ。入力は管理表で）2026-12-16
+//  管理表（Googleスプレッドシート、リンクを知っている人は閲覧可）を gviz で読む
+// =====================================================================
+window.todaiUI = (function(){
+  const SHEET_ID = '11DEUQp8KCTvojppu1T5pvDa2kyswxlwvVA9zgQS9F5w';
+  const SHEET_URL = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/edit';
+  const FOLDER_URL = 'https://drive.google.com/drive/folders/1LGwUhcmiBlPlh6vclMsrv-0Q_cRSfSiF';
+  const MANUAL_URL = 'https://claude.ai/artifact/9AoZafKZtqrNDJxUhKbPUf';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const yen = n => (n<0?'−':'')+Math.abs(Math.round(n)).toLocaleString('ja-JP')+'円';
+  const man = n => (n<0?'−':'')+(Math.abs(n)/10000).toLocaleString('ja-JP',{maximumFractionDigits:1})+'万円';
+  let seq = 0, data = null, loading = null, owner = '';
+
+  function q(sheet, range){
+    return new Promise((resolve, reject) => {
+      const cb = '__todai_cb' + (++seq);
+      const s = document.createElement('script');
+      const t = setTimeout(() => { cleanup(); reject(new Error('timeout')); }, 15000);
+      function cleanup(){ clearTimeout(t); delete window[cb]; s.remove(); }
+      window[cb] = res => { cleanup();
+        if (!res || res.status === 'error') return reject(new Error((res && res.errors && res.errors[0] && res.errors[0].detailed_message) || 'error'));
+        resolve((res.table.rows || []).map(r => (r.c || []).map(c => c ? c.v : null))); };
+      s.onerror = () => { cleanup(); reject(new Error('load')); };
+      s.src = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=responseHandler:'+cb+'&headers=0&sheet='+encodeURIComponent(sheet)+'&range='+range+'&_='+Date.now();
+      document.head.appendChild(s);
+    });
+  }
+  function toDate(v){ if (v == null) return null; const m = /Date\((\d+),(\d+),(\d+)/.exec(String(v)); return m ? new Date(+m[1], +m[2], +m[3]) : null; }
+  const num = v => (typeof v === 'number' && isFinite(v)) ? v : null;
+  const fmtD = d => d ? (d.getMonth()+1)+'/'+d.getDate()+'('+'日月火水木金土'[d.getDay()]+')' : '';
+
+  async function load(){
+    const [rule, day, tasks, cost, quotes, judge, income] = await Promise.all([
+      q('ルール','B3:B7'), q('タスク','B3:B3'), q('タスク','A9:F200'),
+      q('予算','A23:H59'), q('予算','P23:P59'), q('予算','S23:S59'), q('予算','F15:F18')
+    ]);
+    const today = new Date(); today.setHours(0,0,0,0);
+    const T = tasks.filter(r => r[2]).map(r => ({ no:r[0], step:r[1]||'', title:r[2], owner:r[3]||'', due:toDate(r[4]), st:r[5]||'未着手' }));
+    const C = cost.map((r,i) => ({ cat:r[0]||'', item:r[1]||'', b4:num(r[3]), bud:num(r[4]), act:num(r[5]), mit:r[6]||'', owner:r[7]||'', n:num((quotes[i]||[])[0])||0, judge:(judge[i]||[])[0]||'' })).filter(c => c.item);
+    const inc = income.map(r => num(r[0])).filter(v => v != null);
+    const actCost = C.map(c => c.act).filter(v => v != null);
+    data = {
+      at: new Date(), today,
+      goal: num((rule[0]||[])[0]), min: num((rule[1]||[])[0]), budPL: num((rule[2]||[])[0]),
+      day: toDate((day[0]||[])[0]), T, C,
+      actInc: inc.length ? inc.reduce((a,b)=>a+b,0) : null,
+      actCost: actCost.length ? actCost.reduce((a,b)=>a+b,0) : null
+    };
+  }
+
+  function kpi(l, v, d, cls){ return `<div class="kpi"><div class="l">${l}</div><div class="v"${cls?` style="color:var(--${cls})"`:''}>${v}</div>${d?`<div class="d">${d}</div>`:''}</div>`; }
+
+  function draw(){
+    const host = $('todaiRoot'); if (!host) return;
+    if (!data){ host.innerHTML = '<div class="card">読み込み中…</div>'; return; }
+    const D = data, today = D.today;
+    const left = D.day ? Math.round((D.day - today)/86400000) : null;
+    const pl = D.budPL, plCls = pl == null ? '' : pl >= D.goal ? 'good' : pl >= D.min ? 'warn' : 'bad';
+    const open = D.T.filter(t => t.st !== '完了' && t.st !== '不要');
+    const over = open.filter(t => t.due && t.due < today);
+    const soon = open.filter(t => t.due && t.due >= today && (t.due - today)/86400000 <= 14);
+    const done = D.T.filter(t => t.st === '完了').length;
+    const needQ = D.C.filter(c => /^相見積が必要/.test(c.judge));
+    const overB = D.C.filter(c => /予算超過/.test(c.judge));
+    const okC = D.C.filter(c => c.judge === '発注OK');
+    const actPL = (D.actInc != null || D.actCost != null) ? (D.actInc||0) - (D.actCost||0) : null;
+
+    // 担当の候補
+    const owners = [...new Set(D.T.map(t=>t.owner).concat(D.C.map(c=>c.owner)).filter(Boolean))];
+    const ownerOpts = '<option value="">全員</option>' + owners.map(o => `<option${o===owner?' selected':''}>${esc(o)}</option>`).join('');
+    const byOwner = x => !owner || x.owner.split(/[、,・\s]+/).includes(owner) || x.owner === owner;
+
+    const list = over.concat(soon).filter(byOwner).sort((a,b) => a.due - b.due);
+    const taskRows = list.map(t => {
+      const late = t.due < today, d = Math.round((t.due - today)/86400000);
+      return `<tr><td style="white-space:nowrap;text-align:left">${fmtD(t.due)}<br><span class="pill ${late?'red':'yellow'}">${late?(-d)+'日過ぎ':d===0?'今日':'あと'+d+'日'}</span></td><td style="text-align:left;white-space:nowrap">${esc(t.step)}</td><td style="text-align:left">${esc(t.title)}</td><td>${esc(t.owner)||'<span class="pill gray">未定</span>'}</td><td><span class="pill ${t.st==='進行中'?'green':'gray'}">${esc(t.st)}</span></td></tr>`;
+    }).join('') || `<tr><td colspan="5" style="text-align:center;color:var(--muted)">${owner?esc(owner)+'さんの':''}期限切れ・2週間以内のタスクはありません</td></tr>`;
+
+    const costList = D.C.filter(c => c.judge && c.judge !== '発注OK' && c.judge !== '今回は無し').filter(byOwner)
+      .sort((a,b) => (b.bud||0) - (a.bud||0));
+    const costRows = costList.map(c => `<tr><td style="text-align:left">${esc(c.item)}<div class="note" style="font-size:11px;color:var(--muted)">${esc(c.cat)}</div></td><td>${c.bud!=null?yen(c.bud):''}</td><td>${c.n}社</td><td>${esc(c.owner)||'<span class="pill gray">未定</span>'}</td><td><span class="pill ${/予算超過/.test(c.judge)?'red':/^対象外/.test(c.judge)?'gray':'yellow'}">${esc(c.judge)}</span></td></tr>`).join('')
+      || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">発注前の確認が残っている費目はありません</td></tr>';
+
+    host.innerHTML = `
+      <div class="banner" style="background:var(--accent-soft);color:var(--ink)">第5回 東京都大会（2027）の管理表の要約です。<b>入力は管理表で</b>行い、ここは見るだけです（このタブを開くたびに最新を読み込みます。${D.at.getHours()}:${String(D.at.getMinutes()).padStart(2,'0')} 読み込み）。</div>
+      <div class="actions" style="margin-bottom:16px;flex-wrap:wrap;gap:8px">
+        <a class="primary" href="${SHEET_URL}#gid=0" target="_blank" rel="noopener" style="background:var(--accent);color:var(--accent-ink);border-radius:6px;padding:10px 16px;font-weight:700;text-decoration:none">管理表を開く</a>
+        <a class="tf-open" href="${SHEET_URL}#gid=1" target="_blank" rel="noopener" style="padding:9px 14px">予算</a>
+        <a class="tf-open" href="${SHEET_URL}#gid=2" target="_blank" rel="noopener" style="padding:9px 14px">ルール</a>
+        <a class="tf-open" href="${FOLDER_URL}" target="_blank" rel="noopener" style="padding:9px 14px">見積書フォルダ</a>
+        <a class="tf-open" href="${MANUAL_URL}" target="_blank" rel="noopener" style="padding:9px 14px">使い方マニュアル</a>
+        <button type="button" class="ghost" id="todaiReload">最新を読み込む</button>
+      </div>
+      <div class="kpis">
+        ${kpi('開催日', D.day ? fmtD(D.day) : '未定', D.day ? D.day.getFullYear()+'年・'+(left>=0?'あと'+left+'日':'終了') : '管理表のタスクタブで入力')}
+        ${kpi('目標利益 / 最低', D.goal!=null?man(D.goal):'―', D.min!=null?'最低 '+man(D.min)+'（これを下回る予算は組まない）':'')}
+        ${kpi('いまの予算の収支', pl!=null?man(pl):'―', pl==null?'':pl>=D.goal?'目標に届いています':pl>=D.min?'目標まで あと'+man(D.goal-pl):'最低ラインまで あと'+man(D.min-pl), plCls)}
+        ${kpi('実績の収支', actPL!=null?man(actPL):'まだ入力なし', actPL!=null?'収入 '+man(D.actInc||0)+' − 費用 '+man(D.actCost||0):'支払いが決まったら予算タブの実績欄へ', actPL==null?'':actPL>=D.min?'good':'bad')}
+      </div>
+      <div class="card">
+        <h2>タスク <span class="note">全${D.T.length}件。期限切れと、2週間以内に期限が来る未完了のタスク</span></h2>
+        <div class="kpis" style="margin-bottom:12px">
+          ${kpi('完了', done+' / '+D.T.length+'件', Math.round(done/Math.max(1,D.T.length)*100)+'%')}
+          ${kpi('期限切れ', over.length+'件', over.length?'早めに片付けるか、期限を相談':'なし', over.length?'bad':'good')}
+          ${kpi('2週間以内', soon.length+'件', '')}
+          ${kpi('担当が未定', open.filter(t=>!t.owner).length+'件', '管理表の「担当」で選ぶ')}
+        </div>
+        <div class="actions" style="margin-bottom:8px"><label>担当 <select id="todaiOwner">${ownerOpts}</select></label></div>
+        <div class="tw"><table><thead><tr><th style="text-align:left">期限</th><th style="text-align:left">工程</th><th style="text-align:left">タスク</th><th>担当</th><th>状態</th></tr></thead><tbody>${taskRows}</tbody></table></div>
+      </div>
+      <div class="card">
+        <h2>お金（相見積と発注） <span class="note">ルール：発注の前に必ず2社以上の相見積を取る。「発注OK」になるまで発注しない</span></h2>
+        <div class="kpis" style="margin-bottom:12px">
+          ${kpi('相見積が足りない', needQ.length+'費目', '見積を集める', needQ.length?'warn':'good')}
+          ${kpi('予算超過（要承認）', overB.length+'費目', '最安でも予算を超えている', overB.length?'bad':'good')}
+          ${kpi('発注OK', okC.length+'費目', '最安の業者に発注してよい', 'good')}
+        </div>
+        <details class="more"${owner?' open':''}><summary>発注前の確認が残っている費目（${costList.length}）<span class="note">予算の大きい順。担当で絞り込めます（上の「担当」）</span></summary>
+          <div class="tw" style="margin-top:8px"><table><thead><tr><th style="text-align:left">費目</th><th>第5回予算</th><th>見積</th><th>担当</th><th>判定</th></tr></thead><tbody>${costRows}</tbody></table></div>
+        </details>
+        <p class="note" style="font-size:12px;color:var(--muted);margin-top:10px">第5回予算は、理事会で決めるまで第4回の実績を仮に入れています。見積書は費目ごとのフォルダへ入れ、業者名と金額を予算タブに入れると判定が変わります。</p>
+      </div>`;
+    $('todaiReload').onclick = () => render(true);
+    $('todaiOwner').onchange = e => { owner = e.target.value; draw(); };
+  }
+
+  function fail(err){
+    const host = $('todaiRoot'); if (!host) return;
+    host.innerHTML = `<div class="card"><h2>都大会の管理表を読み込めませんでした</h2><p>通信が混んでいるか、管理表の共有設定が変わった可能性があります（${esc(err && err.message)}）。</p><div class="actions"><button type="button" class="primary" id="todaiRetry">もう一度読み込む</button><a class="tf-open" href="${SHEET_URL}" target="_blank" rel="noopener" style="padding:9px 14px">管理表を直接開く</a></div></div>`;
+    $('todaiRetry').onclick = () => render(true);
+  }
+
+  function render(force){
+    if (data && !force){ draw(); }
+    if (loading) return loading;
+    if (!data) draw();
+    loading = load().then(draw, fail).finally(() => { loading = null; });
+    return loading;
+  }
+  return { render };
+})();
+</script>
 </body>
 </html>
