@@ -365,6 +365,20 @@ nav.tabs button{padding-left:12px;padding-right:12px}
 .hj-self{min-height:48px;border-radius:8px;background:var(--good-soft);color:var(--good);font-weight:700;display:flex;flex-direction:column;justify-content:center;padding:6px 12px}
 .hj-sub{display:block;font-size:11px;font-weight:400;color:var(--muted)}
 .hj-mem input[type=text]{width:100%}
+.hj-mx th,.hj-mx td{vertical-align:middle}
+.hj-mx td.c{text-align:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;padding:8px 4px}
+.hj-mx td.c.z{color:var(--line);font-weight:400;font-size:16px}
+.hj-mx td.t,.hj-mx th.t{text-align:center;font-size:24px;font-weight:800;background:var(--accent-soft,rgba(43,58,103,.07))}
+.hj-mx th.t{font-size:13px}
+.hj-mx .hj-sub.w{color:var(--bad,#B3261E)}
+@media (max-width:560px){.hj-mx td.c{font-size:18px;padding:8px 2px}.hj-mx td.t{font-size:20px}.hj-mx th,.hj-mx td{padding-left:4px;padding-right:4px}.hj-mx th{font-size:11px}}
+.hj-mx tr.hj-p{cursor:pointer}
+.hj-mx tr.hj-p:hover td{background:var(--surface-2,rgba(0,0,0,.03))}
+.hj-mx tr.hj-p td:first-child b::after{content:" ▸";color:var(--muted);font-weight:400}
+.hj-mx tr.hj-p.open td:first-child b::after{content:" ▾"}
+.hj-mx tr.hj-d td{background:var(--surface-2,rgba(0,0,0,.03));font-size:13px;line-height:1.8}
+.hj-mx tfoot td{border-top:2px solid var(--ink);font-weight:700}
+.hj-mx th.c{text-align:center}
 .hj-linkbox{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
 .hj-linkbox input{flex:1 1 220px;font-size:12px}
 #tab-hojo td.num,#tab-hojo th.num{text-align:right}
@@ -724,16 +738,22 @@ nav.tabs button{padding-left:12px;padding-right:12px}
       <span class="msg" id="hjLockNote"></span>
     </div>
     <div class="card">
+      <h2>だれが・どの道場に・何回 <span class="note">「参加した」の回数（本人が押した分と道場主が付けた分）。名前を押すと日ごとの記録が出ます</span></h2>
+      <div class="actions" style="margin-bottom:10px">
+        <button type="button" class="ghost" id="hjMPrev" aria-label="前の月">◀</button>
+        <b id="hjMonthTitle" style="font-size:18px;min-width:120px;text-align:center"></b>
+        <button type="button" class="ghost" id="hjMNext" aria-label="次の月">▶</button>
+        <span class="msg" id="hjMonthSum"></span>
+      </div>
+      <div class="tw"><table id="hjMonth" class="hj-mx"></table></div>
+    </div>
+    <div class="card">
       <h2>今日の補佐を付ける <span class="note">稽古のあとに、来てくれた補佐を押して「記録する」。本人がスマホで押した人は緑で出ます。金額は扱いません</span></h2>
       <div id="hjMark" class="hj-wrap"></div>
     </div>
     <div class="card">
       <h2>各クラスに誰が入ったか <span class="note">シフト（補佐が前もって出したもの）と、実際に参加した人。休むと道場主に LINE が届きます</span></h2>
       <div class="tw"><table id="hjDay"></table></div>
-    </div>
-    <div class="card">
-      <h2><span id="hjMonthTitle"></span>の回数（人別） <span class="note">シフト＝前もって出した数、シフト外＝予定にないクラスに入った数</span></h2>
-      <div class="tw"><table id="hjMonth"></table></div>
     </div>
     <div class="card">
       <h2>補佐の名簿 <span class="note">「本人がスマホで押す」人には専用リンクを送ります（羅針盤のパスコードは要りません。本人の分しか見えません）。小さい子は「道場主が付ける」に</span></h2>
@@ -1043,7 +1063,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   const TAIKAI_REASONS = ['進学・受験','部活・他の習い事へ','引っ越し・転勤','時間が合わない（仕事・学校）','費用','本人の意欲低下・飽き','けが・体調','家庭の事情','指導・道場の雰囲気','その他・不明'];
   // 新機能のお知らせ（日付から7日間、ダッシュボード上部に表示。×で閉じると再表示しない）
   const RELEASE_NOTES = [
-    {date:'2026-12-23', items:['「補佐シフト」タブを追加しました（「稽古スケジュール」の右）。指導補佐が前もって出したシフトと、当日「参加した」かどうかを、クラスごとに見られます。金額は扱いません','指導補佐は、羅針盤ではなく自分専用のページ（専用リンク）でシフトを出し、当日「参加した」「休む」を押します。見えるのは本人の分だけです。「休む」を押すと、その道場の道場主と社長に LINE が届きます','小さい子など、自分で押せない補佐は、道場主が稽古のあとに「今日の補佐を付ける」で名前を押して記録します。本人が押した人は緑で出ます','補佐の名簿（名前・道場・押し方）は、このタブの一番下で登録します。専用リンクは「リンクを出す」→「LINEで送る」で本人に送れます','道場主（加藤・渡辺優作・渡辺和志の名前でログイン）は、自分の道場の分だけが出ます','スプレッドシート側（Apps Script）は 12/23 第10版に貼り替えてください（シート「app_補佐」「app_補佐シフト」が自動で作られ、名簿には野沢の補佐11人が最初から入ります）']},
+    {date:'2026-12-23', items:['「補佐シフト」タブのいちばん上に「だれが・どの道場に・何回」を置きました。補佐ごとに、その月に参加した回数を道場別（野沢・八王子・用賀・上野・大会と審査会）と合計で大きく表示し、名前を押すと日ごとの記録が出ます。◀▶で月を切り替えられます。', '「補佐シフト」タブを追加しました（「稽古スケジュール」の右）。指導補佐が前もって出したシフトと、当日「参加した」かどうかを、クラスごとに見られます。金額は扱いません','指導補佐は、羅針盤ではなく自分専用のページ（専用リンク）でシフトを出し、当日「参加した」「休む」を押します。見えるのは本人の分だけです。「休む」を押すと、その道場の道場主と社長に LINE が届きます','小さい子など、自分で押せない補佐は、道場主が稽古のあとに「今日の補佐を付ける」で名前を押して記録します。本人が押した人は緑で出ます','補佐の名簿（名前・道場・押し方）は、このタブの一番下で登録します。専用リンクは「リンクを出す」→「LINEで送る」で本人に送れます','道場主（加藤・渡辺優作・渡辺和志の名前でログイン）は、自分の道場の分だけが出ます','スプレッドシート側（Apps Script）は 12/23 第10版に貼り替えてください（シート「app_補佐」「app_補佐シフト」が自動で作られ、名簿には野沢の補佐11人が最初から入ります）']},
     {date:'2026-12-16', items:['「都大会」タブを追加しました（「大会」の右）。第5回 東京都大会（2027）の「まとめ」「タスク」「予算・見積・実績」「東京都提出用」を羅針盤の中で入力・確認できます。タスクの担当・状態、費目の予算・見積（3社まで）・実績、出場件数を入れると、目標利益（500万円・最低300万円）との差、相見積の判定がすぐ変わります。東京都向けの予算書・会計報告（A4・1枚）は、収入と支出を合わせてからスプレッドシートに書き出し、直してから PDF にできます。データは都大会の管理表（Googleスプレッドシート）に保存されます']},
     {date:'2026-12-13', items:['ダッシュボードの一番上に「今月のまとめ（全道場）」を置き、起点（2026年7月）から全道場で何人増えたかを大きく出すようにしました（前月から・今月の入会・退会・入会−退会も）','「目標への進捗」を「各道場 目標への進捗」に変え、「起点 → いま」と起点からの増減を大きく出すようにしました','「先週・今週の動き」の表の文字を大きくしました（入会の経路5列は灰色の背景）','「発表モード」を追加しました。ダッシュボードの「発表モード」を押すと、全道場→野沢→八王子→用賀→上野の順に1画面ずつ、目標への進捗・先週の動き・入会の経路・チラシのまとめ・その他報告が出ます（◀▶キーでも切り替え、「全画面」でテレビ向け）','入力のページを整理しました：道場は上で1回だけ選びます。体験申込・体験に来た・入会・退会・ポスティング・道場前チラシのボタンを押すと、どれも「日付 → 中身 → 人数・枚数 → メモ → 記録する」の同じ並びで入力欄が出ます。記録者はログインの名前を自動で使います','入力のページに「この道場の最近の記録」（体験・入会・退会・チラシをまとめて新しい順、ここで削除）と「② 今週の報告」（発表モードの「その他報告」に出る。120文字まで）を追加しました','月末の会員数（月次入力）からチラシ枚数の欄を外しました（ポスティングの記録から自動）。週ごとの集計・登録状況・地図などの見るだけの欄は「④ 見るだけ」にまとめて閉じています','登録状況の表に「起点（決定値）」の列を足しました。目標の起点はキックオフで決めた値（野沢203・八王子50・用賀61・上野28名）で、7月の欄は月次入力の実績です','スプレッドシート側（Apps Script）は 12/13 第9版に貼り替えてください（今週の報告を保存するために必要です。シート「app_週報告」が自動で作られます）']},
     {date:'2026-11-20', items:['ダッシュボードの「先週・今週の動き」の表を大きくし、入会の経路を「チラシ・紹介・web・SNS・家族兄弟」の5列に分けて、ほかの数字と同じ大きさで出すようにしました','入会の経路を、記録・月次入力・ダッシュボードの内訳・月別の推移など、すべての画面で「チラシ・紹介・web・SNS・家族兄弟」の5つにしました（SNS と web を分けました）','これまでの「SNS・web」の数字は「SNS」として数えます。web だった記録は、記録一覧で削除して経路「web」で入れ直してください','スプレッドシート側（Apps Script）は 11/20 第8版に貼り替えてください（web を保存するために必要です。年間入力シートの N列は SNS と web の合計のまま、AF列に web の人数が入ります）','使い方（書面・音声）を11/20版に更新しました。音声版は画面イメージの経路を5つに直しました（読み上げの内容は変わりません）','ダッシュボード：「先週・今週の動き」の表の色分けと上の見出し行をやめて1行の見出しにし、その下に「チラシのまとめ」（今月／先月・道場別）を出すようにしました','入力のページを1つにまとめました（タブ名「入退会・チラシ・月次入力」）。上から ① 体験・入会・退会 → ② チラシ（道場前・ポスティング）→ ③ 月末の会員数 → ④ 週ごとの集計（見るだけ）の順に並べ、道場主が上から順に入れられるようにしました。「チラシ配布報告」タブはこのページに入りました']},
@@ -2988,7 +3008,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   // 補佐は専用リンク（hojo/?k=合言葉）で自分の分だけ。ここでは道場主が名前を付け、師範・社長は全道場を見る
   const HJ_URL = 'https://tanaka254.github.io/tsukamoto-dojo-report/hojo.html?k=';
   const HJ_LEADERS = [['加藤','hachioji'],['優作','yoga'],['和志','ueno']];
-  let hjDojo = '', hjDate = '', hjShowLinks = {};
+  let hjDojo = '', hjDate = '', hjMonth = '', hjShowLinks = {};
   const hjToday = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
   // 道場主は自分の道場だけ（ログインの名前で判断。師範・社長・事務局・理事は全道場）
   function hjMyDojo(){ const n=String(userName||'').replace(/[\s　]/g,''); if (!n || /田中|塚本|師範|石川|齋藤|斉藤|平井|宮内/.test(n)) return ''; const h=HJ_LEADERS.find(([k])=>n.includes(k)); return h ? h[1] : ''; }
@@ -3048,12 +3068,28 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
       rows.filter(x=>x.extra && x.state==='参加').forEach(x=>st.push(chip('シフト外：'+x.name)));
       return `<tr><td><b>${esc(s.start?s.start+'〜'+s.end:'終日')}</b></td><td>${esc(s.cls)}</td><td>${esc(planned.map(x=>x.name).join('、'))||'—'}</td><td>${esc(att.map(x=>x.name).join('、'))||'—'}${att.length?`<div class="note">本人 ${nSelf}人・道場主 ${nLead}人</div>`:''}</td><td>${st.join('')||(rows.length?'':'<span class="msg">補佐なし</span>')}</td></tr>`;
     }).join('') + '</tbody>' : '';
-    // ③ 人別の回数（その月）
-    const ym = hjDate.slice(0,7), monthRows = (hojo.shifts||[]).filter(x=>x.date.slice(0,7)===ym && (lockDojo ? x.dojo===lockDojo : true));
-    const people = {}; monthRows.forEach(x=>{ const p = people[x.pid] = people[x.pid] || {name:x.name, dojo:(hjMember(x.pid).dojo||x.dojo), shift:0, att:0, off:0, extra:0, taikai:0}; if (!x.extra) p.shift++; if (x.state==='参加') p.att++; if (x.state==='休み') p.off++; if (x.extra && x.state==='参加') p.extra++; if (x.kind==='大会' && x.state==='参加') p.taikai++; });
-    const plist = Object.values(people).sort((a,b)=>b.att-a.att || a.name.localeCompare(b.name,'ja'));
-    $('hjMonthTitle').textContent = `${Number(ym.slice(5))}月`;
-    $('hjMonth').innerHTML = plist.length ? `<thead><tr><th style="width:24%">名前</th><th style="width:16%">道場</th><th style="width:12%" class="num">シフト</th><th style="width:12%" class="num">参加</th><th style="width:12%" class="num">休み</th><th style="width:12%" class="num">シフト外</th><th style="width:12%" class="num">大会の手伝い</th></tr></thead><tbody>` + plist.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc((DOJOS.find(d=>d.id===p.dojo)||{name:''}).name.replace('道場',''))}</td><td class="num">${p.shift}</td><td class="num">${p.att}</td><td class="num">${p.off}</td><td class="num">${p.extra}</td><td class="num">${p.taikai}</td></tr>`).join('') + '</tbody>' : '<tbody><tr><td class="msg">この月の記録はまだありません</td></tr></tbody>';
+    // ③ だれが・どの道場に・何回（その月の「参加」）
+    if (!hjMonth) hjMonth = hjDate.slice(0,7);
+    const ym = hjMonth, dcols = DOJOS.filter(d=>!lockDojo || d.id===lockDojo);
+    const monthRows = (hojo.shifts||[]).filter(x=>x.date.slice(0,7)===ym && (lockDojo ? x.dojo===lockDojo : true));
+    const people = {};
+    monthRows.forEach(x=>{ const p = people[x.pid] = people[x.pid] || {pid:x.pid, name:x.name, home:(hjMember(x.pid).dojo||''), by:{}, taikai:0, total:0, off:0, extra:0, list:[]};
+      if (x.state==='参加'){ if (x.kind==='大会') p.taikai++; else p.by[x.dojo]=(p.by[x.dojo]||0)+1; p.total++; if (x.extra) p.extra++; p.list.push(x); }
+      if (x.state==='休み') p.off++; });
+    const plist = Object.values(people).filter(p=>p.total||p.off).sort((a,b)=>b.total-a.total || a.name.localeCompare(b.name,'ja'));
+    const [yy,mm] = ym.split('-').map(Number);
+    $('hjMonthTitle').textContent = `${yy}年${mm}月`;
+    const colTot = {}; let taikaiTot = 0, allTot = 0; plist.forEach(p=>{ dcols.forEach(d=>colTot[d.id]=(colTot[d.id]||0)+(p.by[d.id]||0)); taikaiTot+=p.taikai; allTot+=p.total; });
+    $('hjMonthSum').textContent = plist.length ? `補佐 ${plist.filter(p=>p.total).length}人・延べ ${allTot}回` : '';
+    const dn = d => d.name.replace('道場','');
+    const cell = n => `<td class="c${n?'':' z'}">${n||'·'}</td>`;
+    const detail = p => p.list.slice().sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(x=>`${hjMd(x.date)} ${esc(x.kind==='大会'?'大会・審査会':(DOJOS.find(d=>d.id===x.dojo)||{name:''}).name.replace('道場','')+' '+x.start)} ${esc(x.cls)}${x.extra?'（シフト外）':''}`).join('<br>') || '参加の記録はありません';
+    const ncol = dcols.length + 3;
+    $('hjMonth').innerHTML = plist.length ? `<thead><tr><th style="width:22%">名前</th><th class="t">合計</th>${dcols.map(d=>`<th class="c">${esc(dn(d))}</th>`).join('')}<th class="c">大会<br>審査</th></tr></thead><tbody>` +
+      plist.map(p=>`<tr class="hj-p" data-pid="${esc(p.pid)}"><td><b>${esc(p.name)}</b>${p.home?`<span class="hj-sub">所属：${esc(dn(DOJOS.find(d=>d.id===p.home)||{name:''}))}</span>`:''}${p.off?`<span class="hj-sub w">休み ${p.off}回</span>`:''}${p.extra?`<span class="hj-sub">うちシフト外 ${p.extra}回</span>`:''}</td><td class="t">${p.total}</td>${dcols.map(d=>cell(p.by[d.id]||0)).join('')}${cell(p.taikai)}</tr><tr class="hj-d" data-for="${esc(p.pid)}" hidden><td colspan="${ncol}">${detail(p)}</td></tr>`).join('') +
+      `</tbody><tfoot><tr><td>合計</td><td class="t">${allTot}</td>${dcols.map(d=>`<td class="c">${colTot[d.id]||0}</td>`).join('')}<td class="c">${taikaiTot}</td></tr></tfoot>`
+      : `<tbody><tr><td class="msg">${mm}月の参加の記録はまだありません</td></tr></tbody>`;
+    $('hjMonth').querySelectorAll('tr.hj-p').forEach(tr=>tr.addEventListener('click', ()=>{ const d=$('hjMonth').querySelector(`tr.hj-d[data-for="${tr.dataset.pid}"]`); d.hidden=!d.hidden; tr.classList.toggle('open', !d.hidden); }));
     // ④ 補佐の名簿
     const ml = (hojo.members||[]).filter(m=>!lockDojo || m.dojo===lockDojo);
     const dojoOpts = v => DOJOS.filter(d=>!lockDojo || d.id===lockDojo).map(d=>`<option value="${d.id}"${d.id===v?' selected':''}>${d.name.replace('道場','')}</option>`).join('');
@@ -3086,6 +3122,9 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   $('hjPrev').addEventListener('click', ()=>{ const d=new Date(hjDate+'T12:00:00'); d.setDate(d.getDate()-1); hjDate=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; renderHojo(); });
   $('hjNext').addEventListener('click', ()=>{ const d=new Date(hjDate+'T12:00:00'); d.setDate(d.getDate()+1); hjDate=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; renderHojo(); });
   $('hjTodayBtn').addEventListener('click', ()=>{ hjDate = hjToday(); renderHojo(); });
+  const hjShiftMonth = k => { const [y,m]=(hjMonth||hjDate.slice(0,7)).split('-').map(Number); const d=new Date(y, m-1+k, 1); hjMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; renderHojo(); };
+  $('hjMPrev').addEventListener('click', ()=>hjShiftMonth(-1));
+  $('hjMNext').addEventListener('click', ()=>hjShiftMonth(1));
   $('scSave').addEventListener('click', async ()=>{
     const msg=$('scMsg'); msg.className='msg'; msg.textContent='保存中…'; $('scSave').disabled=true;
     try { await api.post('saveSchedule', {dojo: scDojo, data: sc()}); scDirty=false; msg.className='msg ok'; msg.textContent=`${DOJOS.find(d=>d.id===scDojo).name}のスケジュールを保存しました`; }
