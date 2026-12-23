@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>塚本道場 指導補佐のシフト</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1C2333">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F4F0;--card:#fff;--ink:#1C2333;--mute:#5B6270;--line:#E6E3DC;--red:#B3261E;--ok:#1E6B3A;--okbg:#E5F1E9;--warn:#8A4100;--warnbg:#FBEBD9;--navy:#1C2333}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{background:var(--navy);color:#fff;padding:16px 18px 14px}
+header small{color:#C9CED8;font-size:12px;letter-spacing:.06em}
+header .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+header h1{margin:2px 0 0;font-size:22px}
+header .date{color:#C9CED8;font-size:13px}
+main{max-width:560px;margin:0 auto;padding:14px 14px 96px;display:flex;flex-direction:column;gap:16px}
+h2{margin:0 0 8px;font-size:15px}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(28,35,51,.08)}
+.slot{display:flex;flex-direction:column;gap:10px}
+.slot .t{font-size:18px;font-weight:700}
+.slot .c{font-size:14px;color:var(--mute)}
+.btns{display:flex;gap:8px}
+.go{flex:1;height:52px;border:0;border-radius:10px;background:var(--red);color:#fff;font-size:17px;font-weight:700}
+.rest{width:104px;height:52px;border:1px solid #C9CED8;border-radius:10px;background:#fff;color:var(--ink);font-size:14px}
+.done{min-height:52px;border-radius:10px;background:var(--okbg);color:var(--ok);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;padding:6px 10px;text-align:center}
+.off{min-height:52px;border-radius:10px;background:var(--warnbg);color:var(--warn);display:flex;align-items:center;justify-content:center;font-weight:700;padding:6px 10px;text-align:center}
+.undo{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;padding:4px;align-self:flex-end}
+.dash{width:100%;min-height:48px;border:1px dashed #8A909C;border-radius:10px;background:transparent;color:var(--ink);font-size:14px}
+.list .it{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #EEEBE4;font-size:14px}
+.list .it:last-child{border-bottom:0}
+.list .it span:last-child{color:var(--mute);text-align:right}
+.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.w{background:var(--warnbg);color:var(--warn)}.chip.s{background:#EEF0F4;color:var(--ink)}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+.count{display:flex;justify-content:space-between;align-items:baseline}
+.count b{font-size:22px;font-weight:900}
+.note{font-size:12px;color:var(--mute);line-height:1.6}
+nav.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;height:64px;padding-bottom:env(safe-area-inset-bottom)}
+nav.bar button{background:none;border:0;color:var(--mute);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav.bar button[aria-current="true"]{color:var(--red);font-weight:700}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{height:40px;padding:0 14px;border-radius:99px;border:1px solid #C9CED8;background:#fff;color:var(--ink);font-size:13px}
+.pill[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.day{background:#fff;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(28,35,51,.08)}
+.day h3{margin:0;font-size:14px}
+.opt{min-height:48px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;font-size:14px;text-align:left}
+.opt[aria-pressed="true"]{border:2px solid var(--red);background:#FBEDEC}
+.opt .m{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap}
+.opt[aria-pressed="true"] .m{color:var(--red)}
+.opt[disabled]{opacity:.75;cursor:default}
+.foot{position:fixed;left:0;right:0;bottom:64px;background:#fff;border-top:1px solid var(--line);padding:10px 14px 12px}
+.foot .in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.foot .big{height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;font-size:16px;font-weight:700}
+.foot .big[disabled]{background:#C9CED8}
+.msg{font-size:13px;color:var(--mute)}.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
+dialog{border:0;border-radius:16px;padding:18px;width:min(92vw,420px)}
+dialog::backdrop{background:rgba(20,24,34,.45)}
+dialog h3{margin:0 0 8px;font-size:17px}
+dialog textarea{width:100%;min-height:72px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+dialog .row{display:flex;gap:8px;margin-top:12px}
+dialog .row button{flex:1;height:48px;border-radius:10px;font-size:15px}
+.gate{max-width:480px;margin:40px auto;padding:0 18px;text-align:center;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <small>塚本道場 指導補佐のシフト</small>
+  <div class="row"><h1 id="who">読み込み中…</h1><span class="date" id="today"></span></div>
+</header>
+
+<div id="gate" class="gate" hidden></div>
+
+<main id="vToday" hidden>
+  <section>
+    <h2>今日のシフト</h2>
+    <div id="todayList" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div style="margin-top:10px"><button type="button" class="dash" id="extraBtn">＋ シフトにないクラスに参加した</button></div>
+    <div id="extraBox" class="card" hidden style="margin-top:10px"></div>
+  </section>
+  <section id="ydSec" hidden>
+    <h2>きのうの押し忘れ</h2>
+    <div id="ydList" style="display:flex;flex-direction:column;gap:10px"></div>
+  </section>
+  <section>
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h2>これからのシフト</h2><button type="button" class="undo" style="color:var(--red);text-decoration:none;font-weight:700" id="toPlan">シフトを出す ›</button></div>
+    <div class="card list" id="nextList"></div>
+  </section>
+  <div class="card count"><span class="msg">今月 参加した回数</span><b id="cnt">0<span style="font-size:13px;font-weight:500"> 回</span></b></div>
+  <p class="note">見えるのはご自分のシフトと記録だけです。「休む」を押すと道場主にすぐ知らせが届きます。<br><span id="upd"></span></p>
+</main>
+
+<main id="vPlan" hidden style="padding-bottom:180px">
+  <p class="note" style="margin:0">入れるクラスを押してください（もう一度押すと取り消し）。出したあとでも、当日に「休む」や「シフトにないクラスに参加した」で変えられます。</p>
+  <div class="pills" id="dojoPills"></div>
+  <div id="planList" style="display:flex;flex-direction:column;gap:10px"></div>
+</main>
+<div class="foot" id="planFoot" hidden><div class="in"><span class="msg" id="planMsg">選んだクラス 0コマ</span><button type="button" class="big" id="planSave" disabled>このシフトで出す</button></div></div>
+
+<nav class="bar" id="bar" hidden>
+  <button type="button" data-v="today" aria-current="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>今日</button>
+  <button type="button" data-v="plan" aria-current="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>シフトを出す</button>
+</nav>
+
+<dialog id="dlg">
+  <h3 id="dlgTitle">休みますか？</h3>
+  <p class="note" id="dlgText" style="margin:0 0 8px"></p>
+  <label class="note" for="dlgMemo">道場主へのひとこと（なくても大丈夫）</label>
+  <textarea id="dlgMemo" maxlength="100" placeholder="例：学校行事のため"></textarea>
+  <div class="row"><button type="button" id="dlgNo" style="border:1px solid #C9CED8;background:#fff">やめる</button><button type="button" id="dlgYes" style="border:0;background:var(--red);color:#fff;font-weight:700">休む（道場主に知らせる）</button></div>
+</dialog>
+
+<script>
+{
+const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2upXDF4mnqGXVqjqUmj24NMUf7859FrEvrvdBOQds1PceP3w/exec";
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD = ['日','月','火','水','木','金','土'];
+const store = { get(k){ try{return localStorage.getItem(k)||'';}catch(e){return '';} }, set(k,v){ try{localStorage.setItem(k,v);}catch(e){} } };
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d, 12); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate()+n); return ymd(d); };
+const md = s => { const d = parse(s); return `${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`; };
+const schedDay = s => (parse(s).getDay()+6)%7;   // 稽古スケジュールの曜日：0=月 … 6=日
+
+// 専用リンク ?k=… の合言葉を覚えて、アドレスからは消す
+let token = '';
+{ const u = new URL(location.href); const k = u.searchParams.get('k'); if (k) { token = k.trim(); store.set('hojo_token', token); u.searchParams.delete('k'); history.replaceState(null, '', u.pathname + (u.search||'') + u.hash); } else token = store.get('hojo_token'); }
+
+let D = null, today = ymd(new Date()), view = 'today', planDojo = '', planSel = {}, busy = false;
+const dojoName = id => ((D && D.dojos || []).find(x=>x.id===id) || {name:''}).name;
+const slotLabel = x => (x.kind==='大会' ? (x.cls||'大会の手伝い') : `${dojoName(x.dojo).replace('道場','')}・${x.cls}`);
+const timeLabel = x => x.start ? `${x.start}〜${x.end}` : '終日';
+
+async function load(){
+  if (!token) { gate('このページは、道場主から届いた<b>ご自分専用のリンク</b>から開いてください。'); return; }
+  try {
+    const r = await fetch(`${API_URL}?hojo=${encodeURIComponent(token)}&t=${Date.now()}`, {redirect:'follow'});
+    const j = await r.json();
+    if (!j.ok) { gate(j.error==='unauthorized' ? 'このリンクは使えません。道場主に新しいリンクをもらってください。' : '読み込めませんでした。少し待ってから開き直してください。'); return; }
+    D = j.data; today = D.today || today; render();
+  } catch (e) { gate('読み込めませんでした。電波のよいところで開き直してください。'); }
+}
+async function post(action, data){
+  const r = await fetch(API_URL, {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({hojo: token, action, data})});
+  const j = await r.json(); if (!j.ok) throw j; D = j.data; today = D.today || today; return j.data;
+}
+function gate(html){ $('who').textContent = '指導補佐のシフト'; $('gate').innerHTML = html; $('gate').hidden = false; ['vToday','vPlan','bar','planFoot'].forEach(id=>$(id).hidden=true); }
+
+function render(){
+  $('who').textContent = `${D.me.name}さん`;
+  $('today').textContent = md(today).replace(/^(\d+)\//,'$1月').replace(/（/, '日（');
+  $('bar').hidden = false;
+  $('vToday').hidden = view!=='today'; $('vPlan').hidden = view!=='plan'; $('planFoot').hidden = view!=='plan';
+  document.querySelectorAll('nav.bar button').forEach(b=>b.setAttribute('aria-current', String(b.dataset.v===view)));
+  if (view==='today') renderToday(); else renderPlan();
+}
+
+function card(x){
+  const head = `<div><div class="t">${esc(timeLabel(x))}</div><div class="c">${esc(slotLabel(x))}${x.extra?'（シフト外）':''}</div></div>`;
+  let body;
+  if (x.state==='参加') body = `<div class="done"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>参加しました${x.at?'（'+esc(x.at.slice(11,16))+'）':''}${/道場主/.test(x.by)?'<br><span style="font-size:12px;font-weight:500">'+esc(x.by)+'が付けました</span>':''}</div>${/本人/.test(x.by)?`<button type="button" class="undo" data-undo-att="${esc(x.id)}">取り消す</button>`:''}`;
+  else if (x.state==='休み') body = `<div class="off">お休みを道場主に知らせました</div>${x.date>=today?`<button type="button" class="undo" data-undo-off="${esc(x.id)}">休みを取り消す</button>`:''}`;
+  else body = `<div class="btns"><button type="button" class="go" data-att="${esc(x.id)}">参加した</button>${x.date>=today?`<button type="button" class="rest" data-off="${esc(x.id)}">休む</button>`:''}</div>`;
+  return `<div class="card slot">${head}${body}</div>`;
+}
+const byTime = (a,b) => (a.date<b.date?-1:a.date>b.date?1:0) || String(a.start||'99').localeCompare(String(b.start||'99'));
+
+function renderToday(){
+  const mine = (D.shifts||[]).filter(x=>x.state!=='取消').sort(byTime);
+  const t = mine.filter(x=>x.date===today);
+  $('todayList').innerHTML = t.length ? t.map(card).join('') : '<div class="card empty">今日のシフトはありません。入ったときは下の「＋」から押してください。</div>';
+  const y = mine.filter(x=>x.date===addDays(today,-1) && x.state==='シフト');
+  $('ydSec').hidden = !y.length; $('ydList').innerHTML = y.map(card).join('');
+  const nx = mine.filter(x=>x.date>today).slice(0, 12);
+  $('nextList').innerHTML = nx.length ? nx.map(x=>`<div class="it"><span>${esc(md(x.date))} ${esc(timeLabel(x))}</span><span>${esc(slotLabel(x))} ${x.state==='休み'?'<span class="chip w">休み</span>':''}</span></div>`).join('') : '<div class="empty">まだありません。「シフトを出す」から出してください。</div>';
+  const ym = today.slice(0,7);
+  $('cnt').firstChild.nodeValue = String(mine.filter(x=>x.date.slice(0,7)===ym && x.state==='参加').length);
+  $('upd').textContent = `最終読み込み ${new Date().toTimeString().slice(0,5)}`;
+}
+
+function extraOptions(){
+  const wd = schedDay(today);
+  const cls = (D.classes||[]).filter(c=>c.day===wd).sort((a,b)=>(a.dojo===D.me.dojo?0:1)-(b.dojo===D.me.dojo?0:1) || a.start.localeCompare(b.start));
+  const taken = new Set((D.shifts||[]).filter(x=>x.date===today && x.state==='参加').map(x=>`${x.dojo}|${x.start}|${x.cls}`));
+  const ev = (D.events||[]).filter(e=>e.date===today);
+  const rows = cls.filter(c=>!taken.has(`${c.dojo}|${c.start}|${c.cls}`)).map(c=>`<button type="button" class="opt" data-ex='${esc(JSON.stringify({dojo:c.dojo,start:c.start,end:c.end,cls:c.cls,kind:'クラス'}))}'><span><b>${esc(c.start)}〜${esc(c.end)}</b>　${esc(dojoName(c.dojo).replace('道場',''))}・${esc(c.cls)}</span><span class="m">参加した</span></button>`)
+    .concat(ev.map(e=>`<button type="button" class="opt" data-ex='${esc(JSON.stringify({dojo:'',start:'',end:'',cls:e.title,kind:'大会'}))}'><span><b>終日</b>　${esc(e.title)}</span><span class="m">参加した</span></button>`));
+  $('extraBox').innerHTML = `<h2>今日のクラスから選ぶ</h2><div style="display:flex;flex-direction:column;gap:8px">${rows.join('') || '<div class="empty">今日のクラスが見つかりません（稽古スケジュールに今日のコマがありません）。道場主に付けてもらってください。</div>'}</div>`;
+}
+
+function renderPlan(){
+  if (!planDojo) planDojo = D.me.dojo || 'all';
+  const dojosWithCls = (D.dojos||[]).filter(d=>(D.classes||[]).some(c=>c.dojo===d.id));
+  $('dojoPills').innerHTML = [{id:'all',name:'全道場'}].concat(dojosWithCls).map(d=>`<button type="button" class="pill" data-dj="${d.id}" aria-pressed="${planDojo===d.id}">${esc(d.id==='all'?d.name:d.name.replace('道場',''))}</button>`).join('');
+  const mine = (D.shifts||[]);
+  const existing = {}; mine.forEach(x=>{ existing[`${x.date}|${x.dojo}|${x.start}|${x.cls}`] = x; });
+  let html = '';
+  for (let i=0; i<35; i++){
+    const date = addDays(today, i), wd = schedDay(date);
+    const cls = (D.classes||[]).filter(c=>c.day===wd && (planDojo==='all' || c.dojo===planDojo));
+    const ev = (D.events||[]).filter(e=>e.date===date);
+    if (!cls.length && !ev.length) continue;
+    const opts = cls.map(c=>({date, dojo:c.dojo, start:c.start, end:c.end, cls:c.cls, kind:'クラス'})).concat(ev.map(e=>({date, dojo:'', start:'', end:'', cls:e.title, kind:'大会'})));
+    html += `<div class="day"><h3>${esc(md(date))}${i===0?' 今日':''}</h3>` + opts.map(o=>{
+      const k = `${o.date}|${o.dojo}|${o.start}|${o.cls}`, ex = existing[k];
+      const sel = k in planSel ? planSel[k].on : !!(ex && ex.state==='シフト');
+      const fixed = ex && ex.state!=='シフト';
+      const mark = fixed ? (ex.state==='参加'?'参加済み':ex.state) : sel ? '入れる' : '—';
+      return `<button type="button" class="opt" data-k="${esc(k)}" data-o='${esc(JSON.stringify(o))}' aria-pressed="${sel||fixed}"${fixed?' disabled':''}><span><b>${esc(o.start?o.start+'〜'+o.end:'終日')}</b>　${esc(o.kind==='大会'?o.cls:(planDojo==='all'?dojoName(o.dojo).replace('道場','')+'・':'')+o.cls)}</span><span class="m">${esc(mark)}</span></button>`;
+    }).join('') + '</div>';
+  }
+  $('planList').innerHTML = html || '<div class="card empty">この道場の稽古スケジュールが、まだ羅針盤に登録されていません。道場主に伝えてください。</div>';
+  updatePlanFoot();
+}
+function planDiff(){
+  const add=[], remove=[];
+  const ex = {}; (D.shifts||[]).forEach(x=>{ ex[`${x.date}|${x.dojo}|${x.start}|${x.cls}`] = x; });
+  Object.entries(planSel).forEach(([k,v])=>{ const e = ex[k]; if (v.on && !e) add.push(v.o); if (!v.on && e && e.state==='シフト') remove.push(e.id); });
+  return {add, remove};
+}
+function updatePlanFoot(){
+  const {add, remove} = planDiff();
+  const total = (D.shifts||[]).filter(x=>x.date>=today && x.state==='シフト').length + add.length - remove.length;
+  $('planMsg').className = 'msg'; $('planMsg').textContent = `これからのシフト ${total}コマ` + (add.length||remove.length ? `（追加 ${add.length}・取り消し ${remove.length}）` : '');
+  $('planSave').disabled = !(add.length || remove.length) || busy;
+}
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button'); if (!t || busy) return;
+  if (t.dataset.v){ view = t.dataset.v; planSel = {}; render(); window.scrollTo(0,0); return; }
+  if (t.id==='toPlan'){ view='plan'; render(); window.scrollTo(0,0); return; }
+  if (t.id==='extraBtn'){ const b=$('extraBox'); b.hidden=!b.hidden; if(!b.hidden) extraOptions(); return; }
+  if (t.dataset.dj){ planDojo = t.dataset.dj; renderPlan(); return; }
+  if (t.dataset.k){ const o = JSON.parse(t.dataset.o); const pressed = t.getAttribute('aria-pressed')==='true'; planSel[t.dataset.k] = {on: !pressed, o}; t.setAttribute('aria-pressed', String(!pressed)); t.querySelector('.m').textContent = !pressed ? '入れる' : '—'; updatePlanFoot(); return; }
+  if (t.id==='planSave'){ const d = planDiff(); await run(t, ()=>post('hojoShift', d), 'シフトを出しました'); planSel = {}; if (view==='plan') renderPlan(); return; }
+  if (t.dataset.att){ await run(t, ()=>post('hojoAttend', {id: t.dataset.att})); return; }
+  if (t.dataset.undoAtt){ await run(t, ()=>post('hojoAttend', {id: t.dataset.undoAtt, undo:true})); return; }
+  if (t.dataset.undoOff){ await run(t, ()=>post('hojoAbsent', {id: t.dataset.undoOff, undo:true})); return; }
+  if (t.dataset.ex){ const s = JSON.parse(t.dataset.ex); s.date = today; await run(t, ()=>post('hojoAttend', {slot: s})); $('extraBox').hidden = true; return; }
+  if (t.dataset.off){ const x = (D.shifts||[]).find(s=>s.id===t.dataset.off); if (!x) return; $('dlgText').textContent = `${md(x.date)} ${timeLabel(x)} ${slotLabel(x)}`; $('dlgMemo').value=''; $('dlg').dataset.id = x.id; $('dlg').showModal(); return; }
+  if (t.id==='dlgNo'){ $('dlg').close(); return; }
+  if (t.id==='dlgYes'){ const id = $('dlg').dataset.id, memo = $('dlgMemo').value.trim(); $('dlg').close(); await run(t, ()=>post('hojoAbsent', {id, memo})); return; }
+});
+async function run(btn, fn, okText){
+  busy = true; const old = btn.textContent; btn.disabled = true; btn.textContent = '送っています…';
+  try { await fn(); busy = false; render(); if (okText && view==='plan') { $('planMsg').className='msg ok'; $('planMsg').textContent = okText; } }
+  catch (err) { busy = false; btn.disabled = false; btn.textContent = old; alertBox(err && err.error==='unauthorized' ? 'このリンクは使えなくなりました。道場主に新しいリンクをもらってください。' : (err && err.message) || '送れませんでした。電波のよいところでもう一度押してください。'); }
+}
+function alertBox(text){ const p = document.createElement('div'); p.className='card'; p.style.cssText='position:fixed;left:14px;right:14px;top:14px;z-index:9;border:2px solid var(--red);color:var(--red);font-weight:700'; p.textContent=text; document.body.appendChild(p); setTimeout(()=>p.remove(), 5000); }
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden && D && !busy && view==='today') load(); });
+load();
+}
+</script>
+</body>
+</html>
