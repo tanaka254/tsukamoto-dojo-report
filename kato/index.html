@@ -110,6 +110,19 @@ textarea{width:100%;min-height:70px;resize:vertical}
 .docs a b{font-weight:700;font-size:14px}
 .docs a span{font-size:12px;color:var(--muted);display:block}
 .docs a .ic{flex:none;font-size:18px}
+.rep{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.rep button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 2px;font-size:13px;min-height:44px;cursor:pointer;white-space:nowrap}
+.rep button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rep button.k-done{border-color:var(--good);color:var(--good);font-weight:700}
+.rep button.k-trouble{border-color:var(--warn);color:var(--warn)}
+.repbox{margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;display:grid;gap:8px}
+.repbox textarea{min-height:60px}
+.lastrep{font-size:12px;color:var(--muted);margin-top:6px}
+.lastrep b{color:var(--ink)}
+.today{border-radius:12px;padding:10px 14px;margin-bottom:12px;border:1px solid var(--line);background:var(--surface);display:flex;gap:10px;align-items:center;font-size:14px}
+.today.none{border-color:var(--warn);background:var(--warn-soft)}
+.today.ok{border-color:var(--good);background:var(--good-soft)}
+.today b{font-size:15px}
 /* ログイン */
 #lock{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
 #lock[hidden]{display:none}
@@ -147,6 +160,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
 
 <main>
   <div class="status"><span class="dot" id="dot"></span><span id="statusText">読み込み中…</span></div>
+  <div id="todayBox"></div>
   <section id="alertBox" aria-live="polite"></section>
   <div class="kpis" id="kpis"></div>
   <div class="tabs" id="tabs" role="group" aria-label="表示するタスク"></div>
@@ -167,6 +181,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
   <p class="note">
     このページは羅針盤の「タスク」と同じデータ（石川事務局長の会議ToDoシート）を表示しています。羅針盤で担当に「加藤伊織指導員」を入れたタスクは、ここに自動で出ます。ここで変えた内容も羅針盤に反映されます。<br>
     「ここだけ」の印が付いたタスクは、羅針盤と週の会議には出ません（社長・師範・加藤さんだけが見られます）。「羅針盤に移す」で、あとから羅針盤に出すこともできます。<br>
+    「やった・進んだ・終わった・困っている」を押すと、報告が残り、社長のLINE（塚本道場 羅針盤）に届きます。「終わった」はタスクも完了にします。夜8時になってもその日の報告がないと、加藤さんのLINEにお知らせが届きます。<br>
     開いている間は1分ごとに最新に更新します。期限を過ぎた未完了のタスクは、いちばん上に赤で出ます（3日以内は黄色）。<br>
     スマホのホーム画面に置くとき：iPhone は Safari の共有ボタン →「ホーム画面に追加」、Android は Chrome のメニュー →「ホーム画面に追加」。
   </p>
@@ -218,6 +233,9 @@ textarea{width:100%;min-height:70px;resize:vertical}
 
   // ---- 読み込み ----
   let personalError = '';
+  let reports = [];      // 報告（個人タスクのApps Script『app_個人タスク_報告』）
+  let repOpen = null;    // {id, kind} 一言を書いている報告
+  const REP_KINDS = [['やった','✅ やった',''],['進んだ','▶ 進んだ',''],['終わった','🎉 終わった','k-done'],['困っている','⚠ 困っている','k-trouble']];
   function applyTasks(list, err, plist){
     allTasks = list; tasksError = err||'';
     tasks = allTasks.filter(mine).concat((plist||[]).map(t=>({...t, _local:true})));
@@ -228,6 +246,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
     if (!passcode) return lock('');
     try {
       const [d, pd] = await Promise.all([ api.get(), PERSONAL_API_URL ? api.pget().catch(e=>({_err:e})) : Promise.resolve(null) ]);
+      if (pd && Array.isArray(pd.reports)) reports = pd.reports;
       personalError = pd && pd._err ? ((pd._err && (pd._err.error||pd._err.message)) || '読み込めませんでした') : '';
       applyTasks(Array.isArray(d.tasks)?d.tasks:[], d.tasksError, pd && Array.isArray(pd.tasks) ? pd.tasks : (pd && pd._err ? tasks.filter(t=>t._local) : []));
       store.set(CACHE_KEY, JSON.stringify({at:Date.now(), tasks}));
@@ -243,7 +262,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
   function showCache(){
     try { const c=JSON.parse(store.get(CACHE_KEY)||'null'); if (!c || !Array.isArray(c.tasks)) return; tasks=c.tasks; setStatus(`前回（${hm(new Date(c.at))}）の内容を表示中・最新を読み込み中…`); render(); } catch(e){}
   }
-  const editing = () => adding || openId!==null || busy>0;
+  const editing = () => adding || openId!==null || repOpen!==null || busy>0;
 
   // ---- 表示 ----
   function render(){
@@ -251,6 +270,12 @@ textarea{width:100%;min-height:70px;resize:vertical}
     const ym = (()=>{ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; })();
     const doneMonth = tasks.filter(t=>isDone(t) && toDateInput(t.lastUpdate).startsWith(ym));
     const byDue = (a,b)=>{ const x=parseDate(a.due), y=parseDate(b.due); return (x?x.getTime():Infinity)-(y?y.getTime():Infinity) || String(a.id).localeCompare(String(b.id)); };
+
+    // 今日の報告（本人の報告があるか）
+    { const td = toDateInput(new Date().toLocaleDateString('ja-JP')); const mineToday = reports.filter(r=>r.by==='加藤伊織' && toDateInput(r.at)===td);
+      $('todayBox').innerHTML = PERSONAL_API_URL ? (mineToday.length
+        ? `<div class="today ok"><b>✓ 今日の報告 ${mineToday.length}件</b><span class="msg">報告はLINEで社長に届きます</span></div>`
+        : `<div class="today none"><b>今日の報告はまだです</b><span class="msg">タスクの「やった・進んだ・終わった・困っている」を押すだけでOK</span></div>`) : ''; }
 
     // アラート（ホーム画面のいちばん上）
     const item = (t, cls) => `<li data-go="${esc(t.id)}"><span class="d">${esc(dueLabel(t))}</span><span class="t">${esc(t.task)}</span></li>`;
@@ -311,9 +336,36 @@ textarea{width:100%;min-height:70px;resize:vertical}
         ${t._local && !isDone(t) ? `<button type="button" class="btn" data-move="${esc(t.id)}" title="会議ToDoシートに移し、羅針盤と週の会議にも出します">羅針盤に移す</button>` : ''}
         <span class="msg" id="m_${esc(t.id)}"></span>
       </div>
+      ${repHtml(t)}
       ${isOpen ? editHtml(t) : ''}
       <div class="msg" style="margin-top:6px">${t._local?`ここだけ（作成 ${esc(t.createdBy)}）`:esc(t.id)}　最終更新 ${esc(t.lastUpdate)||'—'}${t.owner && t.owner.replace(/[\s　]/g,'')!==PERSON.name ? `　担当 ${esc(t.owner)}` : ''}</div>
     </article>`;
+  }
+  function repHtml(t){
+    if (!PERSONAL_API_URL) return '';
+    const mineR = reports.filter(r=>r.taskId===t.id).sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+    const last = mineR[0];
+    const lastHtml = last ? `<div class="lastrep">最後の報告：<b>${esc(last.kind)}</b> ${esc(String(last.at).slice(5))}（${esc(last.by)}）${last.note?`「${esc(last.note)}」`:''}${mineR.length>1?`　ほか${mineR.length-1}件`:''}</div>` : '';
+    if (isDone(t)) return lastHtml;
+    const open = repOpen && repOpen.id===t.id;
+    const btns = `<div class="rep" role="group" aria-label="報告">${REP_KINDS.map(([k,l,c])=>`<button type="button" class="${c}" data-rep="${esc(k)}" data-rid="${esc(t.id)}" aria-pressed="${open && repOpen.kind===k}">${l}</button>`).join('')}</div>`;
+    const box = open ? `<div class="repbox"><label class="msg" for="rn2_${esc(t.id)}">「${esc(repOpen.kind)}」の一言（なくてもOK）${repOpen.kind==='終わった'?'　※送るとタスクも「完了」になります':''}</label>
+      <textarea id="rn2_${esc(t.id)}" placeholder="${repOpen.kind==='困っている'?'何に困っているか':'やったこと・結果など'}"></textarea>
+      <div class="crow" style="margin-top:0"><button type="button" class="btn primary" data-repsend="${esc(t.id)}">送る</button><button type="button" class="btn" data-repcancel="1">やめる</button><span class="msg" id="rm_${esc(t.id)}"></span></div></div>` : '';
+    return btns + box + lastHtml;
+  }
+  async function sendReport(t){
+    const kind = repOpen.kind, note = ($('rn2_'+t.id)||{}).value ? $('rn2_'+t.id).value.trim() : '';
+    const m = $('rm_'+t.id); busy++; m.className='msg'; m.textContent='送っています…';
+    try {
+      const r = await api.ppost('report', {person:PERSON_KEY, taskId:t.id, task:t.task, kind, note});
+      if (r && r.report) reports.push(r.report);
+      busy--; repOpen=null;
+      if (kind==='終わった' && !isDone(t)) { render(); const mm=$('m_'+t.id); return send(t, {status:'完了', progress:'100%'}, mm||document.createElement('span')); }
+      if (kind==='進んだ' && (!t.status || t.status==='未着手')) { render(); const mm=$('m_'+t.id); return send(t, {status:'進行中'}, mm||document.createElement('span')); }
+      render();
+      const mm=$('m_'+t.id); if (mm){ mm.className='msg ok'; mm.textContent = r && r.line ? '報告しました（LINEで届けました）' : '報告しました'; }
+    } catch(err){ busy--; m.className='msg err'; m.textContent=errText(err); }
   }
   function editHtml(t){
     const canDue = true; // 2026-12-23 社長の指示：加藤さんも期限を変えられる
@@ -343,6 +395,9 @@ textarea{width:100%;min-height:70px;resize:vertical}
       send(t, {deleted:'1'}, $('em_'+t.id), true);
     }));
     $('list').querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click', ()=>{ openId=null; render(); }));
+    $('list').querySelectorAll('[data-rep]').forEach(b=>b.addEventListener('click', ()=>{ const id=b.dataset.rid, k=b.dataset.rep; repOpen = (repOpen && repOpen.id===id && repOpen.kind===k) ? null : {id, kind:k}; render(); const ta=$('rn2_'+id); if (ta) ta.focus(); }));
+    $('list').querySelectorAll('[data-repcancel]').forEach(b=>b.addEventListener('click', ()=>{ repOpen=null; render(); }));
+    $('list').querySelectorAll('[data-repsend]').forEach(b=>b.addEventListener('click', ()=>{ const t=tasks.find(x=>x.id===b.dataset.repsend); if (t && repOpen) { b.disabled=true; sendReport(t); } }));
     $('list').querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click', ()=>{
       const id=b.dataset.save, t=tasks.find(x=>x.id===id); if (!t) return;
       const v = { progress:$('pg_'+id).value, nextAction:$('na_'+id).value.trim(), reportNote:$('rn_'+id).value.trim(), blocker:$('bl_'+id).value.trim() };
