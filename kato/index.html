@@ -103,6 +103,13 @@ textarea{width:100%;min-height:70px;resize:vertical}
 .form input,.form select{width:100%}
 .empty{text-align:center;color:var(--muted);padding:30px 10px;background:var(--surface);border:1px dashed var(--line);border-radius:12px}
 .note{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.7}
+.docs{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.docs h2{font-size:14px;margin:0 0 8px}
+.docs ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.docs a{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);min-height:44px}
+.docs a b{font-weight:700;font-size:14px}
+.docs a span{font-size:12px;color:var(--muted);display:block}
+.docs a .ic{flex:none;font-size:18px}
 /* ログイン */
 #lock{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
 #lock[hidden]{display:none}
@@ -145,6 +152,16 @@ textarea{width:100%;min-height:70px;resize:vertical}
   <div class="tabs" id="tabs" role="group" aria-label="表示するタスク"></div>
   <div id="addBox" hidden></div>
   <div id="list"></div>
+  <section class="docs" aria-labelledby="docsH">
+    <h2 id="docsH">資料</h2>
+    <ul>
+      <li><a href="https://docs.google.com/spreadsheets/d/1k3Fx-YAZ7-zy9v5ZujokF3ZQ5uu0jXcdSWNTD5fqTKE/edit" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📋</span><div><b>アポ取り表</b><span>小学校・幼稚園・習い事 27件。電話や訪問をしたら「経過記録」に1行書く</span></div></a></li>
+      <li><a href="https://drive.google.com/file/d/11-gmnHBrbOEfl1f5S82lCIjexORisLWf/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📘</span><div><b>幼稚園営業マニュアル</b><span>電話の台本・訪問の順番・演舞会の段取り（PDF）</span></div></a></li>
+      <li><a href="https://drive.google.com/file/d/1bBHHbKUPWmFSxrG_0wYu3izRE5nDqiyw/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🖼</span><div><b>バンビクラスのポスター</b><span>B2・飲食店に貼る用（PDF）</span></div></a></li>
+      <li><a href="https://drive.google.com/file/d/1VagwLNfo29XOu74S-OA68sHRNGTozAyv/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🏅</span><div><b>体験修了証</b><span>体験会の参加賞・B5横で印刷（PDF）</span></div></a></li>
+      <li><a href="https://tanaka254.github.io/hachioji-dojo/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><div><b>八王子道場ホームページ</b><span>体験会の日程とLINE申込</span></div></a></li>
+    </ul>
+  </section>
   <p class="note">
     このページは羅針盤の「タスク」と同じデータ（石川事務局長の会議ToDoシート）を表示しています。羅針盤で担当に「加藤伊織指導員」を入れたタスクは、ここに自動で出ます。ここで変えた内容も羅針盤に反映されます。<br>
     「ここだけ」の印が付いたタスクは、羅針盤と週の会議には出ません（社長・師範・加藤さんだけが見られます）。「羅針盤に移す」で、あとから羅針盤に出すこともできます。<br>
@@ -295,7 +312,7 @@ textarea{width:100%;min-height:70px;resize:vertical}
     </article>`;
   }
   function editHtml(t){
-    const canDue = viewer!=='加藤伊織'; // 期限を動かすのは師範・田中だけ
+    const canDue = true; // 2026-12-23 社長の指示：加藤さんも期限を変えられる
     return `<div class="form">
       <div class="two">
         <div><label for="pg_${esc(t.id)}">進み具合</label><select id="pg_${esc(t.id)}">${opts(PROG, t.progress||'0%')}</select></div>
