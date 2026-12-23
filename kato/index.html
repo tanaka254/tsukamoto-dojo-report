@@ -191,6 +191,8 @@ textarea{width:100%;min-height:70px;resize:vertical}
 
   let passcode = store.get('tsukamoto_passcode');
   let viewer = store.get('kato_viewer');
+  // 共有リンク用：?who=iori / ?who=shihan / ?who=tanaka で見る人を決める（2026-12-23）
+  { const w = new URLSearchParams(location.search).get('who'); const map = {iori:'加藤伊織', kato:'加藤伊織', shihan:'塚本師範', tanaka:'田中'}; if (map[w] && map[w]!==viewer){ viewer = map[w]; store.set('kato_viewer', viewer); } }
   let allTasks = [], tasks = [], tasksError = '';
   let view = 'open', openId = null, adding = false, busy = 0;
 
