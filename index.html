@@ -364,6 +364,32 @@ nav.tabs button{padding-left:12px;padding-right:12px}
 .hj-tg[aria-pressed="true"] .hj-box{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--surface)}
 .hj-self{min-height:48px;border-radius:8px;background:var(--good-soft);color:var(--good);font-weight:700;display:flex;flex-direction:column;justify-content:center;padding:6px 12px}
 .hj-sub{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+#tab-shinsa{--ss-sun:#1F2A4D;--ss-week:#C2410C;--ss-sun-soft:#E3E6F1;--ss-week-soft:#FBE7DA;--ss-week-ink:#9A3412}
+@media (prefers-color-scheme: dark){#tab-shinsa{--ss-sun:#8C9AD8;--ss-week:#F0955E;--ss-sun-soft:#2A2F47;--ss-week-soft:#3E2A1E;--ss-week-ink:#F5B48A}}
+.ss-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.ss-m{border:1px solid var(--line);border-radius:8px;padding:10px;min-height:76px;display:flex;flex-direction:column;gap:6px;background:var(--surface)}
+.ss-m .mh{font-size:14px;font-weight:700}.ss-m.empty .mh{color:var(--muted)}
+.ss-chip{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:6px 8px;font-size:14px;font-weight:700;cursor:pointer;background:var(--ss-sun);color:#fff;font-family:inherit}
+.ss-chip.week{background:var(--ss-week)}.ss-chip.stop{background:var(--surface2);color:var(--muted);text-decoration:line-through}.ss-chip.done{opacity:.55}
+@media (prefers-color-scheme: dark){.ss-chip{color:#141625}}
+.ss-legend{display:inline-flex;gap:14px;margin-left:10px;font-size:12px;font-weight:400;color:var(--muted);flex-wrap:wrap}.ss-legend span{display:inline-flex;align-items:center;gap:5px}
+.ss-sq{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--ss-sun)}.ss-sq.week{background:var(--ss-week)}
+.ss-t th,.ss-t td{text-align:left;vertical-align:middle}
+.ss-t td.d{font-size:16px;font-weight:700;white-space:nowrap}
+.ss-tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--ss-sun-soft);color:var(--ss-sun)}.ss-tag.week{background:var(--ss-week-soft);color:var(--ss-week-ink)}
+.ss-t tr.stop td{color:var(--muted)}.ss-t tr.stop td.d{text-decoration:line-through}
+.ss-form{display:flex;flex-direction:column;gap:14px;max-width:640px}
+.ss-f{display:flex;flex-direction:column;gap:6px;min-width:0}.ss-f label,.ss-lb{font-size:13px;font-weight:700}
+.ss-f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.ss-f2{grid-template-columns:1fr}}
+.ss-dl{font-size:20px;font-weight:700}
+.ss-hint{font-size:12px;color:var(--muted)}
+.ss-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ss-kind{min-height:46px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.ss-kind[aria-pressed="true"]{background:var(--ss-sun);border-color:var(--ss-sun);color:#fff}.ss-kind.week[aria-pressed="true"]{background:var(--ss-week);border-color:var(--ss-week)}
+.ss-dojos{display:flex;flex-wrap:wrap;gap:8px}.ss-dojos label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-weight:400;font-size:14px}.ss-dojos input{width:auto}
+.ss-next{background:var(--ss-sun);color:#fff;border-color:var(--ss-sun)}.ss-next .l,.ss-next .d{color:rgba(255,255,255,.8)}
+@media (prefers-color-scheme: dark){.ss-next{color:#141625}.ss-next .l,.ss-next .d{color:rgba(20,22,37,.75)}}
 .hj-mem input[type=text]{width:100%}
 .hj-mx th,.hj-mx td{vertical-align:middle}
 .hj-mx td.c{text-align:center;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;padding:8px 4px}
@@ -410,6 +436,7 @@ nav.tabs button{padding-left:12px;padding-right:12px}
   <button role="tab" aria-selected="false" data-tab="tasks">タスク</button>
   <button role="tab" aria-selected="false" data-tab="mtg">会議メモ</button>
   <button role="tab" aria-selected="false" data-tab="tour">大会</button>
+  <button role="tab" aria-selected="false" data-tab="shinsa">審査会</button>
   <button role="tab" aria-selected="false" data-tab="todai">都大会</button>
   <button role="tab" aria-selected="false" data-tab="news">周辺情報</button>
   <button role="tab" aria-selected="false" data-tab="portal">掲載サイト</button>
@@ -877,6 +904,43 @@ nav.tabs button{padding-left:12px;padding-right:12px}
   </section>
 
   <!-- ===== 都大会（第5回 管理表の要約） ===== -->
+  <section id="tab-shinsa" hidden>
+    <div class="toolbar">
+      <button type="button" class="ghost" id="ssPrev" aria-label="前の年">◀</button>
+      <b id="ssYear" style="font-size:20px;min-width:90px;text-align:center"></b>
+      <button type="button" class="ghost" id="ssNext" aria-label="次の年">▶</button>
+      <button type="button" class="primary" id="ssAdd" style="margin-left:8px">＋ 審査会を追加</button>
+      <span class="msg" id="ssMsg"></span>
+    </div>
+    <div class="kpis" id="ssKpis"></div>
+    <div class="card" id="ssFormCard" hidden>
+      <h2 id="ssFormTitle">審査会を追加</h2>
+      <div class="ss-form">
+        <div class="ss-f"><label for="ss_date">日付</label><input type="date" id="ss_date"><div class="ss-dl" id="ss_dateLabel"></div></div>
+        <div class="ss-f"><span class="ss-lb">種別</span><div class="ss-kinds"><button type="button" class="ss-kind" data-kind="日曜">日曜（通常）</button><button type="button" class="ss-kind week" data-kind="平日">平日の審査会</button></div><div class="ss-hint">日付から自動で選びます。違うときは押して変えられます</div></div>
+        <div class="ss-f2"><div class="ss-f"><label for="ss_start">開始</label><input type="time" id="ss_start"></div><div class="ss-f"><label for="ss_end">終了</label><input type="time" id="ss_end"></div></div>
+        <div class="ss-f2"><div class="ss-f"><label for="ss_venue">会場</label><input type="text" id="ss_venue" list="ss_venues" placeholder="例：野沢本部"><datalist id="ss_venues"><option value="野沢本部"><option value="八王子道場"><option value="用賀道場"><option value="上野道場"></datalist></div>
+          <div class="ss-f"><label for="ss_deadline">申込の締切</label><input type="date" id="ss_deadline"><div class="ss-hint">日付を選ぶと2週間前が入ります（直せます）</div></div></div>
+        <div class="ss-f"><span class="ss-lb">受けられる道場</span><div class="ss-dojos" id="ss_dojos"></div></div>
+        <div class="ss-f2"><div class="ss-f"><label for="ss_status">状態</label><select id="ss_status"><option>予定</option><option>決定</option><option>中止</option></select></div><div class="ss-f"><label for="ss_memo">メモ</label><input type="text" id="ss_memo" placeholder="例：少年部は午前、一般部は午後"></div></div>
+      </div>
+      <div class="actions" style="margin-top:14px">
+        <button type="button" class="primary" id="ssSave">保存する</button>
+        <button type="button" class="ghost" id="ssSaveMore">保存して、続けて入れる</button>
+        <button type="button" class="ghost" id="ssCancel">閉じる</button>
+        <button type="button" class="ghost" id="ssDelete" style="color:var(--bad);margin-left:auto" hidden>この回を削除</button>
+        <span class="msg" id="ssFormMsg"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>年間カレンダー <span class="ss-legend"><span><i class="ss-sq"></i>日曜の審査会（通常）</span><span><i class="ss-sq week"></i>平日の審査会</span></span></h2>
+      <div class="ss-months" id="ssMonths"></div>
+    </div>
+    <div class="card">
+      <h2>日程の一覧 <span class="note">「編集」で日付・時間・会場を直せます。中止にした回は消さずに「中止」にします。ここに入れた日程は、大会タブの予定と、補佐シフトの「大会・審査会の手伝い」にも出ます</span></h2>
+      <div class="tw"><table id="ssTable" class="ss-t"></table></div>
+    </div>
+  </section>
   <section id="tab-todai" hidden><div id="todaiRoot"></div></section>
 
   <!-- ===== News (周辺情報) ===== -->
@@ -999,7 +1063,7 @@ nav.tabs button{padding-left:12px;padding-right:12px}
   <!-- ===== 使い方（音声マニュアル） ===== -->
   <section id="tab-help" hidden>
     <div class="card" id="hpCard">
-      <h2 id="hpTitle">使い方（音声マニュアル） <span class="note">音声に合わせて画面イメージの該当箇所が光り、字幕が切り替わります。全13章・約15分。聞いた位置はこの端末に保存され、続きから再生できます。</span></h2>
+      <h2 id="hpTitle">使い方（音声マニュアル） <span class="note">音声に合わせて画面イメージの該当箇所が光り、字幕が切り替わります。全14章・約16分。聞いた位置はこの端末に保存され、続きから再生できます。</span></h2>
       <p style="margin:0 0 12px"><a href="https://claude.ai/code/artifact/710095e3-05c0-42b3-9555-8a94b9a31158" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">書面マニュアルを開く →</a></p>
       <div class="hp-wrap">
         <div class="hp-player">
@@ -1063,6 +1127,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   const TAIKAI_REASONS = ['進学・受験','部活・他の習い事へ','引っ越し・転勤','時間が合わない（仕事・学校）','費用','本人の意欲低下・飽き','けが・体調','家庭の事情','指導・道場の雰囲気','その他・不明'];
   // 新機能のお知らせ（日付から7日間、ダッシュボード上部に表示。×で閉じると再表示しない）
   const RELEASE_NOTES = [
+    {date:'2026-12-27', items:['「審査会」タブを追加しました（「大会」の右）。審査会の日程を1年分入れておけます。日付を選ぶと日曜（通常）か平日かが自動で決まり、時間と申込の締切（2週間前）も入ります','年間カレンダー（日曜は紺、平日はオレンジ）と日程の一覧で見られます。上に「その年の回数」「次の審査会まであと何日」「次の申込の締切」を出します','取りやめた回は消さずに状態を「中止」にします。入れた日程は大会タブの予定と、補佐シフトの「大会・審査会の手伝い」にも出ます','スプレッドシート側（Apps Script）は 12/27 第11版です（シート「app_審査会」が自動で作られ、12/6 と 2/21 の審査会が最初から入ります）']},
     {date:'2026-12-23', items:['「補佐シフト」タブのいちばん上に「だれが・どの道場に・何回」を置きました。補佐ごとに、その月に参加した回数を道場別（野沢・八王子・用賀・上野・大会と審査会）と合計で大きく表示し、名前を押すと日ごとの記録が出ます。◀▶で月を切り替えられます。', '「補佐シフト」タブを追加しました（「稽古スケジュール」の右）。指導補佐が前もって出したシフトと、当日「参加した」かどうかを、クラスごとに見られます。金額は扱いません','指導補佐は、羅針盤ではなく自分専用のページ（専用リンク）でシフトを出し、当日「参加した」「休む」を押します。見えるのは本人の分だけです。「休む」を押すと、その道場の道場主と社長に LINE が届きます','小さい子など、自分で押せない補佐は、道場主が稽古のあとに「今日の補佐を付ける」で名前を押して記録します。本人が押した人は緑で出ます','補佐の名簿（名前・道場・押し方）は、このタブの一番下で登録します。専用リンクは「リンクを出す」→「LINEで送る」で本人に送れます','道場主（加藤・渡辺優作・渡辺和志の名前でログイン）は、自分の道場の分だけが出ます','スプレッドシート側（Apps Script）は 12/23 第10版に貼り替えてください（シート「app_補佐」「app_補佐シフト」が自動で作られ、名簿には野沢の補佐11人が最初から入ります）']},
     {date:'2026-12-16', items:['「都大会」タブを追加しました（「大会」の右）。第5回 東京都大会（2027）の「まとめ」「タスク」「予算・見積・実績」「東京都提出用」を羅針盤の中で入力・確認できます。タスクの担当・状態、費目の予算・見積（3社まで）・実績、出場件数を入れると、目標利益（500万円・最低300万円）との差、相見積の判定がすぐ変わります。東京都向けの予算書・会計報告（A4・1枚）は、収入と支出を合わせてからスプレッドシートに書き出し、直してから PDF にできます。データは都大会の管理表（Googleスプレッドシート）に保存されます']},
     {date:'2026-12-13', items:['ダッシュボードの一番上に「今月のまとめ（全道場）」を置き、起点（2026年7月）から全道場で何人増えたかを大きく出すようにしました（前月から・今月の入会・退会・入会−退会も）','「目標への進捗」を「各道場 目標への進捗」に変え、「起点 → いま」と起点からの増減を大きく出すようにしました','「先週・今週の動き」の表の文字を大きくしました（入会の経路5列は灰色の背景）','「発表モード」を追加しました。ダッシュボードの「発表モード」を押すと、全道場→野沢→八王子→用賀→上野の順に1画面ずつ、目標への進捗・先週の動き・入会の経路・チラシのまとめ・その他報告が出ます（◀▶キーでも切り替え、「全画面」でテレビ向け）','入力のページを整理しました：道場は上で1回だけ選びます。体験申込・体験に来た・入会・退会・ポスティング・道場前チラシのボタンを押すと、どれも「日付 → 中身 → 人数・枚数 → メモ → 記録する」の同じ並びで入力欄が出ます。記録者はログインの名前を自動で使います','入力のページに「この道場の最近の記録」（体験・入会・退会・チラシをまとめて新しい順、ここで削除）と「② 今週の報告」（発表モードの「その他報告」に出る。120文字まで）を追加しました','月末の会員数（月次入力）からチラシ枚数の欄を外しました（ポスティングの記録から自動）。週ごとの集計・登録状況・地図などの見るだけの欄は「④ 見るだけ」にまとめて閉じています','登録状況の表に「起点（決定値）」の列を足しました。目標の起点はキックオフで決めた値（野沢203・八王子50・用賀61・上野28名）で、7月の欄は月次入力の実績です','スプレッドシート側（Apps Script）は 12/13 第9版に貼り替えてください（今週の報告を保存するために必要です。シート「app_週報告」が自動で作られます）']},
@@ -1183,6 +1248,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     const next = {}; (d.monthly||[]).forEach(r => { if (r && r.month && r.dojo) next[key(r.month,r.dojo)] = r; });
     monthly = next;
     moves = Array.isArray(d.moves) ? d.moves.filter(x=>x && x.date && x.dojo) : [];
+    if (Array.isArray(d.shinsa)) shinsa = d.shinsa;
     if (d.hojo && typeof d.hojo==='object') hojo = {members: Array.isArray(d.hojo.members)?d.hojo.members:[], shifts: Array.isArray(d.hojo.shifts)?d.hojo.shifts:[]};
     applyMovesToMonthly();
   }
@@ -1200,7 +1266,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   }
   function renderEverything(){
       autoSelectMonth(); renderRates(); renderExtras(); renderInstructors(); renderExtraFields(); renderGoals(); renderAll(); renderFlyers(); renderPreview();
-      if (!$('tab-sched').hidden) renderSched(); if (!$('tab-hojo').hidden && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#tab-hojo'))) renderHojo(); if (!$('tab-tasks').hidden && !tkEditing()) renderTasks(); if (!$('tab-tour').hidden) renderTour(); if (!$('tab-news').hidden) renderNews(); if (!$('tab-portal').hidden) portalUI.render(); if (!$('tab-ads').hidden) adsUI.render();
+      if (!$('tab-sched').hidden) renderSched(); if (!$('tab-hojo').hidden && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#tab-hojo'))) renderHojo(); if (!$('tab-shinsa').hidden && $('ssFormCard').hidden) renderShinsa(); if (!$('tab-tasks').hidden && !tkEditing()) renderTasks(); if (!$('tab-tour').hidden) renderTour(); if (!$('tab-news').hidden) renderNews(); if (!$('tab-portal').hidden) portalUI.render(); if (!$('tab-ads').hidden) adsUI.render();
       if (!(document.activeElement && document.activeElement.form === $('inputForm'))) loadForm();
   }
   async function refresh(silent){
@@ -1208,7 +1274,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
       const d = await api.get(); applyData(d); saveCache(d);
       db = true; $('dbDot').className='dot on'; $('dbStatus').textContent='スプレッドシートと同期済み'; $('offlineBanner').hidden=true;
       autoSelectMonth(); renderRates(); renderExtras(); renderInstructors(); renderExtraFields(); renderGoals(); renderAll(); renderFlyers(); renderPreview();
-      if (!$('tab-sched').hidden) renderSched(); if (!$('tab-hojo').hidden && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#tab-hojo'))) renderHojo(); if (!$('tab-tasks').hidden && !tkEditing()) renderTasks(); if (!$('tab-tour').hidden) renderTour(); if (!$('tab-news').hidden) renderNews(); if (!$('tab-portal').hidden) portalUI.render(); if (!$('tab-ads').hidden) adsUI.render();
+      if (!$('tab-sched').hidden) renderSched(); if (!$('tab-hojo').hidden && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#tab-hojo'))) renderHojo(); if (!$('tab-shinsa').hidden && $('ssFormCard').hidden) renderShinsa(); if (!$('tab-tasks').hidden && !tkEditing()) renderTasks(); if (!$('tab-tour').hidden) renderTour(); if (!$('tab-news').hidden) renderNews(); if (!$('tab-portal').hidden) portalUI.render(); if (!$('tab-ads').hidden) adsUI.render();
       if (!(document.activeElement && document.activeElement.form === $('inputForm'))) loadForm();
       return true;
     } catch(err){
@@ -1228,6 +1294,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   let moves = [];   // 入退会の記録 {id, date, dojo, kind:'in'|'out', cat, route, reason, n, memo, by, createdAt}
   let schedules = {}; // dojoId -> {capacity, note, classes[], scenarios[], active}
   let hojo = {members:[], shifts:[]}; // 補佐シフト（2026-12-23）
+  let shinsa = []; // 審査会の年間日程（2026-12-27）
   let tasks = [];     // 石川事務局長シートの行
   let extras = [];    // 追加クラス [{id,name,prices:{dojoId:円},member:0/1,note}]
   let instructors = JSON.parse(JSON.stringify(DEFAULT_INSTRUCTORS)); // 指導員マスタ
@@ -1461,17 +1528,115 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     finally { $('tkLineSend').disabled=false; }
   });
 
+  // ---------- 審査会の年間日程（2026-12-27） ----------
+  let ssYear = 0, ssEditId = null, ssKind = '', ssDeadlineTouched = false;
+  const ssToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+  const ssWd = ds => { const m = String(ds||'').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? new Date(+m[1], +m[2]-1, +m[3], 12).getDay() : -1; };
+  const ssJ = ds => { const m = String(ds||'').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return ''; return `${+m[2]}/${+m[3]}（${'日月火水木金土'[ssWd(ds)]}）`; };
+  const ssAdd = (ds, n) => { const m = ds.match(/^(\d{4})-(\d{2})-(\d{2})$/); const d = new Date(+m[1], +m[2]-1, +m[3]+n, 12); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+  const ssDays = ds => { const m = String(ds||'').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return null; const t = ssToday().split('-').map(Number); return Math.round((new Date(+m[1], +m[2]-1, +m[3]) - new Date(t[0], t[1]-1, t[2])) / 86400000); };
+  const ssTitle = x => x.kind==='平日' ? '平日の審査会' : '審査会';
+  const ssTime = x => x.start ? `${x.start}${x.end?'〜'+x.end:''}` : '';
+  function ssState(x){
+    if (x.status==='中止') return {cls:'gray', text:'中止'};
+    const n = ssDays(x.date);
+    if (n < 0) return {cls:'gray', text:'終了'};
+    if (n === 0) return {cls:'green', text:'今日'};
+    return {cls: x.status==='決定' ? 'green' : 'yellow', text: `${x.status}・あと${n}日`};
+  }
+  function ssNext(){ const t = ssToday(); return shinsa.filter(x=>x.status!=='中止' && x.date>=t).sort((a,b)=>a.date.localeCompare(b.date))[0] || null; }
+  function renderShinsa(){
+    if (!ssYear){ const n = ssNext(); ssYear = n ? +n.date.slice(0,4) : new Date().getFullYear(); }
+    $('ssYear').textContent = `${ssYear}年`;
+    const list = shinsa.filter(x=>x.date.slice(0,4)===String(ssYear));
+    const live = list.filter(x=>x.status!=='中止');
+    const sun = live.filter(x=>x.kind!=='平日').length, wk = live.length - sun;
+    const nx = ssNext();
+    const nd = nx ? ssDays(nx.date) : null, dd = nx && nx.deadline ? ssDays(nx.deadline) : null;
+    $('ssKpis').innerHTML =
+      `<div class="kpi"><div class="l">${ssYear}年の審査会</div><div class="v num">${live.length}<span style="font-size:15px;margin-left:3px">回</span></div><div class="d">日曜 ${sun}回・平日 ${wk}回${list.length-live.length?`（ほかに中止 ${list.length-live.length}回）`:''}</div></div>` +
+      `<div class="kpi ss-next"><div class="l">次の審査会</div><div class="v">${nx ? esc(ssJ(nx.date)) : '—'}</div><div class="d">${nx ? (nd===0?'今日':`あと${nd}日`) + (nx.venue?'・'+esc(nx.venue):'') + (nx.start?' '+esc(nx.start)+'〜':'') + (nx.kind==='平日'?'・平日':'') : '日程を追加してください'}</div></div>` +
+      `<div class="kpi"><div class="l">次の申込の締切</div><div class="v">${nx && nx.deadline ? esc(ssJ(nx.deadline)) : '—'}</div><div class="d">${nx && nx.deadline ? (dd<0?'締切を過ぎました':dd===0?'今日まで':`あと${dd}日`) : nx ? '締切が入っていません' : ''}</div></div>`;
+    let mh = '';
+    for (let m=1; m<=12; m++){
+      const items = list.filter(x=>+x.date.slice(5,7)===m);
+      mh += `<div class="ss-m${items.length?'':' empty'}"><div class="mh">${m}月</div>${items.map(x=>{ const done = ssDays(x.date) < 0; return `<button type="button" class="ss-chip${x.kind==='平日'?' week':''}${x.status==='中止'?' stop':''}${done?' done':''}" data-ssid="${esc(x.id)}" title="${esc(ssTitle(x)+' '+ssTime(x)+' '+(x.venue||''))}">${+x.date.slice(8)}日（${'日月火水木金土'[ssWd(x.date)]}）${x.status==='中止'?' 中止':''}</button>`; }).join('')}</div>`;
+    }
+    $('ssMonths').innerHTML = mh;
+    const dn = id => ((DOJOS.find(d=>d.id===id)||{}).name||id).replace('道場','');
+    $('ssTable').innerHTML = `<thead><tr><th style="width:15%">日付</th><th style="width:13%">種別</th><th style="width:13%">時間</th><th style="width:15%">会場</th><th style="width:13%">申込の締切</th><th style="width:19%">状態</th><th style="width:12%"></th></tr></thead><tbody>` +
+      (list.length ? list.map(x=>{ const st = ssState(x); const all = (x.dojos||[]).length===DOJOS.length || !(x.dojos||[]).length;
+        return `<tr class="${x.status==='中止'?'stop':''}"><td class="d">${esc(ssJ(x.date))}</td><td><span class="ss-tag${x.kind==='平日'?' week':''}">${x.kind==='平日'?'平日':'日曜（通常）'}</span></td><td>${esc(ssTime(x)||'—')}</td><td>${esc(x.venue||'—')}${all?'':`<span class="hj-sub">対象：${(x.dojos||[]).map(dn).join('・')}</span>`}${x.memo?`<span class="hj-sub">${esc(x.memo)}</span>`:''}</td><td>${x.deadline?esc(ssJ(x.deadline)):'—'}</td><td><span class="pill ${st.cls}" style="font-size:12px">${esc(st.text)}</span></td><td><button type="button" class="ghost" data-ssid="${esc(x.id)}" style="padding:6px 12px">編集</button></td></tr>`; }).join('')
+      : `<tr><td colspan="7" class="msg">${ssYear}年の審査会はまだありません。「＋ 審査会を追加」から入れてください</td></tr>`) + '</tbody>';
+    document.querySelectorAll('#tab-shinsa [data-ssid]').forEach(b=>b.addEventListener('click', ()=>ssOpen(b.dataset.ssid)));
+  }
+  function ssSetKind(k){ ssKind = k; document.querySelectorAll('#ssFormCard .ss-kind').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.kind===k))); }
+  function ssDateChanged(fromUser){
+    const ds = $('ss_date').value, wd = ssWd(ds);
+    $('ss_dateLabel').textContent = wd < 0 ? '' : `${ds.slice(0,4)}年${ssJ(ds)}` + (wd===0?'　日曜 → 通常の審査会':wd===6?'　土曜（種別を選んでください）':'　平日 → 平日の審査会');
+    if (!fromUser || wd < 0) return;
+    const was = ssKind; ssSetKind(wd===0||wd===6 ? '日曜' : '平日');
+    if (!ssEditId || was !== ssKind){ $('ss_start').value = ssKind==='日曜' ? '10:00' : '18:30'; $('ss_end').value = ssKind==='日曜' ? '16:00' : '21:00'; }
+    if (!ssDeadlineTouched) $('ss_deadline').value = ssAdd(ds, -14);
+  }
+  function ssOpen(id){
+    const x = id ? shinsa.find(s=>s.id===id) : null;
+    ssEditId = x ? x.id : null; ssDeadlineTouched = !!x;
+    $('ssFormTitle').textContent = x ? `審査会を直す（${ssJ(x.date)}）` : '審査会を追加';
+    $('ss_dojos').innerHTML = DOJOS.map(d=>`<label><input type="checkbox" value="${d.id}" ${!x || !(x.dojos||[]).length || x.dojos.includes(d.id) ? 'checked' : ''}>${esc(d.name.replace('道場',''))}</label>`).join('');
+    $('ss_date').value = x ? x.date : ''; $('ss_start').value = x ? x.start : ''; $('ss_end').value = x ? x.end : '';
+    $('ss_venue').value = x ? x.venue : '野沢本部'; $('ss_deadline').value = x ? x.deadline : ''; $('ss_status').value = x ? x.status : '予定'; $('ss_memo').value = x ? x.memo : '';
+    ssSetKind(x ? x.kind : ''); ssDateChanged(false);
+    $('ssDelete').hidden = !x; $('ssSaveMore').hidden = !!x; $('ssFormMsg').textContent = '';
+    $('ssFormCard').hidden = false; $('ssFormCard').scrollIntoView({behavior:'smooth', block:'start'});
+    if (!x) $('ss_date').focus();
+  }
+  async function ssSave(more){
+    const msg = $('ssFormMsg'); msg.className = 'msg';
+    const date = $('ss_date').value; if (!date){ msg.className='msg err'; msg.textContent='日付を入れてください'; return; }
+    const dojos = [...document.querySelectorAll('#ss_dojos input:checked')].map(i=>i.value);
+    if (!dojos.length){ msg.className='msg err'; msg.textContent='受けられる道場を1つ以上選んでください'; return; }
+    const kind = ssKind || (ssWd(date)===0||ssWd(date)===6 ? '日曜' : '平日');
+    msg.textContent = '保存中…'; $('ssSave').disabled = $('ssSaveMore').disabled = true;
+    try {
+      const r = await api.post('saveShinsa', {id: ssEditId, date, kind, start: $('ss_start').value, end: $('ss_end').value, venue: $('ss_venue').value.trim(), deadline: $('ss_deadline').value, dojos, status: $('ss_status').value, memo: $('ss_memo').value.trim()});
+      shinsa = r.list || shinsa; ssYear = +date.slice(0,4);
+      if (more){ ssOpen(null); $('ssFormMsg').className='msg ok'; $('ssFormMsg').textContent = `${ssJ(date)}を追加しました。続けて次の日付を入れてください`; }
+      else { $('ssFormCard').hidden = true; $('ssMsg').className='msg ok'; $('ssMsg').textContent = `${ssJ(date)}を保存しました`; }
+      renderShinsa();
+    } catch(err){ msg.className='msg err'; msg.textContent = errText(err); }
+    finally { $('ssSave').disabled = $('ssSaveMore').disabled = false; }
+  }
+  $('ssPrev').addEventListener('click', ()=>{ ssYear--; renderShinsa(); });
+  $('ssNext').addEventListener('click', ()=>{ ssYear++; renderShinsa(); });
+  $('ssAdd').addEventListener('click', ()=>ssOpen(null));
+  $('ssCancel').addEventListener('click', ()=>{ $('ssFormCard').hidden = true; renderShinsa(); });
+  $('ssSave').addEventListener('click', ()=>ssSave(false));
+  $('ssSaveMore').addEventListener('click', ()=>ssSave(true));
+  $('ss_date').addEventListener('change', ()=>ssDateChanged(true));
+  $('ss_deadline').addEventListener('input', ()=>{ ssDeadlineTouched = true; });
+  document.querySelectorAll('#ssFormCard .ss-kind').forEach(b=>b.addEventListener('click', ()=>{ const was = ssKind; ssSetKind(b.dataset.kind); if (was !== ssKind){ $('ss_start').value = ssKind==='日曜' ? '10:00' : '18:30'; $('ss_end').value = ssKind==='日曜' ? '16:00' : '21:00'; } }));
+  $('ssDelete').addEventListener('click', async ()=>{
+    const x = shinsa.find(s=>s.id===ssEditId); if (!x) return;
+    if (!confirm(`${ssJ(x.date)}の審査会を削除しますか？\n（取りやめた回は、削除せずに状態を「中止」にすると記録が残ります）`)) return;
+    const msg = $('ssFormMsg'); msg.className='msg'; msg.textContent='削除中…';
+    try { const r = await api.post('deleteShinsa', {id: x.id}); shinsa = r.list || []; $('ssFormCard').hidden = true; $('ssMsg').className='msg ok'; $('ssMsg').textContent = `${ssJ(x.date)}を削除しました`; renderShinsa(); }
+    catch(err){ msg.className='msg err'; msg.textContent = errText(err); }
+  });
+  window.openShinsaTab = id => { const b = document.querySelector('nav.tabs button[data-tab="shinsa"]'); if (b) b.click(); if (id) ssOpen(id); };
+
   // ---------- tabs ----------
   document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected', String(x===b)));
-    ['dash','input','sched','tasks','mtg','tour','news','trend','rates'].concat(['portal','ads','help','todai','hojo']).forEach(t => $('tab-'+t).hidden = (t!==b.dataset.tab));
-    if (window.helpUI) window.helpUI.place(b.dataset.tab);
+    ['dash','input','sched','tasks','mtg','tour','news','trend','rates'].concat(['portal','ads','help','todai','hojo','shinsa']).forEach(t => $('tab-'+t).hidden = (t!==b.dataset.tab));
+    try { if (window.helpUI) window.helpUI.place(b.dataset.tab); } catch (e) { console.warn('使い方の音声を出せませんでした', e); }
     if (b.dataset.tab==='portal') portalUI.render();
     if (b.dataset.tab==='input'){ renderMoves(); renderFlyers(); inSyncDojo(); }
     if (b.dataset.tab==='ads') adsUI.render();
     if (b.dataset.tab==='trend') renderTrend();
     if (b.dataset.tab==='sched') renderSched();
     if (b.dataset.tab==='hojo') renderHojo();
+    if (b.dataset.tab==='shinsa') renderShinsa();
     if (b.dataset.tab==='tasks'){ renderTasks(); renderTaskLineCard(); }
     if (b.dataset.tab==='mtg') renderMeeting(false);
     if (b.dataset.tab==='tour') renderTour();
@@ -3482,7 +3647,8 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   function allItems(){
     const hq = tournaments.map(t=>({...t, kind:'hq', key:'t:'+t.id}));
     const dj = events.map(e=>({...e, kind:'dojo', key:'e:'+e.id, status:'参加', kanto:1, branch:'塚本道場', plan:e.type}));
-    return [...hq, ...dj];
+    const ss = shinsa.filter(x=>x.status!=='中止').map(x=>({id:x.id, shinsa:true, kind:'dojo', key:'s:'+x.id, status:'参加', kanto:1, branch:'塚本道場', plan:'審査会', type:'審査会', title: x.kind==='平日'?'平日の審査会':'審査会', start:x.date, end:x.date, time: x.start ? x.start+(x.end?'〜'+x.end:'') : '', venue:x.venue, dojos:x.dojos, memo:x.memo, by:'審査会タブ'}));
+    return [...hq, ...dj, ...ss];
   }
   const typePill = tp => `<span class="pill ${tp==='審査会'?'red':tp==='見学会'||tp==='イベント参加'?'green':tp==='東京都大会'?'yellow':'gray'}">${esc(tp)}</span>`;
   function renderCalendar(){
@@ -3512,6 +3678,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
   $('calNext').addEventListener('click', ()=>{ calMonth=new Date(calMonth.getFullYear(), calMonth.getMonth()+1, 1); renderCalendar(); });
   $('calToday').addEventListener('click', ()=>{ calMonth=new Date(new Date().getFullYear(), new Date().getMonth(), 1); renderCalendar(); });
   function openItem(key){
+    if (key.startsWith('s:')){ if (window.openShinsaTab) window.openShinsaTab(key.slice(2)); return; }
     if (key.startsWith('t:')){ tourSel=key.slice(2); evSel=null; renderTourTable(); renderLineCard(true); }
     else { const ev=events.find(x=>x.id===key.slice(2)); if(!ev) return; evSel=ev.id; tourSel=null; fillEvForm(ev); renderTourTable(); renderLineCard(true); $('evFormTitle').scrollIntoView({behavior:'smooth',block:'nearest'}); }
   }
@@ -3556,7 +3723,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
           <td style="text-align:left;white-space:normal">${typePill(t.type)} <b>${esc(t.title)}</b>${(t.dojos||[]).length?`<div style="font-size:12px">対象：${(t.dojos||[]).map(id=>((DOJOS.find(d=>d.id===id)||{}).name||id).replace('道場','')).join('・')}</div>`:''}${t.memo?`<div style="font-size:12px;color:var(--muted);white-space:pre-wrap">${esc(t.memo)}</div>`:''}</td>
           <td style="text-align:left;white-space:normal;font-size:13px">塚本道場<br><span style="color:var(--muted)">${esc(t.venue||'—')}</span></td>
           <td style="font-size:12px;color:var(--muted)">${esc(t.by||'')}</td>
-          <td style="white-space:nowrap"><button type="button" class="ghost" data-eopen="${esc(t.id)}" style="padding:3px 8px;font-size:12px">編集・LINE文</button> <button type="button" class="ghost" data-edel="${esc(t.id)}" style="padding:3px 8px;font-size:12px;color:var(--bad)">削除</button></td></tr>`;
+          <td style="white-space:nowrap">${t.shinsa ? `<button type="button" class="ghost" data-sopen="${esc(t.id)}" style="padding:3px 8px;font-size:12px">審査会タブで開く</button>` : `<button type="button" class="ghost" data-eopen="${esc(t.id)}" style="padding:3px 8px;font-size:12px">編集・LINE文</button> <button type="button" class="ghost" data-edel="${esc(t.id)}" style="padding:3px 8px;font-size:12px;color:var(--bad)">削除</button>`}</td></tr>`;
         return `<tr class="${tourSel===t.id?'sel':''}"><td class="num" style="white-space:nowrap">${fmtJDate(t.start)}${ymdNorm(t.end)!==ymdNorm(t.start)?'〜'+fmtJDate(t.end):''}<div style="font-size:11px;color:var(--muted)">${ymdNorm(t.start).slice(0,4)}年</div></td>
           <td style="text-align:left;white-space:normal">${isNew?'<span class="pill green" style="margin-right:4px">NEW</span>':''}<b>${esc(t.title)}</b>${Number(t.kanto)===1?' <span class="pill yellow">関東</span>':''}${t.plan?`<div style="font-size:12px;color:var(--muted)">＜${esc(t.plan)}＞</div>`:''}${t.deadline?`<div style="font-size:12px" class="${deadlineClass(t.deadline)}">申込締切 ${fmtJDate(t.deadline)}${deadlineNote(t.deadline)}</div>`:(s==='参加'?'<div style="font-size:12px;color:var(--bad)">申込締切 未設定</div>':'')}${(()=>{ const ls=[[t.hostUrl,'主管道場サイト'],[t.applyUrl,'申込ページ'],[t.guideUrl,'募集要項']].filter(x=>safeUrl(x[0])).map(x=>`<a href="${esc(x[0])}" target="_blank" rel="noopener">${x[1]}</a>`); return ls.length?`<div style="font-size:12px">${ls.join(' ／ ')}</div>`:(s==='参加'?'<div style="font-size:12px;color:var(--bad)">主管道場サイト・申込先URL 未登録</div>':''); })()}${(t.dojos||[]).length?`<div style="font-size:12px">対象：${(t.dojos||[]).map(id=>((DOJOS.find(d=>d.id===id)||{}).name||id).replace('道場','')).join('・')}</div>`:''}${t.memo?`<div style="font-size:12px;color:var(--muted)">${esc(t.memo)}</div>`:''}</td>
           <td style="text-align:left;white-space:normal;font-size:13px">${esc(t.branch)}<br><span style="color:var(--muted)">${esc(t.venue)}</span></td>
@@ -3567,6 +3734,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
     $('tourTable').querySelectorAll('button[data-open]').forEach(b=>b.addEventListener('click', ()=>{ tourSel=b.dataset.open; evSel=null; renderTourTable(); renderLineCard(true); }));
     $('tourTable').querySelectorAll('button[data-eopen]').forEach(b=>b.addEventListener('click', ()=>openItem('e:'+b.dataset.eopen)));
     $('tourTable').querySelectorAll('button[data-edel]').forEach(b=>b.addEventListener('click', ()=>deleteEvent(b.dataset.edel)));
+    $('tourTable').querySelectorAll('button[data-sopen]').forEach(b=>b.addEventListener('click', ()=>window.openShinsaTab && window.openShinsaTab(b.dataset.sopen)));
   }
   async function setTourStatus(id, status){
     const t=tournaments.find(x=>x.id===id); if(!t) return;
@@ -3807,31 +3975,32 @@ const API_URL = "https://script.google.com/macros/s/AKfycbziWNY_XnUyTjyz_3PqkA2u
 //  使い方（音声マニュアル）。音声は manual/ch00.mp3〜ch11.mp3。録り直したら HELP_VER を上げる
 // ============================================================
 window.helpUI = (function(){
-const HELP_VER='20261223';
-const TABS=['ダッシュボード','入退会・チラシ・月次入力','稽古スケジュール','補佐シフト','タスク','会議メモ','大会','都大会','周辺情報','掲載サイト','Google広告','推移','料金マスタ・目標','使い方'];
+const HELP_VER='20261227';
+const TABS=['ダッシュボード','入退会・チラシ・月次入力','稽古スケジュール','補佐シフト','タスク','会議メモ','大会','審査会','都大会','周辺情報','掲載サイト','Google広告','推移','料金マスタ・目標','使い方'];
 const k=(key,inner,cls='')=>`<div class="hp-k ${cls}" data-k="${key}">${inner}</div>`;
 const S={
-intro:{tab:-1,h:()=>`<div class="hp-center"><div class="hp-lbl">使い方マニュアル</div><div class="hp-big" style="font-size:22px">塚本道場羅針盤</div>${k('ver','2026-12-23 版')}${k('ch','全12章・章ごとに再生できます')}</div>`},
+intro:{tab:-1,h:()=>`<div class="hp-center"><div class="hp-lbl">使い方マニュアル</div><div class="hp-big" style="font-size:22px">塚本道場羅針盤</div>${k('ver','2026-12-27 版')}${k('ch','全12章・章ごとに再生できます')}</div>`},
 login:{tab:-2,h:()=>`<div class="hp-center" style="gap:7px;width:100%">${k('url','tanaka254.github.io/tsukamoto-dojo-report')}<div style="width:80%">${k('pass','<div class="hp-lbl">共通パスコード</div>●●●●')}</div><div style="width:80%">${k('name','<div class="hp-lbl">お名前（変更の記録に使います）</div>田中 新一郎')}</div><div style="width:50%" class="hp-k hp-btn" data-k="open">開く</div></div>`},
 rule:{tab:0,h:()=>`<div class="hp-center">${k('f','<div class="hp-lbl">道場生の数え方</div><div class="hp-big">在籍 − 休会 ＝ 実働会員</div>')}${k('goal','<div class="hp-lbl">本部の目標</div><div class="hp-big">203名 → 303名</div><div class="hp-lbl">2026年7月 → 2027年12月末</div>')}</div>`},
-tabs:{tab:0,h:()=>`${k('tabs','<div class="hp-lbl">タブは14個（右端が使い方）</div>'+TABS.join(' ／ '))}<div class="hp-row">${k('month','<div class="hp-lbl">表示する月</div>2026年9月 ▾')}${k('sync','<div class="hp-lbl">自動同期</div>1分ごと')}</div>${k('hist','<div class="hp-lbl">変更履歴</div>10/06 14:02 田中　月次入力　野沢　在籍 229→231')}${k('rel','更新履歴 <b style="background:#2e7d32;color:#fff;border-radius:9px;padding:0 6px;font-size:10px">NEW</b>　最新 10/18 ▾')}`},
+tabs:{tab:0,h:()=>`${k('tabs','<div class="hp-lbl">タブは15個（右端が使い方）</div>'+TABS.join(' ／ '))}<div class="hp-row">${k('month','<div class="hp-lbl">表示する月</div>2026年9月 ▾')}${k('sync','<div class="hp-lbl">自動同期</div>1分ごと')}</div>${k('hist','<div class="hp-lbl">変更履歴</div>10/06 14:02 田中　月次入力　野沢　在籍 229→231')}${k('rel','更新履歴 <b style="background:#2e7d32;color:#fff;border-radius:9px;padding:0 6px;font-size:10px">NEW</b>　最新 10/18 ▾')}`},
 dash:{tab:0,h:()=>`${k('sum','<div class="hp-lbl">今月のまとめ（全道場）</div><b style="font-size:22px;color:#2e7d32">＋15名</b>　342 → <b>357</b>名　<span style="font-size:11px">前月から＋1・入会1・退会0</span>')}<div class="hp-row">${['野沢 203→205 ＋2','八王子 50→53 ＋3','用賀 61→67 ＋6','上野 28→32 ＋4'].map((t,i)=>k(i?'goal-x':'goal','<div class="hp-lbl">各道場 目標への進捗</div><b>'+t+'</b>')).join('')}</div>${k('route','<div class="hp-lbl">先週・今週の動き</div>道場｜体験申込｜体験｜入会｜チラシ・紹介・web・SNS・家族兄弟｜退会｜純増')}<div class="hp-row">${k('grid','<div class="hp-lbl">くわしく見る</div>当月実績・内訳・AI に聞く')}${k('alert','<span class="hp-warn">⚠ 未入力：</span>12月分がまだの道場があります')}</div>`},
 input:{tab:1,h:()=>`${k('dojo','<div class="hp-lbl">道場（ページの一番上で1回）</div>野沢道場 ▾　記録者 田中 新一郎（ログインの名前）')}${k('month','<div class="hp-lbl">③ 月末の会員数　対象の月</div>2026年12月 ▾')}${k('zai','<div class="hp-lbl">区分別</div>少年部　在籍 [ 59 ]　休会 [ 2 ]　→ 実働 57')}<div class="hp-row">${k('extra','<div class="hp-lbl">追加クラス</div>エクササイズ [ 6 ]')}${k('new','<div class="hp-lbl">新規・退会・チラシ枚数</div>①の記録から自動（ここでは入れない）')}</div><div class="hp-k hp-btn" data-k="save">保存</div>`},
 flyer:{tab:1,h:()=>`${k('rack','<div class="hp-lbl">［道場前チラシ］</div>日付・補充した枚数・持っていかれた枚数　［記録する］')}${k('post','<div class="hp-lbl">［ポスティング］</div>日付・配布エリア・枚数・配った人　［記録する］')}<div class="hp-row">${k('area','<div class="hp-lbl">配布エリア</div>野沢2丁目')}${k('air','<div class="hp-lbl">フォームの道場の欄</div><b>エアニックス野沢／エアニックス用賀</b>')}</div>${k('sum','<div class="hp-lbl">チラシのまとめ</div>ダッシュボード・発表モード')}`},
 sched:{tab:2,h:()=>`${k('cfg','<div class="hp-lbl">道場の設定（最初に登録）</div>同時に入れる最大人数 [ 30 ]　／　クラスごとの定員：少年部 20・一般 15')}${k('add','<div class="hp-lbl">コマを追加</div>月曜　17:00〜18:00　少年部　定員20　指導者 ▾')}${k('grid','<div class="hp-grid" style="grid-template-columns:repeat(6,1fr)">'+['月','火','水','木','金','土'].map(d=>'<div class="hp-cell">'+d+'<div class="hp-blk">少年</div></div>').join('')+'</div>')}${k('warn','<span class="hp-warn">⚠ 指導員が重複しています（火 17:00）</span>')}${k('sum','<div class="hp-lbl">指導員別集計</div>齋藤 6コマ ／ 渡辺 4コマ')}`},
 task:{tab:4,h:()=>`${k('name','<div class="hp-lbl">MTG-12</div><b>チラシ改訂案の作成</b>')}<div class="hp-row">${k('st','<div class="hp-lbl">Status</div>進行中 ▾')}${k('done','<div class="hp-lbl">完了にすると</div>進捗 100%・履歴に残る')}</div>${k('warn','<span class="hp-warn">⚠ 他の人が先に変更しています。読み込み直してください</span>')}<div class="hp-k hp-btn" data-k="add">＋タスクを追加</div>${k('line','<div class="hp-lbl">LINE 通知（毎朝8時台）</div>期限超過・3日以内のタスクを担当者へ　／　友だち追加して一言送ると登録')}`},
 tour:{tab:6,h:()=>`${k('list','<div class="hp-lbl">本部大会（毎朝7時台に自動取得）</div><b>第1回中央区空手道錬成大会</b>　11/28')}<div class="hp-row">${k('btn','参加 ／ 保留 ／ 不参加')}${k('cal','📅 理事会カレンダーに登録')}</div>${k('line','<div class="hp-lbl">LINE案内文</div>🟥大会案内<br>⚠️申込期間：〜まで　主管道場：…')}<div class="hp-row">${k('url','申込URL・要項URL（手で貼る）')}${k('redo','この内容で文章を作り直す')}</div>${k('fetch','本部サイトから最新を取得')}`},
-misc:{tab:8,h:()=>`<div class="hp-row">${k('area','<div class="hp-lbl">周辺情報</div>半径1.5km 学校・園・人口')}${k('portal','<div class="hp-lbl">掲載サイト</div>状態・反響（パスワードは書かない）')}</div><div class="hp-row">${k('ads','<div class="hp-lbl">Google広告</div>入会単価 <b style="color:#2e7d32">目標内</b>／<b style="color:#c0261c">超過</b>')}${k('trend','<div class="hp-lbl">推移</div>1年分の表')}</div>${k('price','<div class="hp-lbl">料金マスタ・目標</div>月謝・目標・追加クラス・指導員')}`},
+misc:{tab:9,h:()=>`<div class="hp-row">${k('area','<div class="hp-lbl">周辺情報</div>半径1.5km 学校・園・人口')}${k('portal','<div class="hp-lbl">掲載サイト</div>状態・反響（パスワードは書かない）')}</div><div class="hp-row">${k('ads','<div class="hp-lbl">Google広告</div>入会単価 <b style="color:#2e7d32">目標内</b>／<b style="color:#c0261c">超過</b>')}${k('trend','<div class="hp-lbl">推移</div>1年分の表')}</div>${k('price','<div class="hp-lbl">料金マスタ・目標</div>月謝・目標・追加クラス・指導員')}`},
 moves:{tab:1,h:()=>`${k('kinds','<div class="hp-lbl">① あったことを記録する</div>［体験申込］［体験に来た］<b>［入会］</b>［退会］［ポスティング］［道場前チラシ］')}${k('rec','日付 12/13 → 区分 少年部 → 経路［チラシ・紹介・web・SNS・家族兄弟］→ 人数 1 → メモ　［記録する］')}${k('recent','<div class="hp-lbl">この道場の最近の記録</div>12/8　体験　少年部・web　1人　<span class="hp-warn">削除</span>')}<div class="hp-row">${k('auto','<div class="hp-lbl">③ 月末の会員数へ自動で反映</div>入会・退会')}${k('view','<div class="hp-lbl">④ 見るだけ</div>週ごとの集計・登録状況・地図')}</div>`},
 pres:{tab:0,h:()=>`<div class="hp-k hp-btn" data-k="btn">発表モード</div><div class="hp-row">${k('left','<div class="hp-lbl">左側</div><b>野沢道場</b>　203 → 205名 ＋2<br>先週の動き・入会の経路')}${k('left','<div class="hp-lbl">右側</div>チラシのまとめ<br>その他報告（今週の報告）')}</div>${k('nav','◀ 前へ　［先週｜今週］　次の道場 ▶　全画面　閉じる')}`},
 rep:{tab:1,h:()=>`${k('form','<div class="hp-lbl">② 今週の報告</div>週　先週 11/30〜12/6 ▾<br>報告（120文字まで・名前は書かない）　［記録する］')}${k('pm','<div class="hp-lbl">発表モードの「その他報告」に出ます</div>1つの道場・1つの週に1件（入れ直すと上書き）')}`},
 ai:{tab:0,h:()=>`${k('ask','<div class="hp-lbl">AI に聞く</div>［先週の入会・退会はどうだった？］［303名まであと何名？］<br><span style="font-size:12px">答え：先週は入会3名・退会1名…（根拠：10/12〜10/18 野沢）</span>')}<div class="hp-row">${k('voice','<div class="hp-lbl">声で聞く</div>🎤 話す　／　☑ 回答を読み上げる')}${k('lim','<div class="hp-lbl">回数の上限</div>1人1日10回・全員で月300回')}${k('sum','<div class="hp-lbl">要約・理事会コメント案</div>田中・石川のみ')}</div>`},
 flow:{tab:0,h:()=>`${k('dojo','<b>道場主</b>　体験・入会・退会・チラシはその日に①で記録／月曜の前に②今週の報告／月末に在籍・休会を③')}${k('mon','<b>毎週月曜</b>　定例ミーティングで発表モードを使って先週を発表')}${k('office','<b>事務局</b>　未入力アラートを見て声かけ')}${k('board','<b>理事</b>　進捗確認・大会判断・タスク更新')}`},
-hojo:{tab:3,h:()=>`${k('why','<div class="hp-lbl">補佐シフト（金額は扱わない）</div>クラスごとに、どの補佐が入ったか')}<div class="hp-row">${k('link','<div class="hp-lbl">補佐の名簿</div>真弥　［リンクを出す］［LINEで送る］')}${k('plan','<div class="hp-lbl">専用ページ：シフトを出す</div>1/6（火）16:00 バンビ　<b>入れる</b>')}</div><div class="hp-row">${k('today','<div class="hp-lbl">専用ページ：今日</div><b style="color:#fff;background:#B3261E;border-radius:6px;padding:2px 10px">参加した</b>　休む')}${k('off','<div class="hp-lbl">休むと</div>道場主と社長に LINE')}</div>${k('mark','<div class="hp-lbl">今日の補佐を付ける（道場主）</div>✓ 真弥（本人）　☑ せいた　☐ 幸村　［記録する］')}<div class="hp-row">${k('list','<div class="hp-lbl">各クラスに誰が入ったか</div>少年部　休み：ここな　シフト外：幸村')}${k('mem','<div class="hp-lbl">名簿に追加</div>名前・道場・押し方（本人／道場主）')}</div>${k('end','以上で、マニュアルを終わります')}`},
+hojo:{tab:3,h:()=>`${k('why','<div class="hp-lbl">補佐シフト（金額は扱わない）</div>クラスごとに、どの補佐が入ったか')}<div class="hp-row">${k('link','<div class="hp-lbl">補佐の名簿</div>真弥　［リンクを出す］［LINEで送る］')}${k('plan','<div class="hp-lbl">専用ページ：シフトを出す</div>1/6（火）16:00 バンビ　<b>入れる</b>')}</div><div class="hp-row">${k('today','<div class="hp-lbl">専用ページ：今日</div><b style="color:#fff;background:#B3261E;border-radius:6px;padding:2px 10px">参加した</b>　休む')}${k('off','<div class="hp-lbl">休むと</div>道場主と社長に LINE')}</div>${k('mark','<div class="hp-lbl">今日の補佐を付ける（道場主）</div>✓ 真弥（本人）　☑ せいた　☐ 幸村　［記録する］')}<div class="hp-row">${k('list','<div class="hp-lbl">各クラスに誰が入ったか</div>少年部　休み：ここな　シフト外：幸村')}${k('mem','<div class="hp-lbl">名簿に追加</div>名前・道場・押し方（本人／道場主）')}</div>`},
+shinsa:{tab:7,h:()=>`${k('why','<div class="hp-lbl">審査会（年間の日程）</div>2027年　◀ ▶　［＋ 審査会を追加］')}<div class="hp-row">${k('kind','<div class="hp-lbl">年間カレンダー</div><b style="color:#fff;background:#1F2A4D;border-radius:5px;padding:2px 8px">21日（日）</b>　<b style="color:#fff;background:#C2410C;border-radius:5px;padding:2px 8px">24日（水）</b>')}${k('add','<div class="hp-lbl">審査会を追加</div>日付 → 日曜 → 通常の審査会　時間・締切（2週間前）')}</div><div class="hp-row">${k('more','<div class="hp-lbl">保存して、続けて入れる</div>1年分をまとめて')}${k('top','<div class="hp-lbl">上の3枚</div>年の回数・次の審査会（あと何日）・申込の締切')}</div><div class="hp-row">${k('edit','<div class="hp-lbl">日程の一覧</div>［編集］　取りやめた回は「中止」')}${k('link','<div class="hp-lbl">ほかのタブにも出る</div>大会タブの予定・補佐の手伝い')}</div>${k('end','以上で、マニュアルを終わります')}`},
 trouble:{tab:-1,h:()=>`${k('a','古い数字のまま → 数秒待つ')}${k('b','名前を間違えた → ロックで戻って開き直す')}${k('c','タスクが止まった → 読み込み直してやり直す')}${k('d','直らない → 田中まで')}`}
 };
 const MISC_TAB={area:6,portal:7,ads:8,trend:9,price:10};
-const CH=[{"id": "00", "title": "はじめに", "dur": 18.024, "cues": [{"s": "intro", "h": "", "t": "塚本道場羅針盤の、使い方マニュアルです。", "at": 0.0}, {"s": "intro", "h": "", "t": "音声に合わせて、画面のイメージと字幕が切り替わります。", "at": 3.79}, {"s": "intro", "h": "ver", "t": "この内容は、二千二十六年十二月二十三日版のアプリに合わせています。", "at": 7.98}, {"s": "intro", "h": "ch", "t": "章ごとに分かれているので、見たいところだけ再生してください。", "at": 13.72}]}, {"id": "01", "title": "第一章 開きかたと数えかた", "dur": 53.712, "cues": [{"s": "login", "h": "url", "t": "まず、スマホかパソコンで、アプリのアドレスを開きます。アドレスは書面のマニュアルに載っています。", "at": 0}, {"s": "login", "h": "pass", "t": "次に、理事会で共有している、四けたの共通パスコードを入れます。", "at": 7.39}, {"s": "login", "h": "name", "t": "続いて、お名前を入れます。名前は、誰が変更したかの記録に使うので、必ずご自分の名前を入れてください。", "at": 12.79}, {"s": "login", "h": "open", "t": "開く、を押せば完了です。一度入れると端末が覚えるので、次からは入力いりません。", "at": 21.36}, {"s": "login", "h": "lock", "t": "終わるときは、右上のロックを押して、パスコードの画面に戻します。", "at": 28.47}, {"s": "rule", "h": "f", "t": "道場生の数は、実働会員で数えます。実働会員は、在籍から休会を引いた人数です。", "at": 33.5}, {"s": "rule", "h": "goal", "t": "目標は、すべての道場で、二千二十六年七月の実働から、プラス百名。期限は、二千二十七年十二月末です。本部は二百三名から三百三名です。", "at": 41.22}]}, {"id": "02", "title": "第二章 画面の見かたと共通の操作", "dur": 49.08, "cues": [{"s": "tabs", "h": "tabs", "t": "画面の上のタブで、画面を切り替えます。タブは十四個あります。いちばん右が、この使い方です。", "at": 0.0}, {"s": "tabs", "h": "month", "t": "表示する月、という欄で、見たい月を選ぶと、画面がその月に切り替わります。", "at": 7.84}, {"s": "tabs", "h": "load", "t": "開いた直後は前回の数字が表示され、右上に、最新を読み込み中、と出ます。入力は、この表示が消えてから始めてください。", "at": 14.1}, {"s": "tabs", "h": "sync", "t": "画面は一分ごとに自動で最新になります。編集の画面を開いている間は、書き換えません。", "at": 24.4}, {"s": "tabs", "h": "hist", "t": "保存した操作は、いつ、誰が、何を、どう変えたか、すべて変更履歴に残ります。", "at": 31.28}, {"s": "tabs", "h": "rel", "t": "ダッシュボードの上の、更新履歴、を押すと、これまでにアプリを直した内容が、すべて見られます。新しい更新があると、ニューの印が付きます。", "at": 38.51}]}, {"id": "03", "title": "第三章 ダッシュボードと発表モードと月末の会員数", "dur": 149.664, "cues": [{"s": "dash", "h": "sum", "t": "ダッシュボードは、いまどうなっているかを、一画面で見る場所です。いちばん上は、今月のまとめです。起点の二千二十六年七月から、全道場で何人増えたかが、大きく出ます。", "at": 0.0}, {"s": "dash", "h": "sum", "t": "その下に、全道場の目標まであと何名か、前月からの増減、今月の入会と退会が並びます。", "at": 13.34}, {"s": "dash", "h": "goal", "t": "二つ目は、各道場の目標への進捗です。道場ごとに、起点からいまの人数と、起点からの増減が大きく出ます。下には、目標まであと何名、月あたり何名の純増が必要かが出ます。", "at": 21.25}, {"s": "dash", "h": "route", "t": "三つ目は、先週と今週の動きの表です。道場ごとに、体験申込、体験、入会と入会の経路、退会が出ます。先週、今週、今月で切り替えられます。", "at": 35.91}, {"s": "dash", "h": "grid", "t": "在籍や売上、道場別の当月実績、入会の経路と退会の理由、AIに聞くは、くわしく見る、を押すと開きます。", "at": 49.42}, {"s": "dash", "h": "alert", "t": "月次入力がまだの道場があると、アラートで知らせます。", "at": 59.12}, {"s": "pres", "h": "btn", "t": "月曜日の定例では、上の、発表モード、のボタンを押します。全道場、野沢、八王子、用賀、上野の順に、一つの道場を一画面で出します。", "at": 63.46}, {"s": "pres", "h": "left", "t": "左側には、目標への進捗、先週の動き、入会の経路が、右側には、チラシのまとめと、道場主が入れた、その他報告が出ます。", "at": 76.12}, {"s": "pres", "h": "nav", "t": "次の道場、のボタンか、キーボードの矢印で切り替えます。全画面、を押すと、テレビにも大きく映せます。", "at": 87.5}, {"s": "input", "h": "dojo", "t": "ここからは、道場主の毎月の作業、月末の会員数です。入退会・チラシ・月次入力のタブを開き、いちばん上で自分の道場を選びます。道場は端末が覚えます。", "at": 95.98}, {"s": "input", "h": "month", "t": "三番の、月末の会員数で、対象の月を選びます。", "at": 110.13}, {"s": "input", "h": "zai", "t": "区分ごとの、在籍の人数と、休会の人数を入れます。実働は自動で計算されます。", "at": 114.74}, {"s": "input", "h": "extra", "t": "エクササイズなどの追加クラスがあれば、人数を入れます。", "at": 121.78}, {"s": "input", "h": "new", "t": "新規入会と退会、チラシの枚数は、同じページの一番の記録から自動で入ります。月末の会員数では入れません。", "at": 125.79}, {"s": "input", "h": "save", "t": "保存を押します。最終更新の日時と、自分の名前が出れば完了です。", "at": 135.0}, {"s": "input", "h": "zai", "t": "大事なお願いです。月末の在籍と休会の人数を、必ず入れてください。道場生の数は、ここから計算します。", "at": 140.77}]}, {"id": "04", "title": "第四章 体験・入会・退会の記録と今週の報告", "dur": 100.296, "cues": [{"s": "moves", "h": "kinds", "t": "体験の申込、体験に来た日、入会、退会は、あった日に、入退会・チラシ・月次入力のタブの、一番、あったことを記録する、で記録します。", "at": 0.0}, {"s": "moves", "h": "kinds", "t": "まず、出来事のボタンを押します。体験申込、体験に来た、入会、退会の四つです。どれも、日付、中身、人数、メモの同じ順番で入力欄が出ます。", "at": 13.15}, {"s": "moves", "h": "rec", "t": "体験申込、体験、入会なら、何を見て来たかの経路を、退会なら理由を選んで、記録する、を押します。道場は一番上で選んだ道場、記録者はログインの名前が自動で入ります。", "at": 26.93}, {"s": "moves", "h": "rec", "t": "一人ずつ入れるのが基本ですが、同じ区分と経路なら、人数をまとめても大丈夫です。メモに、お名前は書かないでください。", "at": 41.49}, {"s": "moves", "h": "recent", "t": "記録したものは、すぐ下の、この道場の最近の記録に、新しい順で並びます。間違えたときは、ここで削除して、入れ直してください。", "at": 50.55}, {"s": "moves", "h": "auto", "t": "入会と退会は、月末の会員数の新規と退会に、自動で足し上がります。体験申込と体験は、週の動きにだけ出て、会員数には入りません。", "at": 61.3}, {"s": "rep", "h": "form", "t": "二番は、今週の報告です。月曜日の定例の前に、その週の報告を、百二十文字まで書いて、記録する、を押します。", "at": 73.02}, {"s": "rep", "h": "pm", "t": "書いた報告は、発表モードの、自分の道場の画面の、その他報告に大きく出ます。入れ直すと上書きされ、空にして記録すると消えます。", "at": 82.92}, {"s": "moves", "h": "view", "t": "週ごとの集計や登録状況は、ページの下の、四番、見るだけ、を開くと見られます。", "at": 93.39}]}, {"id": "05", "title": "第五章 チラシ（道場前・ポスティング）", "dur": 63.312, "cues": [{"s": "flyer", "h": "rack", "t": "チラシの記録も、同じページの一番で入れます。道場の前に置いたチラシを補充したら、道場前チラシのボタンを押して、日付、補充した枚数、持っていかれた枚数を入れます。", "at": 0.0}, {"s": "flyer", "h": "rack", "t": "持っていかれた枚数は、前に記録してから減った枚数です。補充する前に残りを数えて、前回置いた数から引いてください。", "at": 12.84}, {"s": "flyer", "h": "post", "t": "ポスティングをしたら、その日のうちに、ポスティングのボタンを押して、日付、配布エリア、枚数、配った人を入れます。グーグルフォームからでも報告できます。", "at": 21.77}, {"s": "flyer", "h": "area", "t": "配布エリアは、町の名前と、何丁目、まで書いてください。地図の上で、どこを配ったかが判定できます。", "at": 32.98}, {"s": "flyer", "h": "air", "t": "エアニックスのチラシは、フォームの道場の欄で、エアニックス野沢、またはエアニックス用賀を選びます。自動でエアニックス側に移り、道場の枚数には入りません。", "at": 41.25}, {"s": "flyer", "h": "sum", "t": "ダッシュボードの、チラシのまとめと、発表モードで、ポスティングの枚数、道場前で持っていかれた数、チラシを見て来た体験と入会が見られます。", "at": 53.0}]}, {"id": "06", "title": "第六章 稽古スケジュール", "dur": 43.272, "cues": [{"s": "sched", "h": "", "t": "道場ごとに、一週間のコマ表をつくり、指導員の割り当てを管理します。", "at": 0.0}, {"s": "sched", "h": "cfg", "t": "最初に、画面の下の、道場の設定で、同時に入れる最大人数と、クラスごとの定員を登録してください。コマを追加するときは、この定員が、はじめから入ります。", "at": 5.58}, {"s": "sched", "h": "add", "t": "曜日、開始と終了の時刻、クラス、定員、指導者を入れて、コマを追加します。時刻は十分きざみ、指導者は、指導員マスタから選びます。", "at": 18.22}, {"s": "sched", "h": "warn", "t": "時間の重なり、定員の超過、同じ指導員の二重の割り当てがあると、警告が出ます。保存の前に直してください。", "at": 30.21}, {"s": "sched", "h": "sum", "t": "画面の下では、指導員ごとの担当コマ数を確認できます。", "at": 39.02}]}, {"id": "07", "title": "第七章 タスクとLINE通知と会議メモ", "dur": 112.056, "cues": [{"s": "task", "h": "", "t": "タスクのタブは、石川事務局長の、週間進捗会議の管理シートとつながっています。アプリで変えるとシートも変わり、シートで変えるとアプリにも出ます。", "at": 0}, {"s": "task", "h": "st", "t": "状況を変えるときは、ステータスを、その場で選び直します。完了にすると、進捗が百パーセントになります。", "at": 10.88}, {"s": "task", "h": "name", "t": "中身を直すときは、タスク名を押します。", "at": 19.11}, {"s": "task", "h": "add", "t": "新しく足すときは、プラスタスクを追加、を押します。番号と出典は自動で付きます。", "at": 22.33}, {"s": "task", "h": "done", "t": "タスクは削除できません。終わったものは、完了にして、履歴として残します。", "at": 28.97}, {"s": "task", "h": "name", "t": "資料を付けたいときは、編集を開いた下の、添付ファイル、でファイルを選ぶと、その場で保存されます。保存したファイルは、同じ欄の、開く、を押すと開けます。開けるのは、保存先のフォルダを共有された人だけです。", "at": 34.96}, {"s": "task", "h": "warn", "t": "開いている間に、ほかの人が同じ項目を変えていたら、上書きせずに止まります。読み込み直してから、もう一度直してください。", "at": 47.05}, {"s": "task", "h": "line", "t": "タスクのタブの下には、ライン通知の設定があります。期限が過ぎたタスクや、期限まで三日以内のタスクを、毎朝、担当者にラインでお知らせします。", "at": 56.5}, {"s": "task", "h": "line", "t": "受け取るには、理事・道場主専用のライン公式アカウント、塚本道場 羅針盤、を友だち追加して、羅針盤登録、と送ってください。担当者名の設定は、管理者が行います。", "at": 67.33}, {"s": "task", "h": "mtg", "t": "タスクの右の、会議メモのタブでは、石川事務局長の会議メモを、会議の回ごとに見られます。", "at": 82.12}, {"s": "task", "h": "mtg", "t": "タスクの候補を出す、を押すと、AIがその回のメモから、これから誰かがやることを候補にします。会員数と入退会の議題は、AIに渡しません。", "at": 89.31}, {"s": "task", "h": "mtg", "t": "候補のやること、担当、期限を直して、追加するものにチェックを入れ、チェックしたものをタスクに追加、を押します。候補づくりは、田中と石川だけが使えます。", "at": 100.64}]}, {"id": "08", "title": "第八章 大会と道場の予定", "dur": 52.776, "cues": [{"s": "tour", "h": "list", "t": "本部の大会の情報は、毎朝七時台に、本部のサイトから自動で取り込まれます。", "at": 0}, {"s": "tour", "h": "btn", "t": "大会ごとに、参加、保留、不参加、を選びます。", "at": 6.18}, {"s": "tour", "h": "cal", "t": "参加にすると、理事会のグーグルカレンダーに登録され、理事と事務局に招待メールが届きます。参加以外に戻すと、カレンダーから消えます。", "at": 10.84}, {"s": "tour", "h": "fetch", "t": "最新の大会が出ていないときは、本部サイトから最新を取得、を押してください。", "at": 21.22}, {"s": "tour", "h": "line", "t": "ライン用の大会案内の文章は、自動でつくられます。日付、大会名、申込期間、主管道場のサイトのアドレスが入ります。", "at": 27.17}, {"s": "tour", "h": "url", "t": "申込ページや、募集要項のアドレスは自動では入らないので、必要な大会だけ、手で貼ってください。", "at": 37.22}, {"s": "tour", "h": "redo", "t": "古い書式のままの案内文は、この内容で文章を作り直す、を押すと、新しい書式になります。", "at": 45.06}]}, {"id": "09", "title": "第九章 理事向けのタブ", "dur": 48.72, "cues": [{"s": "misc", "h": "area", "t": "周辺情報では、道場ごとに、半径一・五キロの、学校や保育園の数、子どもの人口、ほかの空手教室の数が見られます。", "at": 0}, {"s": "misc", "h": "portal", "t": "掲載サイトでは、習い事ポータルや地図サービスの掲載状況と、毎月の反響を管理します。パスワードは書かないでください。", "at": 10.18}, {"s": "misc", "h": "ads", "t": "グーグル広告では、広告費と、広告経由の入会を入れると、入会一人あたりの広告費が出ます。目標内なら緑、超えたら赤です。", "at": 19.42}, {"s": "misc", "h": "trend", "t": "推移では、月ごとの会員数や売上、チラシの反応率を、一年分の表で見られます。", "at": 30.0}, {"s": "misc", "h": "price", "t": "料金マスタと目標では、月謝、会員数の目標、追加クラス、指導員を設定します。ここを変えると、売上や目標進捗の計算が変わります。", "at": 36.91}]}, {"id": "10", "title": "第十章 AIに聞く", "dur": 55.296, "cues": [{"s": "ai", "h": "ask", "t": "ダッシュボードの、AIに聞く、では、羅針盤に入っている数字をもとに、質問に答えます。", "at": 0}, {"s": "ai", "h": "ask", "t": "たとえば、先週の入会と退会はどうだった、や、三百三名まであと何名、のように聞いてください。ボタンを押すだけでも聞けます。", "at": 7.25}, {"s": "ai", "h": "ask", "t": "答えには、根拠にした月と道場が付きます。AIの答えは案なので、数字は各タブで確かめてから使ってください。", "at": 17.06}, {"s": "ai", "h": "voice", "t": "声でも聞けます。話す、のボタンを押して質問を話すと、そのまま送られます。回答を読み上げる、にチェックを入れると、答えを声で読み上げます。", "at": 25.74}, {"s": "ai", "h": "lim", "t": "質問は、一人一日十回まで、全員で月三百回までです。残りの回数は、質問欄の下に出ます。", "at": 36.69}, {"s": "ai", "h": "sum", "t": "月の要約と、理事会のコメント案は、田中と石川だけが作れます。作った要約は、スプレッドシートに保存され、コピーして配れます。", "at": 45.25}]}, {"id": "11", "title": "第十一章 毎月の流れと困ったとき", "dur": 58.392, "cues": [{"s": "flow", "h": "dojo", "t": "毎月の流れです。道場主は、体験、入会、退会、チラシを、あった日に、入退会・チラシ・月次入力のタブの一番で記録します。月曜日の定例の前に、二番の今週の報告を入れ、月末に、三番で在籍と休会の人数を入れます。", "at": 0.0}, {"s": "flow", "h": "mon", "t": "毎週月曜日の定例ミーティングでは、ダッシュボードの発表モードで、道場ごとに先週の数字を発表します。", "at": 20.2}, {"s": "flow", "h": "office", "t": "事務局は、未入力アラートを見て、声をかけます。", "at": 28.0}, {"s": "flow", "h": "board", "t": "理事は、ダッシュボードと推移で進み具合を確認し、大会の参加判断と、タスクの更新をします。", "at": 32.18}, {"s": "trouble", "h": "a", "t": "困ったとき。開いて古い数字のままなら、数秒待ってください。", "at": 39.72}, {"s": "trouble", "h": "b", "t": "名前を間違えたら、ロックで戻って、開き直してください。", "at": 44.7}, {"s": "trouble", "h": "c", "t": "タスクが保存できずに止まったら、読み込み直してから、やり直してください。", "at": 49.37}, {"s": "trouble", "h": "d", "t": "それでも直らないときは、田中まで連絡してください。", "at": 54.75}]}, {"id": "12", "title": "第十二章 指導補佐のシフト", "cues": [{"s": "hojo", "h": "why", "t": "第十二章は、指導補佐のシフトです。各道場のクラスに、どの補佐が入ったかを記録します。お金の計算はしません。", "at": 0.0}, {"s": "hojo", "h": "link", "t": "補佐の人は、羅針盤ではなく、自分専用のページを使います。補佐シフトのタブのいちばん下、補佐の名簿で、リンクを出す、を押し、ラインで送る、で本人に送ってください。本人に見えるのは、自分の分だけです。", "at": 9.21}, {"s": "hojo", "h": "plan", "t": "補佐は、専用のページの、シフトを出す、で、入れるクラスを押して、このシフトで出す、を押します。大会や審査会の手伝いも選べます。", "at": 25.68}, {"s": "hojo", "h": "today", "t": "当日は、稽古が終わったら、参加した、を押します。予定になかったクラスに入ったときは、シフトにないクラスに参加した、から選びます。", "at": 36.48}, {"s": "hojo", "h": "off", "t": "急に休むときは、休む、を押します。その道場の道場主と社長に、ラインで知らせが届きます。", "at": 46.75}, {"s": "hojo", "h": "mark", "t": "小さい子など、自分で押せない補佐は、道場主が付けます。補佐シフトのタブで、今日の補佐を付ける、を見て、来てくれた人の名前を押し、記録する、を押します。本人がもう押した人は、緑で出ます。", "at": 54.37}, {"s": "hojo", "h": "list", "t": "その下の表で、クラスごとに、シフトの人と参加した人、休みや、まだ押していない人がわかります。月ごとの、人別の回数も出ます。", "at": 69.59}, {"s": "hojo", "h": "mem", "t": "新しい補佐は、名簿のいちばん下で、名前、道場、押し方を選んで、追加、を押します。道場主の名前でログインすると、自分の道場の分だけが出ます。", "at": 80.11}, {"s": "hojo", "h": "end", "t": "以上で、マニュアルを終わります。", "at": 92.55}], "dur": 94.728}];
+const CH=[{"id": "00", "title": "はじめに", "dur": 18.024, "cues": [{"s": "intro", "h": "", "t": "塚本道場羅針盤の、使い方マニュアルです。", "at": 0.0}, {"s": "intro", "h": "", "t": "音声に合わせて、画面のイメージと字幕が切り替わります。", "at": 3.79}, {"s": "intro", "h": "ver", "t": "この内容は、二千二十六年十二月二十七日版のアプリに合わせています。", "at": 7.98}, {"s": "intro", "h": "ch", "t": "章ごとに分かれているので、見たいところだけ再生してください。", "at": 13.74}]}, {"id": "01", "title": "第一章 開きかたと数えかた", "dur": 53.712, "cues": [{"s": "login", "h": "url", "t": "まず、スマホかパソコンで、アプリのアドレスを開きます。アドレスは書面のマニュアルに載っています。", "at": 0}, {"s": "login", "h": "pass", "t": "次に、理事会で共有している、四けたの共通パスコードを入れます。", "at": 7.39}, {"s": "login", "h": "name", "t": "続いて、お名前を入れます。名前は、誰が変更したかの記録に使うので、必ずご自分の名前を入れてください。", "at": 12.79}, {"s": "login", "h": "open", "t": "開く、を押せば完了です。一度入れると端末が覚えるので、次からは入力いりません。", "at": 21.36}, {"s": "login", "h": "lock", "t": "終わるときは、右上のロックを押して、パスコードの画面に戻します。", "at": 28.47}, {"s": "rule", "h": "f", "t": "道場生の数は、実働会員で数えます。実働会員は、在籍から休会を引いた人数です。", "at": 33.5}, {"s": "rule", "h": "goal", "t": "目標は、すべての道場で、二千二十六年七月の実働から、プラス百名。期限は、二千二十七年十二月末です。本部は二百三名から三百三名です。", "at": 41.22}]}, {"id": "02", "title": "第二章 画面の見かたと共通の操作", "dur": 48.984, "cues": [{"s": "tabs", "h": "tabs", "t": "画面の上のタブで、画面を切り替えます。タブは十五個あります。いちばん右が、この使い方です。", "at": 0.0}, {"s": "tabs", "h": "month", "t": "表示する月、という欄で、見たい月を選ぶと、画面がその月に切り替わります。", "at": 7.75}, {"s": "tabs", "h": "load", "t": "開いた直後は前回の数字が表示され、右上に、最新を読み込み中、と出ます。入力は、この表示が消えてから始めてください。", "at": 14.0}, {"s": "tabs", "h": "sync", "t": "画面は一分ごとに自動で最新になります。編集の画面を開いている間は、書き換えません。", "at": 24.3}, {"s": "tabs", "h": "hist", "t": "保存した操作は、いつ、誰が、何を、どう変えたか、すべて変更履歴に残ります。", "at": 31.18}, {"s": "tabs", "h": "rel", "t": "ダッシュボードの上の、更新履歴、を押すと、これまでにアプリを直した内容が、すべて見られます。新しい更新があると、ニューの印が付きます。", "at": 38.41}]}, {"id": "03", "title": "第三章 ダッシュボードと発表モードと月末の会員数", "dur": 149.664, "cues": [{"s": "dash", "h": "sum", "t": "ダッシュボードは、いまどうなっているかを、一画面で見る場所です。いちばん上は、今月のまとめです。起点の二千二十六年七月から、全道場で何人増えたかが、大きく出ます。", "at": 0.0}, {"s": "dash", "h": "sum", "t": "その下に、全道場の目標まであと何名か、前月からの増減、今月の入会と退会が並びます。", "at": 13.34}, {"s": "dash", "h": "goal", "t": "二つ目は、各道場の目標への進捗です。道場ごとに、起点からいまの人数と、起点からの増減が大きく出ます。下には、目標まであと何名、月あたり何名の純増が必要かが出ます。", "at": 21.25}, {"s": "dash", "h": "route", "t": "三つ目は、先週と今週の動きの表です。道場ごとに、体験申込、体験、入会と入会の経路、退会が出ます。先週、今週、今月で切り替えられます。", "at": 35.91}, {"s": "dash", "h": "grid", "t": "在籍や売上、道場別の当月実績、入会の経路と退会の理由、AIに聞くは、くわしく見る、を押すと開きます。", "at": 49.42}, {"s": "dash", "h": "alert", "t": "月次入力がまだの道場があると、アラートで知らせます。", "at": 59.12}, {"s": "pres", "h": "btn", "t": "月曜日の定例では、上の、発表モード、のボタンを押します。全道場、野沢、八王子、用賀、上野の順に、一つの道場を一画面で出します。", "at": 63.46}, {"s": "pres", "h": "left", "t": "左側には、目標への進捗、先週の動き、入会の経路が、右側には、チラシのまとめと、道場主が入れた、その他報告が出ます。", "at": 76.12}, {"s": "pres", "h": "nav", "t": "次の道場、のボタンか、キーボードの矢印で切り替えます。全画面、を押すと、テレビにも大きく映せます。", "at": 87.5}, {"s": "input", "h": "dojo", "t": "ここからは、道場主の毎月の作業、月末の会員数です。入退会・チラシ・月次入力のタブを開き、いちばん上で自分の道場を選びます。道場は端末が覚えます。", "at": 95.98}, {"s": "input", "h": "month", "t": "三番の、月末の会員数で、対象の月を選びます。", "at": 110.13}, {"s": "input", "h": "zai", "t": "区分ごとの、在籍の人数と、休会の人数を入れます。実働は自動で計算されます。", "at": 114.74}, {"s": "input", "h": "extra", "t": "エクササイズなどの追加クラスがあれば、人数を入れます。", "at": 121.78}, {"s": "input", "h": "new", "t": "新規入会と退会、チラシの枚数は、同じページの一番の記録から自動で入ります。月末の会員数では入れません。", "at": 125.79}, {"s": "input", "h": "save", "t": "保存を押します。最終更新の日時と、自分の名前が出れば完了です。", "at": 135.0}, {"s": "input", "h": "zai", "t": "大事なお願いです。月末の在籍と休会の人数を、必ず入れてください。道場生の数は、ここから計算します。", "at": 140.77}]}, {"id": "04", "title": "第四章 体験・入会・退会の記録と今週の報告", "dur": 100.296, "cues": [{"s": "moves", "h": "kinds", "t": "体験の申込、体験に来た日、入会、退会は、あった日に、入退会・チラシ・月次入力のタブの、一番、あったことを記録する、で記録します。", "at": 0.0}, {"s": "moves", "h": "kinds", "t": "まず、出来事のボタンを押します。体験申込、体験に来た、入会、退会の四つです。どれも、日付、中身、人数、メモの同じ順番で入力欄が出ます。", "at": 13.15}, {"s": "moves", "h": "rec", "t": "体験申込、体験、入会なら、何を見て来たかの経路を、退会なら理由を選んで、記録する、を押します。道場は一番上で選んだ道場、記録者はログインの名前が自動で入ります。", "at": 26.93}, {"s": "moves", "h": "rec", "t": "一人ずつ入れるのが基本ですが、同じ区分と経路なら、人数をまとめても大丈夫です。メモに、お名前は書かないでください。", "at": 41.49}, {"s": "moves", "h": "recent", "t": "記録したものは、すぐ下の、この道場の最近の記録に、新しい順で並びます。間違えたときは、ここで削除して、入れ直してください。", "at": 50.55}, {"s": "moves", "h": "auto", "t": "入会と退会は、月末の会員数の新規と退会に、自動で足し上がります。体験申込と体験は、週の動きにだけ出て、会員数には入りません。", "at": 61.3}, {"s": "rep", "h": "form", "t": "二番は、今週の報告です。月曜日の定例の前に、その週の報告を、百二十文字まで書いて、記録する、を押します。", "at": 73.02}, {"s": "rep", "h": "pm", "t": "書いた報告は、発表モードの、自分の道場の画面の、その他報告に大きく出ます。入れ直すと上書きされ、空にして記録すると消えます。", "at": 82.92}, {"s": "moves", "h": "view", "t": "週ごとの集計や登録状況は、ページの下の、四番、見るだけ、を開くと見られます。", "at": 93.39}]}, {"id": "05", "title": "第五章 チラシ（道場前・ポスティング）", "dur": 63.312, "cues": [{"s": "flyer", "h": "rack", "t": "チラシの記録も、同じページの一番で入れます。道場の前に置いたチラシを補充したら、道場前チラシのボタンを押して、日付、補充した枚数、持っていかれた枚数を入れます。", "at": 0.0}, {"s": "flyer", "h": "rack", "t": "持っていかれた枚数は、前に記録してから減った枚数です。補充する前に残りを数えて、前回置いた数から引いてください。", "at": 12.84}, {"s": "flyer", "h": "post", "t": "ポスティングをしたら、その日のうちに、ポスティングのボタンを押して、日付、配布エリア、枚数、配った人を入れます。グーグルフォームからでも報告できます。", "at": 21.77}, {"s": "flyer", "h": "area", "t": "配布エリアは、町の名前と、何丁目、まで書いてください。地図の上で、どこを配ったかが判定できます。", "at": 32.98}, {"s": "flyer", "h": "air", "t": "エアニックスのチラシは、フォームの道場の欄で、エアニックス野沢、またはエアニックス用賀を選びます。自動でエアニックス側に移り、道場の枚数には入りません。", "at": 41.25}, {"s": "flyer", "h": "sum", "t": "ダッシュボードの、チラシのまとめと、発表モードで、ポスティングの枚数、道場前で持っていかれた数、チラシを見て来た体験と入会が見られます。", "at": 53.0}]}, {"id": "06", "title": "第六章 稽古スケジュール", "dur": 43.272, "cues": [{"s": "sched", "h": "", "t": "道場ごとに、一週間のコマ表をつくり、指導員の割り当てを管理します。", "at": 0.0}, {"s": "sched", "h": "cfg", "t": "最初に、画面の下の、道場の設定で、同時に入れる最大人数と、クラスごとの定員を登録してください。コマを追加するときは、この定員が、はじめから入ります。", "at": 5.58}, {"s": "sched", "h": "add", "t": "曜日、開始と終了の時刻、クラス、定員、指導者を入れて、コマを追加します。時刻は十分きざみ、指導者は、指導員マスタから選びます。", "at": 18.22}, {"s": "sched", "h": "warn", "t": "時間の重なり、定員の超過、同じ指導員の二重の割り当てがあると、警告が出ます。保存の前に直してください。", "at": 30.21}, {"s": "sched", "h": "sum", "t": "画面の下では、指導員ごとの担当コマ数を確認できます。", "at": 39.02}]}, {"id": "07", "title": "第七章 タスクとLINE通知と会議メモ", "dur": 112.056, "cues": [{"s": "task", "h": "", "t": "タスクのタブは、石川事務局長の、週間進捗会議の管理シートとつながっています。アプリで変えるとシートも変わり、シートで変えるとアプリにも出ます。", "at": 0}, {"s": "task", "h": "st", "t": "状況を変えるときは、ステータスを、その場で選び直します。完了にすると、進捗が百パーセントになります。", "at": 10.88}, {"s": "task", "h": "name", "t": "中身を直すときは、タスク名を押します。", "at": 19.11}, {"s": "task", "h": "add", "t": "新しく足すときは、プラスタスクを追加、を押します。番号と出典は自動で付きます。", "at": 22.33}, {"s": "task", "h": "done", "t": "タスクは削除できません。終わったものは、完了にして、履歴として残します。", "at": 28.97}, {"s": "task", "h": "name", "t": "資料を付けたいときは、編集を開いた下の、添付ファイル、でファイルを選ぶと、その場で保存されます。保存したファイルは、同じ欄の、開く、を押すと開けます。開けるのは、保存先のフォルダを共有された人だけです。", "at": 34.96}, {"s": "task", "h": "warn", "t": "開いている間に、ほかの人が同じ項目を変えていたら、上書きせずに止まります。読み込み直してから、もう一度直してください。", "at": 47.05}, {"s": "task", "h": "line", "t": "タスクのタブの下には、ライン通知の設定があります。期限が過ぎたタスクや、期限まで三日以内のタスクを、毎朝、担当者にラインでお知らせします。", "at": 56.5}, {"s": "task", "h": "line", "t": "受け取るには、理事・道場主専用のライン公式アカウント、塚本道場 羅針盤、を友だち追加して、羅針盤登録、と送ってください。担当者名の設定は、管理者が行います。", "at": 67.33}, {"s": "task", "h": "mtg", "t": "タスクの右の、会議メモのタブでは、石川事務局長の会議メモを、会議の回ごとに見られます。", "at": 82.12}, {"s": "task", "h": "mtg", "t": "タスクの候補を出す、を押すと、AIがその回のメモから、これから誰かがやることを候補にします。会員数と入退会の議題は、AIに渡しません。", "at": 89.31}, {"s": "task", "h": "mtg", "t": "候補のやること、担当、期限を直して、追加するものにチェックを入れ、チェックしたものをタスクに追加、を押します。候補づくりは、田中と石川だけが使えます。", "at": 100.64}]}, {"id": "08", "title": "第八章 大会と道場の予定", "dur": 52.776, "cues": [{"s": "tour", "h": "list", "t": "本部の大会の情報は、毎朝七時台に、本部のサイトから自動で取り込まれます。", "at": 0}, {"s": "tour", "h": "btn", "t": "大会ごとに、参加、保留、不参加、を選びます。", "at": 6.18}, {"s": "tour", "h": "cal", "t": "参加にすると、理事会のグーグルカレンダーに登録され、理事と事務局に招待メールが届きます。参加以外に戻すと、カレンダーから消えます。", "at": 10.84}, {"s": "tour", "h": "fetch", "t": "最新の大会が出ていないときは、本部サイトから最新を取得、を押してください。", "at": 21.22}, {"s": "tour", "h": "line", "t": "ライン用の大会案内の文章は、自動でつくられます。日付、大会名、申込期間、主管道場のサイトのアドレスが入ります。", "at": 27.17}, {"s": "tour", "h": "url", "t": "申込ページや、募集要項のアドレスは自動では入らないので、必要な大会だけ、手で貼ってください。", "at": 37.22}, {"s": "tour", "h": "redo", "t": "古い書式のままの案内文は、この内容で文章を作り直す、を押すと、新しい書式になります。", "at": 45.06}]}, {"id": "09", "title": "第九章 理事向けのタブ", "dur": 48.72, "cues": [{"s": "misc", "h": "area", "t": "周辺情報では、道場ごとに、半径一・五キロの、学校や保育園の数、子どもの人口、ほかの空手教室の数が見られます。", "at": 0}, {"s": "misc", "h": "portal", "t": "掲載サイトでは、習い事ポータルや地図サービスの掲載状況と、毎月の反響を管理します。パスワードは書かないでください。", "at": 10.18}, {"s": "misc", "h": "ads", "t": "グーグル広告では、広告費と、広告経由の入会を入れると、入会一人あたりの広告費が出ます。目標内なら緑、超えたら赤です。", "at": 19.42}, {"s": "misc", "h": "trend", "t": "推移では、月ごとの会員数や売上、チラシの反応率を、一年分の表で見られます。", "at": 30.0}, {"s": "misc", "h": "price", "t": "料金マスタと目標では、月謝、会員数の目標、追加クラス、指導員を設定します。ここを変えると、売上や目標進捗の計算が変わります。", "at": 36.91}]}, {"id": "10", "title": "第十章 AIに聞く", "dur": 55.296, "cues": [{"s": "ai", "h": "ask", "t": "ダッシュボードの、AIに聞く、では、羅針盤に入っている数字をもとに、質問に答えます。", "at": 0}, {"s": "ai", "h": "ask", "t": "たとえば、先週の入会と退会はどうだった、や、三百三名まであと何名、のように聞いてください。ボタンを押すだけでも聞けます。", "at": 7.25}, {"s": "ai", "h": "ask", "t": "答えには、根拠にした月と道場が付きます。AIの答えは案なので、数字は各タブで確かめてから使ってください。", "at": 17.06}, {"s": "ai", "h": "voice", "t": "声でも聞けます。話す、のボタンを押して質問を話すと、そのまま送られます。回答を読み上げる、にチェックを入れると、答えを声で読み上げます。", "at": 25.74}, {"s": "ai", "h": "lim", "t": "質問は、一人一日十回まで、全員で月三百回までです。残りの回数は、質問欄の下に出ます。", "at": 36.69}, {"s": "ai", "h": "sum", "t": "月の要約と、理事会のコメント案は、田中と石川だけが作れます。作った要約は、スプレッドシートに保存され、コピーして配れます。", "at": 45.25}]}, {"id": "11", "title": "第十一章 毎月の流れと困ったとき", "dur": 58.392, "cues": [{"s": "flow", "h": "dojo", "t": "毎月の流れです。道場主は、体験、入会、退会、チラシを、あった日に、入退会・チラシ・月次入力のタブの一番で記録します。月曜日の定例の前に、二番の今週の報告を入れ、月末に、三番で在籍と休会の人数を入れます。", "at": 0.0}, {"s": "flow", "h": "mon", "t": "毎週月曜日の定例ミーティングでは、ダッシュボードの発表モードで、道場ごとに先週の数字を発表します。", "at": 20.2}, {"s": "flow", "h": "office", "t": "事務局は、未入力アラートを見て、声をかけます。", "at": 28.0}, {"s": "flow", "h": "board", "t": "理事は、ダッシュボードと推移で進み具合を確認し、大会の参加判断と、タスクの更新をします。", "at": 32.18}, {"s": "trouble", "h": "a", "t": "困ったとき。開いて古い数字のままなら、数秒待ってください。", "at": 39.72}, {"s": "trouble", "h": "b", "t": "名前を間違えたら、ロックで戻って、開き直してください。", "at": 44.7}, {"s": "trouble", "h": "c", "t": "タスクが保存できずに止まったら、読み込み直してから、やり直してください。", "at": 49.37}, {"s": "trouble", "h": "d", "t": "それでも直らないときは、田中まで連絡してください。", "at": 54.75}]}, {"id": "12", "title": "第十二章 指導補佐のシフト", "cues": [{"s": "hojo", "h": "why", "t": "第十二章は、指導補佐のシフトです。各道場のクラスに、どの補佐が入ったかを記録します。お金の計算はしません。", "at": 0.0}, {"s": "hojo", "h": "link", "t": "補佐の人は、羅針盤ではなく、自分専用のページを使います。補佐シフトのタブのいちばん下、補佐の名簿で、リンクを出す、を押し、ラインで送る、で本人に送ってください。本人に見えるのは、自分の分だけです。", "at": 9.21}, {"s": "hojo", "h": "plan", "t": "補佐は、専用のページの、シフトを出す、で、入れるクラスを押して、このシフトで出す、を押します。大会や審査会の手伝いも選べます。", "at": 25.68}, {"s": "hojo", "h": "today", "t": "当日は、稽古が終わったら、参加した、を押します。予定になかったクラスに入ったときは、シフトにないクラスに参加した、から選びます。", "at": 36.48}, {"s": "hojo", "h": "off", "t": "急に休むときは、休む、を押します。その道場の道場主と社長に、ラインで知らせが届きます。", "at": 46.75}, {"s": "hojo", "h": "mark", "t": "小さい子など、自分で押せない補佐は、道場主が付けます。補佐シフトのタブで、今日の補佐を付ける、を見て、来てくれた人の名前を押し、記録する、を押します。本人がもう押した人は、緑で出ます。", "at": 54.37}, {"s": "hojo", "h": "list", "t": "その下の表で、クラスごとに、シフトの人と参加した人、休みや、まだ押していない人がわかります。月ごとの、人別の回数も出ます。", "at": 69.59}, {"s": "hojo", "h": "mem", "t": "新しい補佐は、名簿のいちばん下で、名前、道場、押し方を選んで、追加、を押します。道場主の名前でログインすると、自分の道場の分だけが出ます。", "at": 80.11}], "dur": 92.184}, {"id": "13", "title": "第十三章 審査会の日程", "cues": [{"s": "shinsa", "h": "why", "t": "第十三章は、審査会の日程です。審査会のタブでは、一年分の審査会の日程を入れておけます。", "at": 0.0}, {"s": "shinsa", "h": "kind", "t": "通常の審査会は日曜日です。年に何度かある平日の審査会は、オレンジ色で出ます。", "at": 7.85}, {"s": "shinsa", "h": "add", "t": "審査会を追加、を押して日付を選ぶと、日曜か平日かが自動で決まります。時間と、二週間前の申込の締切も入ります。違うときは直してください。", "at": 14.74}, {"s": "shinsa", "h": "more", "t": "保存して、続けて入れる、を押すと、次の日付をすぐに入れられます。一年分をまとめて入れるときに使います。", "at": 27.03}, {"s": "shinsa", "h": "top", "t": "上には、その年の回数と、次の審査会まであと何日か、申込の締切が出ます。その下が月ごとのカレンダーと、日程の一覧です。", "at": 35.35}, {"s": "shinsa", "h": "edit", "t": "日付や時間を直すときは、一覧の編集を押します。取りやめた回は、消さずに状態を中止にすると、記録が残ります。", "at": 46.1}, {"s": "shinsa", "h": "link", "t": "ここに入れた日程は、大会タブの予定と、補佐の手伝いのシフトにも出ます。", "at": 55.39}, {"s": "shinsa", "h": "end", "t": "以上で、マニュアルを終わります。", "at": 61.09}], "dur": 63.288}];
 const $=id=>document.getElementById(id), au=$('hpAudio'), root=$('hpCard');
 let ci=0,cur='',rate=1,ready=false;
 const src=i=>'manual/ch'+CH[i].id+'.mp3?v='+HELP_VER;
@@ -3864,7 +4033,8 @@ const PAGE={
  news:()=>[seg('09',q=>q.h==='area',short('09')+'（周辺情報）')], portal:()=>[seg('09',q=>q.h==='portal',short('09')+'（掲載サイト）')],
  ads:()=>[seg('09',q=>q.h==='ads',short('09')+'（Google広告）')], trend:()=>[seg('09',q=>q.h==='trend',short('09')+'（推移）')],
  rates:()=>[seg('09',q=>q.h==='price',short('09')+'（料金マスタ・目標）')],
- hojo:()=>[seg('12')]
+ hojo:()=>[seg('12')],
+ shinsa:()=>[seg('13')]
 };
 let segs=[],si=0,mode='all',pageTab='',pendingAt=null;
 function setSegs(tab){mode=tab==='help'?'all':'page';pageTab=tab;
@@ -3907,8 +4077,9 @@ function place(tab){
   else{loadSeg(0,false);$('hpSub').textContent='▶ を押すと始まります。最後まで続けて流れます。'}
   return }
  if(!PAGE[tab]){ wrap.remove(); return }
+ host.appendChild(wrap); wrap.appendChild(root);
  setSegs(tab); if(!segs.length){wrap.remove();return}
- host.appendChild(wrap); wrap.appendChild(root); openPage(false);
+ openPage(false);
  $('hpPageNote').textContent='（'+segs.map(g=>g.title).join('・')+'　約'+Math.max(1,Math.round(segs.reduce((a,g)=>a+(g.b-g.a),0)/60))+'分）';
  loadSeg(0,false); $('hpSub').textContent='▶ を押すと、このページの説明だけが流れます。';
 }
